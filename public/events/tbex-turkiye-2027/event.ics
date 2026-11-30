@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-025-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270911
+SUMMARY:TBEX Türkiye 2027
+LOCATION:Swissôtel Büyük Efes\, Izmir\, Izmir\, Türkiye
+DESCRIPTION:Official website: https://tbexcon.com/tbex-turkiye-2027/
+URL:https://famevest.com/events/tbex-turkiye-2027
+END:VEVENT
+END:VCALENDAR

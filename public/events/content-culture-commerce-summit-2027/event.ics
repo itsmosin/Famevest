@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-017-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:Content Culture & Commerce Summit 2027
+LOCATION:Johannesburg\, South Africa
+DESCRIPTION:Official website: https://patonbrands.com/eventer/content-culture-commerce-summit-2027/
+URL:https://famevest.com/events/content-culture-commerce-summit-2027
+END:VEVENT
+END:VCALENDAR

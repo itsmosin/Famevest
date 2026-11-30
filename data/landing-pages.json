@@ -1,0 +1,170 @@
+[
+ {
+  "type": "Global hub",
+  "path": "/events/",
+  "seo_title": "Creator Economy Events 2027 | Global Calendar",
+  "target_query": "creator economy events 2027",
+  "brief": "Worldwide calendar of creator conferences, influencer marketing summits and industry meetups. Show confirmed dates first."
+ },
+ {
+  "type": "Annual hub",
+  "path": "/events/2027/",
+  "seo_title": "2027 Creator Events Calendar",
+  "target_query": "creator conferences 2027",
+  "brief": "Month-by-month calendar; distinguish confirmed and announced dates. Avoid duplicating global hub: choose one canonical if equivalent."
+ },
+ {
+  "type": "Region",
+  "path": "/events/2027/africa/",
+  "seo_title": "Creator Events in Africa 2027",
+  "target_query": "creator events Africa 2027",
+  "brief": "Curated regional calendar, original introduction and links to verified events. Index only if substantive."
+ },
+ {
+  "type": "Region",
+  "path": "/events/2027/asia/",
+  "seo_title": "Creator Events in Asia 2027",
+  "target_query": "creator events Asia 2027",
+  "brief": "Curated regional calendar, original introduction and links to verified events. Index only if substantive."
+ },
+ {
+  "type": "Region",
+  "path": "/events/2027/europe/",
+  "seo_title": "Creator Events in Europe 2027",
+  "target_query": "creator events Europe 2027",
+  "brief": "Curated regional calendar, original introduction and links to verified events. Index only if substantive."
+ },
+ {
+  "type": "Region",
+  "path": "/events/2027/europe-asia/",
+  "seo_title": "Creator Events in Europe / Asia 2027",
+  "target_query": "creator events Europe / Asia 2027",
+  "brief": "Curated regional calendar, original introduction and links to verified events. Index only if substantive."
+ },
+ {
+  "type": "Region",
+  "path": "/events/2027/latin-america/",
+  "seo_title": "Creator Events in Latin America 2027",
+  "target_query": "creator events Latin America 2027",
+  "brief": "Curated regional calendar, original introduction and links to verified events. Index only if substantive."
+ },
+ {
+  "type": "Region",
+  "path": "/events/2027/middle-east/",
+  "seo_title": "Creator Events in Middle East 2027",
+  "target_query": "creator events Middle East 2027",
+  "brief": "Curated regional calendar, original introduction and links to verified events. Index only if substantive."
+ },
+ {
+  "type": "Region",
+  "path": "/events/2027/north-america/",
+  "seo_title": "Creator Events in North America 2027",
+  "target_query": "creator events North America 2027",
+  "brief": "Curated regional calendar, original introduction and links to verified events. Index only if substantive."
+ },
+ {
+  "type": "Region",
+  "path": "/events/2027/oceania/",
+  "seo_title": "Creator Events in Oceania 2027",
+  "target_query": "creator events Oceania 2027",
+  "brief": "Curated regional calendar, original introduction and links to verified events. Index only if substantive."
+ },
+ {
+  "type": "Region",
+  "path": "/events/2027/online/",
+  "seo_title": "Creator Events in Online 2027",
+  "target_query": "creator events Online 2027",
+  "brief": "Curated regional calendar, original introduction and links to verified events. Index only if substantive."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/adjacent-technology/",
+  "seo_title": "Adjacent technology Events 2027",
+  "target_query": "adjacent technology conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/content-marketing/",
+  "seo_title": "Content marketing Events 2027",
+  "target_query": "content marketing conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/creator-commerce/",
+  "seo_title": "Creator commerce Events 2027",
+  "target_query": "creator commerce conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/creator-economy/",
+  "seo_title": "Creator economy Events 2027",
+  "target_query": "creator economy conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/food-creators/",
+  "seo_title": "Food creators Events 2027",
+  "target_query": "food creators conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/influencer-marketing/",
+  "seo_title": "Influencer marketing Events 2027",
+  "target_query": "influencer marketing conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/media-entertainment/",
+  "seo_title": "Media & entertainment Events 2027",
+  "target_query": "media & entertainment conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/photography-video/",
+  "seo_title": "Photography & video Events 2027",
+  "target_query": "photography & video conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/podcasting/",
+  "seo_title": "Podcasting Events 2027",
+  "target_query": "podcasting conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/social-media/",
+  "seo_title": "Social media Events 2027",
+  "target_query": "social media conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/streaming-gaming/",
+  "seo_title": "Streaming & gaming Events 2027",
+  "target_query": "streaming & gaming conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/travel-creators/",
+  "seo_title": "Travel creators Events 2027",
+  "target_query": "travel creators conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ },
+ {
+  "type": "Category",
+  "path": "/events/2027/category/video-creators/",
+  "seo_title": "Video creators Events 2027",
+  "target_query": "video creators conferences 2027",
+  "brief": "Category-specific listings and useful editorial context; noindex thin pages."
+ }
+]

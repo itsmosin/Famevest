@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-027-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270404
+SUMMARY:Social Media Marketing World 2027
+LOCATION:Anaheim Convention Center\, Anaheim\, United States
+DESCRIPTION:Official website: https://www.socialmediaexaminer.com/upcoming-events/
+URL:https://famevest.com/events/social-media-marketing-world-2027
+END:VEVENT
+END:VCALENDAR

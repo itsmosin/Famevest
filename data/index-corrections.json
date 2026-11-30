@@ -1,0 +1,39 @@
+{
+ "_note": "Editorial corrections applied on top of the dataset export (tools/apply_corrections.py). Each change cites its sources. Checked 27 Nov 2026.",
+ "sources": {
+  "https://www.axios.com/pro/all-deals/2026/01/15/pro-rata-premium-first-look-jan152026": ["Beast Industries raised $200m from Bitmine", "Axios Pro Rata", "2026-01-15", 1],
+  "https://www.cnbc.com/2022/01/27/kim-kardashians-skims-doubles-valuation-to-3point2-billion-after-latest-fundraise-.html": ["Kim Kardashian's Skims doubles valuation to $3.2 billion after latest fundraise", "CNBC", "2022-01-27", 1],
+  "https://labusinessjournal.com/?p=105714": ["Skims raises $240 million, doubling valuation to $3.2 billion", "Los Angeles Business Journal", "2022-01-27", 1],
+  "https://www.retaildive.com/news/skims-valued-at-5b-as-it-plans-store-expansion/805401/": ["Skims valued at $5B as it plans store expansion", "Retail Dive", "2025-11-12", 1],
+  "https://www.bloomberg.com/news/articles/2025-03-10/mrbeast-makes-more-money-from-feastables-chocolate-than-youtube": ["MrBeast makes more money from Feastables chocolate than YouTube", "Bloomberg", "2025-03-10", 1]
+ },
+ "businesses": {
+  "feastables": {
+   "_why": "The $250M figure is reported 2024 sales (revenue), not a valuation. Valuation is undisclosed; Feastables is majority-owned by Beast Industries.",
+   "vtype": "Undisclosed", "vlow": null, "vhigh": null, "cls": "Undisclosed", "rank": 0,
+   "revenue": {"amount": 250000000, "period": "2024", "kind": "Reported sales", "note": "About $250M in 2024 sales, from investor documents reported by Bloomberg.", "src": ["https://www.bloomberg.com/news/articles/2025-03-10/mrbeast-makes-more-money-from-feastables-chocolate-than-youtube"]}
+  },
+  "beast-industries": {
+   "_why": "Announced $200M BitMine investment (Jan 2026) was missing from capital raised.",
+   "raised": 200000000, "rstatus": "Amount",
+   "rounds": [{"date": "2026-01-15", "amount": 200000000, "val": 5000000000, "lead": "BitMine Immersion Technologies", "state": "Completed", "src": ["https://news.crunchbase.com/?p=93035", "https://www.axios.com/pro/all-deals/2026/01/15/pro-rata-premium-first-look-jan152026"]}],
+   "raisedNote": "Only the January 2026 round is publicly disclosed."
+  },
+  "step": {
+   "_why": "Acquired by Beast Industries (announced 9 Feb 2026, price undisclosed). Beast's $5B valuation (Jan 2026) predates the deal, so Step is not double-counted.",
+   "parent": "beast-industries",
+   "acq": {"date": "2026-02-09", "buyer": "beast-industries", "price": null, "state": "Announced", "src": ["https://techcrunch.com/2026/02/09/mrbeasts-company-buys-gen-z-focused-fintech-app-step/"]}
+  },
+  "skims": {
+   "_why": "$225M was the November 2025 round only. Capital raised now sums the four disclosed rounds.",
+   "raised": 889000000, "rstatus": "Amount",
+   "desc": "Shapewear and apparel brand co-founded by Kim Kardashian and Jens Grede in 2019. Raised $225M led by Goldman Sachs Alternatives at a $5B valuation in November 2025.",
+   "rounds": [
+    {"date": "2021-04-09", "amount": 154000000, "val": 1600000000, "lead": "Thrive Capital", "state": "Completed", "src": ["https://labusinessjournal.com/?p=105714"]},
+    {"date": "2022-01-27", "amount": 240000000, "val": 3200000000, "lead": "Lone Pine Capital", "state": "Completed", "src": ["https://www.cnbc.com/2022/01/27/kim-kardashians-skims-doubles-valuation-to-3point2-billion-after-latest-fundraise-.html"]},
+    {"date": "2023-07-19", "amount": 270000000, "val": 4000000000, "lead": "Wellington Management", "state": "Completed", "src": ["https://www.retaildive.com/news/skims-valued-at-5b-as-it-plans-store-expansion/805401/"]},
+    {"date": "2025-11-12", "amount": 225000000, "val": 5000000000, "lead": "Goldman Sachs Alternatives", "state": "Completed", "src": ["https://am.gs.com/en-int/advisors/news/press-release/2025/skims"]}],
+   "raisedNote": "Sum of four disclosed rounds (2021 to 2025). Earlier seed funding, if any, is not included."
+  }
+ }
+}

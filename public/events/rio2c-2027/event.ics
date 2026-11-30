@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-018-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270418
+SUMMARY:Rio2C 2027
+LOCATION:Cidade das Artes\, Rio de Janeiro\, Rio de Janeiro\, Brazil
+DESCRIPTION:Official website: https://www.rio2c.com/en/
+URL:https://famevest.com/events/rio2c-2027
+END:VEVENT
+END:VCALENDAR

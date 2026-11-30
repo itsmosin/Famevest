@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-003-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
+SUMMARY:Creator Economy Live East 2027
+LOCATION:New York Marriott Marquis\, New York\, United States
+DESCRIPTION:Official website: https://www.creatoreconomylive.com/
+URL:https://famevest.com/events/creator-economy-live-east-2027
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-001-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270111
+SUMMARY:1 Billion Followers Summit 2027
+LOCATION:Emirates Towers and Museum of the Future\, Dubai\, Dubai\, United Arab Emirates
+DESCRIPTION:Official website: https://www.1billionsummit.com/
+URL:https://famevest.com/events/1-billion-followers-summit-2027
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-007-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270928
+DTEND;VALUE=DATE:20271001
+SUMMARY:VidSummit 2027
+LOCATION:500 W Las Colinas Blvd\, Irving\, TX\, Dallas\, United States
+DESCRIPTION:Official website: https://www.vidsummit.com/
+URL:https://famevest.com/events/vidsummit-2027
+END:VEVENT
+END:VCALENDAR

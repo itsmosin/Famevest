@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-004-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270304
+SUMMARY:ANA Creator Marketing Conference 2027
+LOCATION:Waldorf Astoria Las Vegas\, Las Vegas\, United States
+DESCRIPTION:Official website: https://www.ana.net/content/show/id/ms-infl-mar27
+URL:https://famevest.com/events/ana-creator-marketing-conference-2027
+END:VEVENT
+END:VCALENDAR

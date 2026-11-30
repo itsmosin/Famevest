@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-016-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270613
+SUMMARY:WMF Creators Fest 2027
+LOCATION:BolognaFiere\, Bologna\, Italy
+DESCRIPTION:Official website: https://en.wemakefuture.it/next/events/creators-fest/
+URL:https://famevest.com/events/wmf-creators-fest-2027
+END:VEVENT
+END:VCALENDAR

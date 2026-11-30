@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-026-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271107
+SUMMARY:TBEX North America 2027
+LOCATION:Renaissance Shoals Resort & Spa\, The Shoals\, United States
+DESCRIPTION:Official website: https://tbexcon.com/tbex-north-america-2027/
+URL:https://famevest.com/events/tbex-north-america-2027
+END:VEVENT
+END:VCALENDAR

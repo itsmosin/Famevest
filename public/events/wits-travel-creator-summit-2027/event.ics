@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-024-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270524
+SUMMARY:WITS Travel Creator Summit 2027
+LOCATION:University of Michigan\, Ann Arbor\, Ann Arbor\, United States
+DESCRIPTION:Official website: https://witsummit.com/annarbor
+URL:https://famevest.com/events/wits-travel-creator-summit-2027
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-005-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270524
+SUMMARY:TwitchCon Europe 2027
+LOCATION:Berlin\, Germany
+DESCRIPTION:Official website: https://www.twitchcon.com/
+URL:https://famevest.com/events/twitchcon-europe-2027
+END:VEVENT
+END:VCALENDAR

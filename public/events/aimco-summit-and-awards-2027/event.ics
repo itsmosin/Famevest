@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-014-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:AiMCO Summit and Awards 2027
+LOCATION:Roundhouse\, Kensington NSW\, Sydney\, Australia
+DESCRIPTION:Official website: https://aimco.org.au/aimco-summit-awards-2026
+URL:https://famevest.com/events/aimco-summit-and-awards-2027
+END:VEVENT
+END:VCALENDAR

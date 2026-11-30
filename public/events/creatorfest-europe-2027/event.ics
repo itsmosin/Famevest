@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-008-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270715
+SUMMARY:CreatorFest Europe 2027
+LOCATION:Magazine London\, Greenwich Peninsula\, London\, United Kingdom
+DESCRIPTION:Official website: https://creatorfest.com/
+URL:https://famevest.com/events/creatorfest-europe-2027
+END:VEVENT
+END:VCALENDAR

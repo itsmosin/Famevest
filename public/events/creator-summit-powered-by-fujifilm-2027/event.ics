@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-011-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
+SUMMARY:Creator Summit Powered by Fujifilm 2027
+LOCATION:Powerhouse Parramatta\, Sydney\, Australia
+DESCRIPTION:Official website: https://www.fujifilm.com/au/en/news/Creator-Summit-2027-announce
+URL:https://famevest.com/events/creator-summit-powered-by-fujifilm-2027
+END:VEVENT
+END:VCALENDAR

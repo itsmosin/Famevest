@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-009-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270626
+SUMMARY:LIONS Creators at Cannes Lions 2027
+LOCATION:Cannes\, France
+DESCRIPTION:Official website: https://www.canneslions.com/festival/experiences/lions-creators
+URL:https://famevest.com/events/lions-creators-at-cannes-lions-2027
+END:VEVENT
+END:VCALENDAR

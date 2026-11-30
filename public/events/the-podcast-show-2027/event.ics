@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-010-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270521
+SUMMARY:The Podcast Show 2027
+LOCATION:Business Design Centre\, Islington\, London\, United Kingdom
+DESCRIPTION:Official website: https://www.thepodcastshowlondon.com/about
+URL:https://famevest.com/events/the-podcast-show-2027
+END:VEVENT
+END:VCALENDAR

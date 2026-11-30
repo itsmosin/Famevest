@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famevest//Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:evt-021-2027@famevest.com
+DTSTAMP:20261126T000000Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270927
+SUMMARY:Create & Cultivate Festival 2027
+LOCATION:Los Angeles\, United States
+DESCRIPTION:Official website: https://www.createcultivate.com/festival
+URL:https://famevest.com/events/create-cultivate-festival-2027
+END:VEVENT
+END:VCALENDAR
