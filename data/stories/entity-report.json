@@ -1,1 +1,127 @@
-{}
+{
+ "fv-01": {
+  "linked": [
+   "creator:kim-kardashian",
+   "company:skims",
+   "creator:mrbeast",
+   "company:beast-industries",
+   "company:feastables",
+   "creator:bill-simmons",
+   "company:the-ringer",
+   "creator:mark-rober",
+   "company:crunchlabs"
+  ],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "Hailey Bieber",
+   "rhode"
+  ]
+ },
+ "fv-02": {
+  "linked": [
+   "company:viewstats",
+   "creator:mrbeast",
+   "company:focus-friend",
+   "creator:hank-green"
+  ],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "Honey B Games"
+  ]
+ },
+ "fv-03": {
+  "linked": [
+   "creator:dax-shepard"
+  ],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "Hello Bello",
+   "rhode"
+  ]
+ },
+ "fv-04": {
+  "linked": [],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "Slow Ventures",
+   "Jonathan Katz-Moses"
+  ]
+ },
+ "fv-05": {
+  "linked": [
+   "company:the-ringer",
+   "creator:bill-simmons"
+  ],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "rhode",
+   "e.l.f. Beauty",
+   "Casamigos",
+   "Aviation Gin",
+   "Davos Brands",
+   "Diageo",
+   "Spotify"
+  ]
+ },
+ "fv-06": {
+  "linked": [
+   "creator:mark-rober",
+   "company:crunchlabs"
+  ],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "Jonathan Katz-Moses",
+   "Slow Ventures"
+  ]
+ },
+ "fv-07": {
+  "linked": [
+   "creator:kim-kardashian",
+   "company:skims",
+   "company:dude-perfect"
+  ],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "Jens Grede",
+   "Emma Grede",
+   "Andrew Yaffe",
+   "Good American"
+  ]
+ },
+ "fv-08": {
+  "linked": [],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "rhode",
+   "e.l.f. Beauty"
+  ]
+ },
+ "fv-09": {
+  "linked": [
+   "company:dude-perfect",
+   "company:the-ringer",
+   "creator:bill-simmons",
+   "creator:sidemen"
+  ],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "Highmount Capital",
+   "Spotify",
+   "Side+"
+  ]
+ },
+ "fv-10": {
+  "linked": [
+   "company:skims",
+   "company:focus-friend",
+   "company:viewstats",
+   "company:dude-perfect"
+  ],
+  "matched_not_mentioned": [],
+  "no_index_profile": [
+   "IAB",
+   "Slow Ventures",
+   "rhode"
+  ]
+ }
+}
