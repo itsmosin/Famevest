@@ -1,5 +1,5 @@
 /* Famevest Stories: editorial layer on top of events.css tokens */
-:root{--text:"Source Serif 4",Georgia,"Times New Roman",serif;--measure:690px}
+:root{--text:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--measure:690px}
 .kick{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--clay);text-decoration:none}
 a.kick:hover{text-decoration:underline;text-underline-offset:3px}
 .draft-pill{font-style:normal;font-size:10.5px;letter-spacing:.06em;background:#fff3c8;color:#6b5200;border:1px solid #ecd889;border-radius:999px;padding:2px 8px}

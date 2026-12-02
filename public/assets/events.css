@@ -1,6 +1,7 @@
+@font-face{font-family:"Urbanist";src:url("fonts/Urbanist.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* Famevest Events — shares the main site's tokens, type and components */
 :root{--paper:#EBE6DD;--ink:#0F1222;--muted:#5d5a57;--faint:#8a847d;--line:#DCD4C7;--line2:#CBC1B1;--peach:#DCE2F1;--peach2:#E4E8F3;--clay:#002581;--soft:#E3DCD0;--green:#286344;--greenbg:#E2DACD;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--shadow:0 1px 2px rgba(17,17,17,.04),0 8px 28px rgba(17,17,17,.08);--brand:#002581;--brand2:#13389C;--hh:64px}
+  --serif:"Urbanist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--shadow:0 1px 2px rgba(17,17,17,.04),0 8px 28px rgba(17,17,17,.08);--brand:#002581;--brand2:#13389C;--hh:64px}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5}
 a{color:inherit}
@@ -408,3 +409,6 @@ footer .brand .wm{height:22px}
   .navlinks .mx .mx-cta p{font-size:14px;color:var(--muted);margin:12px 0 0}
   .navlinks .mx .mx-sub{height:54px;border-radius:14px;width:100%;margin:0;font-size:17px}
 }
+
+/* Urbanist headings: slightly heavier than the old serif to hold the same presence */
+h1,h2,h3{font-weight:700}

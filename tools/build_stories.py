@@ -295,7 +295,7 @@ def page_story(S, a, by_id, shown_ids, C, B, report):
                        active="stories", og_image=og, extra=meta_extra + FONTS, css_extra=("stories.css",)).replace(f'<meta property="og:title" content="{E(a["seo_title"])} | {BRAND}">', f'<meta property="og:title" content="{E(a["og_title"])}">').replace(f'<meta property="og:description" content="{E(a["meta_description"])}">', f'<meta property="og:description" content="{E(a["og_description"])}">')
             + body + foot(S, path))
 
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">'
+FONTS = ""
 
 def page_hub(S, shown, live, activity):
     path = "stories"
