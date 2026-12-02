@@ -850,6 +850,105 @@ img.ph{box-shadow:0 0 0 2px #fff,0 2px 8px -2px rgba(20,18,15,.28)}
 
 /* Urbanist headings */
 h1,h2,h3{font-weight:700}
+
+/* ================= Updates pack: homepage + Index ================= */
+/* headlines near-black; accent colour kept for buttons, links, selected filters and graphics */
+h1,h2,h3,.hero h1,.mhead h1,.phead h1,.page-hero h1{color:var(--ink)}
+/* compact hero (about half the old height) */
+.hero{padding:28px 0 18px!important;max-width:760px}
+.hero h1{font-size:clamp(34px,4.4vw,54px)!important;letter-spacing:-1.6px!important;margin:0 0 10px!important}
+.hero p{font-size:17px!important;margin:0 auto 18px!important}
+.usearch .box{height:50px}
+.hero .hstats{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin:14px 0 0!important;font-size:14px!important;color:var(--muted)}
+.hero .hstats b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.ixbar{margin-top:22px!important}
+body.usvis .msearch-btn{display:none!important}
+/* table: left-aligned text, right-aligned figures */
+.ix th,.ix td{text-align:left!important}
+.ix th.r,.ix td.r{text-align:right!important}
+.ix th.c-rk,.ix td.c-rk{text-align:center!important}
+.ix th.c-fo,.ix td.c-fo{text-align:center!important;width:52px}
+.ix .ent,.ix .pf{justify-content:flex-start!important}
+.ix .ent>div{text-align:left!important;display:flex;flex-direction:column;align-items:flex-start}
+.ix .ent{gap:11px}
+.ix td{height:56px}
+.msub2,.mraised{display:none}
+/* images with consistent sizes and placeholders */
+.av{position:relative;display:inline-block;flex:none;overflow:hidden;vertical-align:middle;background:#fff}
+.av>svg{position:absolute;inset:0;width:100%;height:100%}
+.av>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0!important;border-radius:0!important;box-shadow:none!important}
+.av-r{border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 1px 4px -1px rgba(20,18,15,.25)}
+.av-s{border-radius:24%;box-shadow:inset 0 0 0 1px var(--line)}
+.av-s.fav>img{object-fit:contain;padding:18%;background:#fff}
+.phead .av{box-shadow:0 0 0 4px #fff,0 10px 28px -10px rgba(20,18,15,.45)}
+/* small circular follow button */
+.fol{width:30px!important;height:30px!important;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center;border:1px solid var(--line2)!important;background:#fff!important;color:var(--brand)!important}
+.fol:hover{border-color:var(--brand)!important;background:#EEF1FA!important}
+.fol.on{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
+.fol svg{width:14px;height:14px}
+th.c-fo,td.c-fo{width:52px!important}
+/* estimates distinguishable from reported figures */
+.ix .est,.est{font-style:italic;color:#4f4b46}
+.ix .est::after{content:"est.";font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--faint);margin-left:4px;vertical-align:1px}
+/* links next to filters */
+.ixbar{flex-wrap:wrap}
+.ixlinks{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:14px}
+.ixlinks a,.ixlinks button{background:none;border:0;padding:0;color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;font-size:14px}
+/* pagination row + disclaimer */
+.ix-count{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:13.5px}
+.perpage{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+.perpage .sel{height:34px;width:auto;padding:0 30px 0 12px}
+.ixdisc{max-width:860px;margin:14px auto 0;text-align:center;font-size:12.5px;line-height:1.6;color:var(--faint)}
+.ixdisc b{color:var(--muted)}.ixdisc .nowrap{white-space:nowrap}
+.ixdisc a{color:var(--brand);font-weight:600}
+.hstories{margin-top:44px!important}
+@media (max-width:820px){
+  .hero{padding:18px 0 4px!important}
+  .hero h1{font-size:32px!important;letter-spacing:-1px!important}
+  .hero p{font-size:15.5px!important;margin-bottom:14px!important}
+  .hero .hstats{gap:4px 14px;font-size:13px!important;margin-top:12px!important}
+  .ixbar{margin-top:16px!important}
+  .ixlinks{margin:0;justify-content:flex-start;font-size:13.5px;order:3}
+  .ix-count{flex-direction:column;gap:8px}
+  .ixdisc{font-size:12px;text-align:left}
+  .ix-foot,.ixdisc{scroll-margin-bottom:90px}
+  #app{padding-bottom:12px}
+}
+@media (max-width:620px){
+  /* one combined column: picture, name, primary company +X; value on the right */
+  .ix tbody tr{grid-template-columns:22px minmax(0,1fr) auto 8px!important;grid-template-areas:"rk ent val ch"!important;padding:9px 12px 9px 8px!important;column-gap:10px!important;min-height:0}
+  .ix td{height:auto!important}
+  .ix td:nth-child(3){display:none!important}
+  .ix.v-companies td:nth-child(2){grid-area:ent!important}
+  .ix td:nth-child(2),.ix td:nth-child(2) .ent{display:flex!important}
+  .ix .ent{gap:10px;align-items:center;min-width:0}
+  .ix .ent>div{min-width:0}
+  .ix .ent .nm{font-size:15.5px!important;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .ix .ent .tag{display:none!important}
+  .ix .msub2{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:1px}
+  .ix .msub2 b{color:var(--brand);font-weight:600}
+  .ix td:nth-child(4){display:flex!important;flex-direction:column;align-items:flex-end;justify-content:center;font-size:15px!important}
+  .ix .mraised{display:block;font-size:11.5px;color:var(--faint);font-weight:500;font-style:normal;margin-top:1px}
+  .ix.s-raised td:nth-child(4) .mraised{display:none}
+  .ix .est::after{display:none}
+  .ix td.c-fo{display:none!important}
+}
+
+.fsocial{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px}.fsocial a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);color:var(--ink);background:#fff;transition:all .15s}.fsocial a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (max-width:820px){.hero .hstats{display:flex!important}}
+
+/* profile extras + per-metric sources */
+.msrc{color:var(--brand);font-weight:600;text-decoration:none;white-space:nowrap}
+.msrc:hover{text-decoration:underline}
+.mkv .msrc{font-size:13px;margin-left:4px}
+.xbio{font-size:16px;line-height:1.6;color:#3f3c38;max-width:720px;margin:14px 0 8px}
+.xsoc{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:var(--muted);margin:0 0 6px}
+.xsoc a{color:var(--brand);font-weight:600}
+.msub a{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+
+.pgrid>div,.pgrid>aside{min-width:0}
+.li .t{min-width:0}
+@media (max-width:820px){.li .t span{white-space:normal}}
 </style>
 </head>
 <body>
@@ -941,7 +1040,8 @@ CREATORS.forEach(c=>{
   c.valN=c.biz.filter(b=>b.vtype!=="Undisclosed").length; c.raisedCovN=c.biz.filter(b=>b.rstatus==="Amount").length;
   // capital raised: combined disclosed amounts of active companies (each company counted once)
   const ids=new Set(act.map(b=>b.id));const amt=act.filter(b=>b.rstatus==="Amount"&&!(b.parent&&b.rank===0&&ids.has(b.parent))); // subsidiaries counted inside a parent in the same portfolio roll up into it
-  c.raisedV=amt.length?amt.reduce((s,b)=>s+b.raised,0):null; c.raisedN=amt.length; c.raisedUnd=act.filter(b=>b.rstatus==="Undisclosed").length;
+  c.raisedV=amt.length?amt.reduce((s,b)=>s+b.raised,0):null; c.raisedN=amt.length; c.raisedCovN=amt.length; c.raisedParts=amt.sort((a,b)=>b.raised-a.raised);
+  c.raisedSkip=act.filter(b=>b.rstatus==="Amount"&&!amt.includes(b)); c.raisedUnd=act.filter(b=>b.rstatus==="Undisclosed").length;
 });
 // Rankings are sequential (1, 2, 3...): equal values are ordered by capital raised, then name.
 BIZ.filter(b=>b.rv).sort((a,b)=>(b.rv-a.rv)||((b.raisedV||0)-(a.raisedV||0))||a.name.localeCompare(b.name)).forEach((b,i)=>b.pos=i+1);
@@ -975,7 +1075,7 @@ const pvText=c=>c.pvV?usd(c.pvV)+(c.hasFloor?"+":""):null;
 function pvCell(c){const v=pvText(c);if(!v)return NA(c.links.every(l=>!B[l.b].active)?"No active companies.":"Undisclosed: none of this creator's active companies has a disclosed value.");
   return `<span class="${c.est?"est":""}" data-tip="${esc("Combined disclosed valuations of "+c.name+"'s active companies. Not personal net worth or equity value."+(c.est?" ~ includes estimates.":"")+(c.hasFloor?" + includes lower bounds (at least).":"")+` Disclosed valuations for ${c.valN} of ${c.n} companies.`)}" tabindex="0">${c.est?"~":""}${v}</span>`}
 function craisedCell(c){if(c.raisedV==null)return NA("No disclosed capital raised across this creator's active companies.");
-  return `<span data-tip="${esc(`Combined disclosed capital raised by ${c.raisedN} active ${c.raisedN===1?"company":"companies"}${c.raisedUnd?`; ${c.raisedUnd} undisclosed`:""}.`)}" tabindex="0">${usd(c.raisedV)}</span>`}
+  return `<span data-tip="${esc(`Disclosed capital raised: ${c.raisedParts.map(b=>b.name+" "+usd(b.raised)).join(" + ")}.${c.raisedSkip.length?` ${c.raisedSkip.map(b=>b.name).join(", ")} is counted inside its parent, not added again.`:""}${c.raisedUnd?` ${c.raisedUnd} undisclosed.`:""}`)}" tabindex="0">${usd(c.raisedV)}</span>`}
 const statusPill=s=>`<span class="pill ds-${s}" data-tip="${s==="Verified"?"Reviewed and verified by Famevest.":s==="Disputed"?"Some facts on this profile are disputed.":"Sourced, not yet independently verified by Famevest."}" tabindex="0">${s}</span>`;
 const activePill=b=>`<span class="pill ${b.active?"st-Active":"st-Inactive"}">${b.active?"Active":"Inactive"}</span>`;
 function track(name,props={}){try{(window.dataLayer=window.dataLayer||[]).push({event:name,...props,utm:UTM})}catch(e){}}
@@ -1004,15 +1104,23 @@ const PAL=["#DCE2F1","#EFEAE2","#DCE2F1","#E2DACD","#E7E1D7","#D3DBEF","#C9D4EE"
 function initials(name){const w=name.replace(/\(.*?\)/g,"").replace(/[^\p{L}\p{N}\s]/gu,"").trim().split(/\s+/).filter(Boolean);return ((w[0]?.[0]||"")+(w[1]?.[0]||"")).toUpperCase()||name[0]}
 function initialsSVG(name,size,round){const bg=PAL[hash(name)%PAL.length];return `<svg class="${round?"ph":"sq"}" width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true" style="${round?"":"border:0"}"><rect width="100" height="100" rx="${round?50:22}" fill="${bg}"/><text x="50" y="62" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="${initials(name).length>1?34:40}" fill="#111">${esc(initials(name))}</text></svg>`}
 // creator photo (falls back to initials if missing or blocked)
-function photo(c,size=28){return c.photo?`<img class="ph" src="${esc(c.photo)}" width="${size}" height="${size}" alt=""${c.photoCredit?` title="Photo: ${esc(c.photoCredit)}"`:""} loading="lazy" onerror="this.remove()">`:""}
+function photo(c,size=28){return `<span class="av av-r" style="width:${size}px;height:${size}px">${initialsSVG(c.name,size,true)}${c.photo?`<img src="${esc(c.photo)}" width="${size}" height="${size}" alt=""${c.photoCredit?` title="Photo: ${esc(c.photoCredit)}"`:""} loading="lazy" onerror="this.remove()">`:""}</span>`}
 // company logo (falls back to initials tile)
-function logo(b,size=28){return b.logo?`<img class="sq" src="${esc(b.logo)}" width="${size}" height="${size}" alt=""${b.logoCredit?` title="Logo: ${esc(b.logoCredit)}"`:""} loading="lazy" onerror="this.remove()">`:""}
+function logo(b,size=28){const fav=b.logo&&b.logo.includes("icons.duckduckgo.com");return `<span class="av av-s${fav?" fav":""}" style="width:${size}px;height:${size}px">${initialsSVG(b.name,size,false)}${b.logo?`<img src="${esc(b.logo)}" width="${size}" height="${size}" alt=""${b.logoCredit?` title="Logo: ${esc(b.logoCredit)}"`:""} loading="lazy" onerror="this.remove()">`:""}</span>`}
 // portfolio chip: logo + name (Index shows one, then +X)
 function pchip(b){return `<a class="pfc" href="#company-${b.id}" data-tip="${esc(b.name+(b.active?"":" (inactive)")+(valText(b)?" · "+(b.est?"~":"")+valText(b):""))}">${logo(b,20)}<span>${esc(b.name)}</span></a>`}
 function cchip(c){return `<a class="pfc" href="#creator-${c.id}" data-tip="${esc(c.name)}">${photo(c,20)}<span>${esc(c.name)}</span></a>`}
 function chip(b,dx){return `<a class="lg ${b.logo?"":"txt"} ${dx?"dx":""}" href="#company-${b.id}" data-tip="${esc(b.name+(b.active?"":" (inactive)"))}" data-tapfirst>${b.logo?`<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" onerror="this.parentNode.classList.add('txt');this.parentNode.textContent=${esc(JSON.stringify(b.name))}">`:esc(b.name)}</a>`}
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
 {const M=window.FV_MEDIA||{};Object.entries(M.creators||{}).forEach(([id,m])=>{if(C[id])Object.assign(C[id],{photo:m.url,photoCredit:m.credit})});Object.entries(M.companies||{}).forEach(([id,m])=>{if(B[id]&&!(m.site&&B[id].logo))Object.assign(B[id],{logo:m.url,logoCredit:m.credit})})}
+{const X=window.FV_EXTRA||{};Object.entries(X.creators||{}).forEach(([id,x])=>{if(C[id])C[id].x=x});Object.entries(X.companies||{}).forEach(([id,x])=>{if(B[id])B[id].x=x})}
+const SOCL={instagram:"Instagram",youtube:"YouTube",tiktok:"TikTok",x:"X",linkedin:"LinkedIn"};
+const srcA=(u,label="Source")=>u?`<a class="msrc" href="${esc(u)}" target="_blank" rel="noreferrer" data-tip="${esc((SRC[u]?.[1]||host(u)))}">${label} ↗</a>`:"";
+const fmtN=n=>n>=1e9?(n/1e9).toFixed(n>=1e10?0:1).replace(/\.0$/,"")+"B":n>=1e6?(n/1e6).toFixed(n>=1e8?0:1).replace(/\.0$/,"")+"M":n>=1e3?Math.round(n/1e3)+"K":String(n);
+function xBlock(x,kind){if(!x)return "";const soc=Object.keys(SOCL).filter(k=>x[k]);
+  return `${x.bio?`<p class="xbio">${esc(x.bio)}</p>`:""}${soc.length||x.audience_total?`<div class="xsoc">${soc.map(k=>`<a href="${esc(x[k])}" target="_blank" rel="noopener">${SOCL[k]} ↗</a>`).join("")}${x.audience_total?`<span>${fmtN(x.audience_total)} followers across platforms${x.audience_as_of?` · ${esc(x.audience_as_of)}`:""}</span>`:""}${srcA(x.src)}</div>`:""}`}
+function relScore(a,b){let s=0;if(a.niche&&a.niche===b.niche)s+=3;const sa=new Set(a.biz.map(z=>z.sector));s+=2*b.biz.filter(z=>sa.has(z.sector)).length;if(a.country===b.country)s+=1;
+  if(a.pvV&&b.pvV)s+=Math.max(0,2-Math.abs(Math.log10(a.pvV)-Math.log10(b.pvV)));return s}
 BIZ.forEach(b=>{if(!b.logo&&b.web){const h=host(b.web);if(h&&h.includes("."))b.logo="https://icons.duckduckgo.com/ip3/"+h+".ico"}});
 function srcItem(u){const s=SRC[u];return `<a class="li" href="${esc(u)}" target="_blank" rel="noreferrer"><div class="t"><b>${esc(s?s[0]:host(u))}</b><span>${esc(s?.[1]||host(u))}${s?.[2]?" · "+fmt(s[2]):""}</span></div><span class="faint">↗</span></a>`}
 const ICON={search:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
@@ -1022,7 +1130,7 @@ const ICON={search:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" 
  share:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg>`,
  edit:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`};
 const folKey=(k,id)=>k+":"+id;
-const folBtn=(k,id,name)=>{const on=follows.has(folKey(k,id));return `<button class="fol ${on?"on":""}" data-follow="${k}:${id}" data-name="${esc(name)}" aria-label="${on?"Following":"Follow"} ${esc(name)}">${on?"✓ Following":"+ Follow"}</button>`};
+const folBtn=(k,id,name)=>{const on=follows.has(folKey(k,id));return `<button class="fol ${on?"on":""}" data-follow="${k}:${id}" data-name="${esc(name)}" data-tip="${on?"Following":"Follow"} ${esc(name)}: get an email when anything changes" aria-label="${on?"Following":"Follow"} ${esc(name)}">${on?ICON.check:ICON.plus}</button>`};
 
 /* tooltip + popover (hover on desktop, tap on touch) */
 const TIP=$("#tip"),POP=$("#pop"),TOUCH=matchMedia("(hover:none)").matches;
@@ -1078,7 +1186,7 @@ attachSearch($("#hq"),$("#hdrop"),{onSubmit:searchSubmit});
 const DEF={creators:{sort:"rank",dir:1},companies:{sort:"rank",dir:1}};
 const IX=Object.assign({view:"creators",q:"",page:1,per:25,scroll:0,
   creators:{niche:"",sector:"",country:"",sort:"rank",dir:1},
-  companies:{sector:"",country:"",active:"",sort:"rank",dir:1}},sstore.get("fv-ix",{}));IX.per=15;
+  companies:{sector:"",country:"",active:"",sort:"rank",dir:1}},sstore.get("fv-ix",{}));if(![25,50,100].includes(IX.per))IX.per=25;
 const saveIX=()=>sstore.set("fv-ix",IX);
 const TIPS={
   rank:"Default ranking. Click to restore it. Undisclosed values are not ranked.",
@@ -1096,7 +1204,7 @@ const TIPS={
 };
 const COLS={
   creators:[["rank","#","c-rk sl sl0",1,"rank"],["name","Creator","sl sl1",1,"creator"],["n","Portfolio","",1,"portfolio"],["pv","Value","r",1,"pv"],["raised","Raised","r",1,"craised"],["sector","Sector","",1,"sector"],["fo","","c-fo",0,"follow"]],
-  companies:[["rank","#","c-rk sl sl0",1,"rank"],["cr","Creator","sl sl1",1,"creators"],["name","Company","",1,"company"],["val","Value","r",1,"val"],["raised","Raised","r",1,"raised"],["sector","Sector","",1,"csector"],["fo","","c-fo",0,"follow"]]};
+  companies:[["rank","#","c-rk sl sl0",1,"rank"],["name","Company","sl sl1",1,"company"],["cr","Creators","",1,"creators"],["val","Value","r",1,"val"],["raised","Raised","r",1,"raised"],["sector","Sector","",1,"csector"],["fo","","c-fo",0,"follow"]]};
 const SORTLBL={rank:"default ranking",name:"name",n:"number of companies",cr:"number of creators",pv:"value",val:"value",raised:"capital raised",sector:"sector"};
 const TEXTSORT=["name","sector"];
 function sortVal(r,k,v){
@@ -1122,21 +1230,13 @@ function pageIndex(view){
   const sectors=uniq(BIZ.map(b=>b.sector)).length;
   return `<div class="wrap">
     <section class="hero" id="hero">
-      <h1>The Business Behind Fame</h1>
-      <p>Explore the businesses creators build, own, and invest in. See what each company is worth, who backed it and which deals are moving the creator economy, with every figure sourced.</p>
+      <h1>The business behind fame.</h1>
+      <p>Explore the companies creators build, own and invest in.</p>
       <div class="usearch" id="usearch"><label class="box">${ICON.search}<input id="uq" placeholder="Search creators or companies" autocomplete="off" aria-label="Search creators or companies"></label><div class="drop" id="udrop"></div></div>
+      <p class="hstats"><span><b>${CREATORS.length}</b> creators tracked</span><span><b>${BIZ.length}</b> companies tracked</span><span><b>${sectors}</b> sectors covered</span></p>
     </section>
-    <section class="ixhead"><div class="eyebrow">The Famevest Index</div><h2>Who owns what in the creator economy</h2>
-      <p>Creators are ranked by the combined disclosed value of the companies they own or back.<span class="dmore"> Switch to Companies to rank the businesses themselves. Filter by industry, sector or country, and open any row to see its sources.</span></p></section>
     <div class="ixbar" id="ixbar"></div>
     <div id="ixt"></div>
-    <section class="howit"><div class="eyebrow">How it works</div><h2>How the Index is built</h2>
-      <div class="howit-steps">
-        <div><span>1</span><h3>Ranked by disclosed value</h3><p>Creators are ranked by the combined value of their active companies, and companies by their latest valuation. Undisclosed figures show as “—” and are never counted as $0.</p></div>
-        <div><span>2</span><h3>Every company counted once</h3><p>A brand inside a parent with a disclosed valuation counts once, in the parent. Portfolio value is not personal net worth or equity.</p></div>
-        <div><span>3</span><h3>Sourced and reviewed</h3><p>Every ownership link cites a source. Anyone can suggest an edit, and editors review each change before it goes live.</p></div>
-      </div>
-      <div class="howit-cta"><a class="btn btn-dark" href="#methodology">How it works</a><button class="btn btn-line" data-modal="intake" data-cat="Submit a company">Submit a company</button></div></section>
     ${storiesStrip()}
     ${nlStrip("index")}
   </div>`;
@@ -1176,7 +1276,7 @@ function renderIxBar(){
       :opt("sector","All sectors",uniq(BIZ.map(b=>b.sector)).sort())+opt("country","All countries",byName(uniq(BIZ.map(b=>b.country))),cn)+opt("active","All statuses",["Active","Inactive"])}</div>
     ${IX.q?`<button class="qchip" id="qclear">“${esc(IX.q)}” <i>×</i></button>`:""}
     <label class="msort"><span>Sort</span><select class="sel" id="msort" aria-label="Sort by">${(v==="creators"?[["rank","Rank"],["pv","Highest value"],["raised","Most raised"],["n","Largest portfolio"],["name","Name A to Z"]]:[["rank","Rank"],["val","Highest value"],["raised","Most raised"],["cr","Most creators"],["name","Name A to Z"]]).map(([k,l])=>`<option value="${k}" ${f.sort===k?"selected":""}>${l}</option>`).join("")}</select></label></div>
-`;
+    <div class="ixlinks"><a href="#methodology">Methodology</a><button type="button" data-modal="intake" data-cat="Submit a company">Submit a company</button></div>`;
   $("#mfilter")?.addEventListener("click",openFilterSheet);
   $$("#ixbar select").forEach(s=>s.addEventListener("change",()=>{f[s.dataset.f]=s.value;s.classList.toggle("set",!!s.value);IX.page=1;renderTable();track("index_filter",{view:v,[s.dataset.f]:s.value})}));
   $("#qclear")?.addEventListener("click",()=>{IX.q="";IX.page=1;renderIxBar();renderTable()});
@@ -1193,23 +1293,26 @@ function renderTable(){
   const body=slice.map(r=>{
     if(v==="creators"){const more=r.biz.length-1;
       return `<tr data-href="#creator-${r.id}"><td class="c-rk sl sl0">${r.pos??NA("Not ranked: no disclosed portfolio value.")}</td>
-      <td class="sl sl1"><div class="ent">${photo(r,44)}<div style="min-width:0"><a class="nm" href="#creator-${r.id}">${hl(r.name,q)}</a><button class="tag" data-niche="${esc(r.niche)}" data-tip="Filter by ${esc(r.niche)}">${esc(r.niche)}</button></div></div></td>
+      <td class="sl sl1"><div class="ent">${photo(r,36)}<div style="min-width:0"><a class="nm" href="#creator-${r.id}">${hl(r.name,q)}</a><button class="tag" data-niche="${esc(r.niche)}" data-tip="Filter by ${esc(r.niche)}">${esc(r.niche)}</button><span class="msub2">${r.biz[0]?esc(r.biz[0].name):""}${more>0?` <b>+${more}</b>`:""}</span></div></div></td>
       <td><div class="pf">${pchip(r.biz[0])}${more>0?`<button class="more" data-more="c:${r.id}" aria-label="Show ${more} more ${more===1?"company":"companies"}">+${more}</button>`:""}</div></td>
-      <td class="r num">${pvCell(r)}</td><td class="r num">${craisedCell(r)}</td><td>${esc(r.sector)}</td><td class="c-fo">${folBtn("creator",r.id,r.name)}</td></tr>`}
+      <td class="r num">${pvCell(r)}${r.raisedV!=null?`<small class="mraised">Raised ${usd(r.raisedV)}</small>`:""}</td><td class="r num">${craisedCell(r)}</td><td>${esc(r.sector)}</td><td class="c-fo">${folBtn("creator",r.id,r.name)}</td></tr>`}
     const crs=r.links.map(l=>C[l.c]).sort((x,y)=>(x.pos||1e9)-(y.pos||1e9)),more=crs.length-1;
     return `<tr data-href="#company-${r.id}"><td class="c-rk sl sl0">${r.pos??NA(r.active?"Not ranked: valuation undisclosed or counted in its parent company.":"Not ranked: inactive company.")}</td>
-      <td class="sl sl1"><div class="pf">${cchip(crs[0])}${more>0?`<button class="more" data-more="b:${r.id}" aria-label="Show ${more} more ${more===1?"creator":"creators"}">+${more}</button>`:""}</div></td>
-      <td><div class="ent">${logo(r,24)}<div style="min-width:0"><a class="nm" href="#company-${r.id}">${hl(r.name,q)}</a><span class="tag" style="cursor:default">${esc(cn(r.country))}${r.active?"":` · <span style="color:var(--red)">Inactive</span>`}</span></div></div></td>
-      <td class="r num">${valCell(r)}</td><td class="r num">${raisedCell(r)}</td><td>${esc(r.sector)}</td><td class="c-fo">${folBtn("company",r.id,r.name)}</td></tr>`}).join("");
+      <td class="sl sl1"><div class="ent">${logo(r,36)}<div style="min-width:0"><a class="nm" href="#company-${r.id}">${hl(r.name,q)}</a><span class="tag" style="cursor:default">${esc(cn(r.country))}${r.active?"":` · <span style="color:var(--red)">Inactive</span>`}</span><span class="msub2">${crs[0]?esc(crs[0].name):""}${more>0?` <b>+${more}</b>`:""}</span></div></div></td>
+      <td><div class="pf">${cchip(crs[0])}${more>0?`<button class="more" data-more="b:${r.id}" aria-label="Show ${more} more ${more===1?"creator":"creators"}">+${more}</button>`:""}</div></td>
+      <td class="r num">${valCell(r)}${r.rstatus==="Amount"?`<small class="mraised">Raised ${usd(r.raised)}</small>`:""}</td><td class="r num">${raisedCell(r)}</td><td>${esc(r.sector)}</td><td class="c-fo">${folBtn("company",r.id,r.name)}</td></tr>`}).join("");
   const filtered=Object.entries(f).some(([k,x])=>!["sort","dir"].includes(k)&&x)||IX.q;
   $("#ixt").innerHTML=`<div class="tablecard">
     ${rows.length?`<div class="tscroll"><table class="ix s-${f.sort} v-${v}"><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`:`<div style="padding:56px 20px;text-align:center"><h3 style="font-size:22px;margin:0 0 6px">No matches</h3><p class="muted">Know one we're missing? <button class="clear" data-modal="intake" data-cat="Submit a company">Submit a company</button></p></div>`}
     </div>
-    <div class="ix-foot ix-foot-c">${pagerHTML(IX.page,pages)}<span>${rows.length?start+1:0}–${start+slice.length} of ${rows.length} ${v} · ${isDef?"Default ranking":`Sorted by ${SORTLBL[f.sort]} (${f.dir>0?"ascending":"descending"}) · <button class="clear" data-sort="rank">Reset</button>`}${filtered?` · <button class="clear" id="ixclear">Clear filters</button>`:""}</span></div>`;
+    <div class="ix-foot ix-foot-c">${pagerHTML(IX.page,pages)}<div class="ix-count"><span>${rows.length?start+1:0}–${start+slice.length} of ${rows.length} ${v} · ${isDef?"Default ranking":`Sorted by ${SORTLBL[f.sort]} (${f.dir>0?"ascending":"descending"}) · <button class="clear" data-sort="rank">Reset</button>`}${filtered?` · <button class="clear" id="ixclear">Clear filters</button>`:""}</span><label class="perpage">Rows per page <select class="sel" id="perpage">${[25,50,100].map(n=>`<option ${IX.per===n?"selected":""}>${n}</option>`).join("")}</select></label></div></div>
+    <p class="ixdisc">Figures in USD from public sources. Portfolio value is the combined disclosed value of a creator's active companies, not personal net worth, and no company is counted twice. <span class="nowrap"><b>~</b> estimate</span> · <span class="nowrap"><b>+</b> at least</span> · <span class="nowrap"><b>—</b> undisclosed, never $0</span>. Not investment advice. <a href="#methodology">Methodology</a></p>`;
+  $("#perpage")?.addEventListener("change",e=>{IX.per=+e.target.value;IX.page=1;renderTable();$("#ixt").scrollIntoView({block:"start"})});
   saveIX();
 }
 function bindIndex(){
   renderIxBar();renderTable();
+  {const us=$("#usearch"),hs=$("#hsearch");if(us&&"IntersectionObserver"in window){const io=new IntersectionObserver(([en])=>{document.body.classList.toggle("usvis",en.isIntersecting);hs.classList.toggle("show",!en.isIntersecting&&innerWidth>820)},{rootMargin:"-56px 0px 0px 0px"});io.observe(us);CLEANUP.push(()=>{io.disconnect();document.body.classList.remove("usvis")})}}
   attachSearch($("#uq"),$("#udrop"),{onSubmit:searchSubmit});
   $("#ixt").addEventListener("click",e=>{
     const th=e.target.closest("[data-sort]");if(th&&!e.target.closest(".i")){const f=IX[IX.view],k=th.dataset.sort;
@@ -1267,7 +1370,8 @@ function mCreatorHead(c,lk,cur){
   const note=top&&c.pvV?`${top.vlow/c.pvV>.5?"Mostly":"Largest holding:"} ${esc(top.name)}, valued at ${b2v(top)}${top.vasof?" in "+fmt(top.vasof,{month:"short",year:"numeric"}):""}. <a href="#methodology">How we calculate</a>`:`No disclosed company valuations yet. <a href="#methodology">How we calculate</a>`;
   return `<section class="mhead">
     <nav class="mcrumbs"><a href="#index">Index</a> / Creators</nav>
-    ${c.photo?`<div class="mhero">${photo(c,92)}<div class="mhero-t"><h1>${esc(c.name)}</h1><p class="msub">${c.pos?"#"+c.pos+" · ":""}${esc(c.niche)} · ${esc(cn(c.country))}</p></div></div>`:`<h1>${esc(c.name)}</h1><p class="msub">${c.pos?"#"+c.pos+" · ":""}${esc(c.niche)} · ${esc(cn(c.country))}</p>`}
+    ${c.photo?`<div class="mhero">${photo(c,92)}<div class="mhero-t"><h1>${esc(c.name)}</h1><p class="msub">${c.pos?"#"+c.pos+" · ":""}<a href="#index?industry=${encodeURIComponent(c.niche)}">${esc(c.niche)}</a> · <a href="#index?country=${encodeURIComponent(c.country)}">${esc(cn(c.country))}</a></p></div></div>`:`<h1>${esc(c.name)}</h1><p class="msub">${c.pos?"#"+c.pos+" · ":""}<a href="#index?industry=${encodeURIComponent(c.niche)}">${esc(c.niche)}</a> · <a href="#index?country=${encodeURIComponent(c.country)}">${esc(cn(c.country))}</a></p>`}
+    ${c.x?`<div class="mx-extra">${xBlock(c.x)}</div>`:""}
     ${mActions("creator",c.id,c.name)}
     <div class="mstats"><div><b>${pv?(c.est?"~":"")+esc(pv):"—"}</b><span>Portfolio${c.est?" · est.":""}</span></div><div><b>${c.all}</b><span>${c.all===1?"Business":"Businesses"}</span></div><div><b>${cur.length}</b><span>Active</span></div></div>
     <p class="mnote">${note}</p>
@@ -1278,16 +1382,17 @@ const b2v=b=>(b.est?"~":"")+valText(b);
 function mCompanyHead(b){
   const links=[...b.links].sort((x,y)=>relRank[x.rel]-relRank[y.rel]),first=links[0]&&C[links[0].c];
   const parent=b.parent?B[b.parent]:null,acq=b.acq,buyer=acq?B[acq.buyer]:null,v=valText(b);
-  const kv=[["Valuation",v?`<b>${(b.est?"~":"")+esc(v)}</b>`:`<span class="na">Undisclosed</span>`]];
+  const kv=[["Valuation",v?`<b>${(b.est?"~":"")+esc(v)}</b> ${srcA(b.vsrc[0],"")}`:`<span class="na">Undisclosed</span>`]];
   if(b.revenue)kv.push([`Revenue (${esc(b.revenue.period)})`,`<b>${usd(b.revenue.amount)}</b>`]);
   kv.push(["Raised",b.rstatus==="Amount"?`<b>${usd(b.raised)}</b>`:b.rstatus==="Bootstrapped"?`<b>Bootstrapped</b>`:`<span class="na">Undisclosed</span>`]);
   if(acq&&buyer)kv.push(["Acquired by",`<a href="#company-${buyer.id}">${esc(buyer.name)}</a>`]);
   if(parent&&!(acq&&buyer&&buyer.id===parent.id))kv.push(["Parent",`<a href="#company-${parent.id}">${esc(parent.name)}</a>`]);
   links.slice(0,3).forEach(l=>kv.push([esc(l.rel),`<a href="#creator-${l.c}">${esc(C[l.c].name)}</a>`]));
+  if(b.x?.founded)kv.push(["Founded",`<b>${esc(b.x.founded)}</b>`]);if(b.x?.headquarters)kv.push(["Headquarters",esc(b.x.headquarters)]);if(b.x?.business_model)kv.push(["Business model",esc(b.x.business_model)]);
   const a=[...b.acts].sort((x,y)=>y.date.localeCompare(x.date))[0];
   return `<section class="mhead">
     <nav class="mcrumbs"><a href="#companies">Index</a> / ${first?`<a href="#creator-${first.id}">${esc(first.name)}</a> / `:""}${esc(b.name)}</nav>
-    <h1>${esc(b.name)}</h1><p class="msub">${esc(b.sector)} · ${esc(cn(b.country))} · <span class="mtag ${b.active?"ok":"off"}">${b.acq?"Acquired":b.active?"Active":"Inactive"}</span></p>
+    <h1>${esc(b.name)}</h1><p class="msub"><a href="#companies?sector=${encodeURIComponent(b.sector)}">${esc(b.sector)}</a> · <a href="#companies?country=${encodeURIComponent(b.country)}">${esc(cn(b.country))}</a> · <span class="mtag ${b.active?"ok":"off"}">${b.acq?"Acquired":b.active?"Active":"Inactive"}</span></p>
     <p class="mdesc">${esc(b.desc)}</p>
     ${mActions("company",b.id,b.name)}
     <dl class="mkv">${kv.map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join("")}</dl>
@@ -1296,7 +1401,8 @@ function mCompanyHead(b){
 function pageCompany(id){
   const b=B[id];if(!b)return notFound();
   const vt=valText(b),parent=b.parent?B[b.parent]:null;
-  const sim=BIZ.filter(x=>x.sector===b.sector&&x.id!==b.id&&x.active).sort((x,y)=>(y.rv||0)-(x.rv||0)||x.name.localeCompare(y.name)).slice(0,5);
+  const fam=new Set([b.id,b.parent,...b.children.map(x=>x.id)].filter(Boolean)),sc=z=>z.vlow?Math.abs(Math.log10(z.vlow)-Math.log10(b.vlow||z.vlow)):9;
+  const sim=BIZ.filter(x=>x.sector===b.sector&&!fam.has(x.id)&&x.parent!==b.id&&x.active).sort((x,y)=>(b.vlow?sc(x)-sc(y):0)||(y.rv||0)-(x.rv||0)||x.name.localeCompare(y.name)).slice(0,5);
   const links=[...b.links].sort((x,y)=>relRank[x.rel]-relRank[y.rel]);
   const funding=b.acts.filter(a=>a.type==="Funding"||a.type==="New valuation");
   const own=uniq(links.flatMap(l=>l.src));
@@ -1307,9 +1413,9 @@ function pageCompany(id){
     <div class="phead dk">${logo(b,72)}<div class="id"><div class="sub">${activePill(b)}<a class="tg" href="#companies" data-setsector="${esc(b.sector)}">${esc(b.sector)}</a><a class="tg" href="#companies" data-setccountry="${esc(b.country)}">${esc(cn(b.country))}</a>${b.web?`<a href="${esc(b.web)}" target="_blank" rel="noreferrer" class="ul">${esc(host(b.web))} ↗</a>`:""}</div><h1>${esc(b.name)}</h1><p class="muted" style="margin:0;font-size:16.5px;max-width:680px">${esc(b.desc)}</p></div>${profileActions("company",b.id,b.name)}</div>
     ${parent||acq?`<div class="callout dk">${acq&&buyer?`Acquired by <a href="#company-${buyer.id}" class="ul"><b>${esc(buyer.name)}</b></a> (${esc(acq.state.toLowerCase())} ${fmt(acq.date)}; price ${acq.price?usd(acq.price):"not disclosed"}).`:`Part of <a href="#company-${parent.id}" class="ul"><b>${esc(parent.name)}</b></a>.`}${parent&&b.rank===0&&parent.vtype!=="Undisclosed"?` Its value is counted once, inside ${esc(parent.name)}'s valuation, so it is excluded from rankings and portfolio values.`:""}</div>`:""}
     <div class="tiles dk">
-      <div class="tile"><small>Valuation</small><b>${vt?`<span class="${b.est?"est":""}" data-tip="${esc(valTip(b))}">${b.est?"~":""}${esc(vt)}</span>`:"—"}</b><span class="asof">${typeLabel(b)}${b.vasof&&vt?" · as of "+fmt(b.vasof):""}${b.cur?` · converted to USD from ${esc(b.cur)}`:""}</span></div>
-      <div class="tile"><small>Capital raised</small><b>${b.rstatus==="Amount"?usd(b.raised):b.rstatus==="Bootstrapped"?"Bootstrapped":"—"}</b><span class="asof">${b.rstatus==="Amount"?esc(b.raisedNote||(b.rounds?.length?`Across ${b.rounds.length} disclosed ${b.rounds.length===1?"round":"rounds"}`:"Disclosed total")):b.rstatus==="Bootstrapped"?"No outside capital reported":"Not disclosed"}</span></div>
-      ${b.revenue?`<div class="tile"><small>Revenue</small><b>${usd(b.revenue.amount)}</b><span class="asof">${esc(b.revenue.kind)}, ${esc(b.revenue.period)}</span></div>`:`<div class="tile"><small>Index rank</small><b>${b.pos?"#"+b.pos:"—"}</b><span class="asof">${b.pos?"Active companies by valuation":b.active?"Not ranked: valuation undisclosed or counted in parent":"Not ranked: inactive"}</span></div>`}
+      <div class="tile"><small>Valuation</small><b>${vt?`<span class="${b.est?"est":""}" data-tip="${esc(valTip(b))}">${b.est?"~":""}${esc(vt)}</span>`:"—"}</b><span class="asof">${typeLabel(b)}${b.vasof&&vt?" · as of "+fmt(b.vasof):""}${b.cur?` · converted to USD from ${esc(b.cur)}`:""}${vt?" · "+srcA(b.vsrc[0]):""}</span></div>
+      <div class="tile"><small>Capital raised</small><b>${b.rstatus==="Amount"?usd(b.raised):b.rstatus==="Bootstrapped"?"Bootstrapped":"—"}</b><span class="asof">${b.rstatus==="Amount"?esc(b.raisedNote||(b.rounds?.length?`Across ${b.rounds.length} disclosed ${b.rounds.length===1?"round":"rounds"}`:"Disclosed total")):b.rstatus==="Bootstrapped"?"No outside capital reported":"Not disclosed"}${b.rstatus==="Amount"?" · "+srcA((b.rounds||[]).flatMap(r=>r.src)[0]||b.acts.filter(a=>a.type==="Funding").flatMap(a=>a.src)[0]||b.vsrc[0]):""}</span></div>
+      ${b.revenue?`<div class="tile"><small>Revenue</small><b>${usd(b.revenue.amount)}</b><span class="asof">${esc(b.revenue.kind)}, ${esc(b.revenue.period)}${b.revenue.src?.[0]?" · "+srcA(b.revenue.src[0]):""}</span></div>`:`<div class="tile"><small>Index rank</small><b>${b.pos?"#"+b.pos:"—"}</b><span class="asof">${b.pos?"Active companies by valuation":b.active?"Not ranked: valuation undisclosed or counted in parent":"Not ranked: inactive"}</span></div>`}
     </div>
     <div class="pgrid"><div>
       <div class="sec"><h3>Key people</h3><div class="list">${links.map(l=>{const c=C[l.c];return `<a class="li" href="#creator-${c.id}">${photo(c,44)}<div class="t"><b>${esc(c.name)}</b><span>${esc(l.rel)} · ${esc(c.niche)}${l.conf?" · relationship confirmed "+fmt(l.conf):""}</span></div><span class="faint">→</span></a>`}).join("")}</div></div>
@@ -1321,7 +1427,7 @@ function pageCompany(id){
       ${sim.length?`<div class="sec"><h3>Similar companies <a href="#companies" data-setsector="${esc(b.sector)}">See all</a></h3><div class="list">${sim.map(x=>`<a class="li" href="#company-${x.id}">${logo(x,34)}<div class="t"><b>${esc(x.name)}</b><span>${esc(x.links.map(l=>C[l.c].name).slice(0,2).join(", "))} · ${esc(cn(x.country))}</span></div><div class="rt">${valCell(x)}</div></a>`).join("")}</div></div>`:""}
     </div>
     <aside class="side">
-      <div class="box"><h4>Company facts</h4><dl class="kv"><dt>Sector</dt><dd>${esc(b.sector)}</dd><dt>Country</dt><dd>${esc(cn(b.country))}</dd><dt>Status</dt><dd>${b.acq?"Acquired":b.active?"Active":"Inactive"}</dd><dt>Valuation</dt><dd>${typeLabel(b)}${b.vasof&&vt?`, ${fmt(b.vasof,{month:"short",year:"numeric"})}`:""}</dd>${b.revenue?`<dt>Revenue</dt><dd>${usd(b.revenue.amount)} (${esc(b.revenue.period)})</dd>`:""}${b.pos?`<dt>Index rank</dt><dd>#${b.pos}</dd>`:""}${parent?`<dt>Parent</dt><dd><a href="#company-${parent.id}" class="ul">${esc(parent.name)}</a></dd>`:""}${b.web?`<dt>Website</dt><dd><a href="${esc(b.web)}" target="_blank" rel="noreferrer" class="ul">${esc(host(b.web))}</a></dd>`:""}</dl></div>
+      <div class="box"><h4>Company facts</h4><dl class="kv"><dt>Sector</dt><dd>${esc(b.sector)}</dd><dt>Country</dt><dd>${esc(cn(b.country))}</dd><dt>Status</dt><dd>${b.acq?"Acquired":b.active?"Active":"Inactive"}</dd>${b.x?.founded?`<dt>Founded</dt><dd>${esc(b.x.founded)}</dd>`:""}${b.x?.headquarters?`<dt>Headquarters</dt><dd>${esc(b.x.headquarters)}</dd>`:""}${b.x?.business_model?`<dt>Business model</dt><dd>${esc(b.x.business_model)}</dd>`:""}<dt>Valuation</dt><dd>${typeLabel(b)}${b.vasof&&vt?`, ${fmt(b.vasof,{month:"short",year:"numeric"})}`:""}</dd>${b.revenue?`<dt>Revenue</dt><dd>${usd(b.revenue.amount)} (${esc(b.revenue.period)})</dd>`:""}${b.pos?`<dt>Index rank</dt><dd>#${b.pos}</dd>`:""}${parent?`<dt>Parent</dt><dd><a href="#company-${parent.id}" class="ul">${esc(parent.name)}</a></dd>`:""}${b.web?`<dt>Website</dt><dd><a href="${esc(b.web)}" target="_blank" rel="noreferrer" class="ul">${esc(host(b.web))}</a></dd>`:""}</dl></div>
       ${nlBox(`Get ${esc(b.sector.toLowerCase())} launches, investments and acquisitions like ${esc(b.name)}'s every Monday.`)}
     </aside></div></div>`;
 }
@@ -1332,23 +1438,24 @@ function pageCreator(id){
   const acts=uniq([...c.acts,...c.biz.flatMap(b=>b.acts)]).sort((x,y)=>y.date.localeCompare(x.date));
   const own=uniq(c.links.flatMap(l=>l.src));
   const fin=uniq(c.biz.filter(b=>b.active).flatMap(b=>[...b.vsrc,...(b.rounds||[]).flatMap(r=>r.src),...(b.revenue?.src||[])])).filter(u=>!own.includes(u));
-  const sim=CREATORS.filter(x=>x.niche===c.niche&&x.id!==c.id).sort((x,y)=>(x.pos||1e9)-(y.pos||1e9)||x.name.localeCompare(y.name)).slice(0,5);
+  const sim=CREATORS.filter(x=>x.id!==c.id&&!x.links.some(l=>c.links.some(m=>m.b===l.b))).map(x=>[relScore(c,x),x]).filter(([s])=>s>=3).sort((a,b)=>b[0]-a[0]||(a[1].pos||1e9)-(b[1].pos||1e9)).slice(0,5).map(([,x])=>x);
   const pv=pvText(c);
   const row=l=>{const b=B[l.b];return `<a class="li" href="#company-${b.id}">${logo(b,38)}<div class="t"><b>${esc(b.name)}</b><span>${esc(l.rel)} · ${esc(b.sector)}${l.conf?" · confirmed "+fmt(l.conf,{month:"short",year:"numeric"}):""}</span></div><div class="rt">${b.acq?`<span class="pill">Acquired</span>`:activePill(b)}<div class="fin"><span><small>Value</small>${valCell(b)}</span><span><small>Raised</small>${b.rstatus==="Amount"?usd(b.raised):b.rstatus==="Bootstrapped"?"Bootstrapped":NA()}</span></div></div></a>`};
   return `<div class="wrap">${mCreatorHead(c,lk,cur)}
     <div class="crumbs dk"><a href="#index">Index</a> / <a href="#index">Creators</a> / ${esc(c.name)}</div>
     <div class="phead dk">${photo(c,112)}<div class="id"><div class="sub"><a class="pill peach tg" href="#index" data-setniche="${esc(c.niche)}">${esc(c.niche)}</a><a class="tg" href="#index" data-setcountry="${esc(c.country)}">${esc(cn(c.country))}</a>${c.platforms.length?`<span>${c.platforms.map(p=>PLAT[p]||p).join(", ")}</span>`:""}</div><h1>${esc(c.name)}</h1><p class="muted" style="margin:0;font-size:15.5px">${c.pos?`Ranked #${c.pos} by portfolio value`:"Not ranked: no disclosed portfolio value"} · ${c.all} ${c.all===1?"company":"companies"}</p></div>${profileActions("creator",c.id,c.name)}</div>
+    ${c.x?`<div class="dk">${xBlock(c.x)}</div>`:""}
     ${c.status==="Disputed"?`<div class="note" style="margin-top:16px">⚠︎ <span><b>Disputed.</b> Some facts on this profile are disputed. See sources below.</span></div>`:""}
     <div class="tiles dk">
       <div class="tile"><small>Portfolio value</small><b>${pv?`<span class="${c.est?"est":""}" data-tip="${esc("Combined disclosed valuations of active companies. Not net worth or equity value.")}">${c.est?"~":""}${esc(pv)}</span>`:"—"}</b><span class="asof">Disclosed valuations for ${c.valN} of ${c.n} ${c.n===1?"company":"companies"}</span></div>
-      <div class="tile"><small>Capital raised</small><b>${c.raisedV!=null?usd(c.raisedV):"—"}</b><span class="asof">Disclosed for ${c.raisedCovN} of ${c.n} ${c.n===1?"company":"companies"}</span></div>
+      <div class="tile"><small>Capital raised</small><b>${c.raisedV!=null?usd(c.raisedV):"—"}</b><span class="asof">${c.raisedParts.length?c.raisedParts.slice(0,3).map(b=>`${esc(b.name)} ${usd(b.raised)}`).join(" + ")+(c.raisedParts.length>3?` + ${c.raisedParts.length-3} more`:""):`Not disclosed for any of ${c.n} ${c.n===1?"company":"companies"}`}${c.raisedSkip.length?`. ${c.raisedSkip.map(b=>`${esc(b.name)} (${usd(b.raised)})`).join(", ")} sits inside ${esc(B[c.raisedSkip[0].parent].name)}, so it isn't added again`:""} · <a class="msrc" href="#csrc">Sources ↓</a></span></div>
       <div class="tile"><small>Companies</small><b>${c.all}</b><span class="asof">${past.length?`${cur.length} current, ${past.length} past`:"All current"} · statuses below</span></div>
     </div>
     <div class="pgrid"><div>
       <div class="sec dk"><h3>Portfolio</h3>${cur.length?`<div class="meta" style="margin:0 2px 6px">Current</div><div class="list">${cur.map(row).join("")}</div>`:""}${past.length?`<div class="meta" style="margin:14px 2px 6px">Past and inactive</div><div class="list">${past.map(row).join("")}</div>`:""}</div>
       ${storyList("creator:"+c.id,c.name)}
       ${acts.length?`<div class="sec"><h3>Activity</h3>${actList(acts.slice(0,12),true)}</div>`:""}
-      ${own.length||fin.length?`<div class="sec"><h3>Sources</h3>${srcGroup("Ownership and relationships",own)}${srcGroup("Financial data",fin)}<p class="faint" style="font-size:12.5px;margin:10px 2px 0">Ownership and financial figures are verified separately. <a href="#methodology" class="ul">Methodology</a></p></div>`:""}
+      ${own.length||fin.length?`<div class="sec" id="csrc"><h3>Sources</h3>${srcGroup("Ownership and relationships",own)}${srcGroup("Financial data",fin)}<p class="faint" style="font-size:12.5px;margin:10px 2px 0">Ownership and financial figures are verified separately. <a href="#methodology" class="ul">Methodology</a></p></div>`:""}
       ${sim.length?`<div class="sec"><h3>Similar creators <a href="#index" data-setniche="${esc(c.niche)}">See all</a></h3><div class="list">${sim.map(x=>`<a class="li" href="#creator-${x.id}">${photo(x,44)}<div class="t"><b>${esc(x.name)}</b><span>${x.pos?"#"+x.pos+" · ":""}${x.n} ${x.n===1?"company":"companies"} · ${esc(cn(x.country))}</span></div><div class="rt">${pvCell(x)}</div></a>`).join("")}</div></div>`:""}
     </div>
     <aside class="side">
@@ -1405,34 +1512,42 @@ function bindStories(){
 
 /* =====================================================================
    TOOLS — How much is your reach worth?
-   RATES are indicative per-1,000-view ranges. Replace with sourced benchmarks (see README).
+   BENCH: published sponsorship rate ranges per 1,000 (views, downloads or subscribers), each with its source.
+   Platforms without a published benchmark are not offered. No industry multiplier is applied (none is sourced).
    ===================================================================== */
-const RATES={YouTube:[15,35],Instagram:[8,20],TikTok:[4,12],Twitch:[6,15],Podcast:[18,40],Newsletter:[25,60],X:[5,14]};
-const NICHE_MULT={Business:1.5,Technology:1.4,"Science & engineering":1.3,Podcasting:1.2,Beauty:1.1,Fitness:1.0,Lifestyle:0.95,Family:0.95,Sports:0.95,Entertainment:0.9,Music:0.9,Gaming:0.85};
+const BENCH={
+ YouTube:{r:[15,35],unit:"views",fmt:"integration in a video",src:"Modash, influencer CPM benchmarks",url:"https://www.modash.io/blog/influencer-marketing-cpm"},
+ Instagram:{r:[15,45],unit:"views",fmt:"Reel",src:"Modash, influencer CPM benchmarks",url:"https://www.modash.io/blog/influencer-marketing-cpm"},
+ TikTok:{r:[7,25],unit:"views",fmt:"video",src:"Modash, influencer CPM benchmarks",url:"https://www.modash.io/blog/influencer-marketing-cpm"},
+ Podcast:{r:[18,26],unit:"downloads",fmt:"host-read ad (30 to 60 seconds)",src:"Libsyn Ads, podcast advertising guide",url:"https://advertising.libsyn.com/podcast-advertising-ultimate-guide"},
+ Newsletter:{r:[6.53,23.01],unit:"subscribers",fmt:"sponsorship (broad to targeted audience)",src:"Paved, newsletter sponsorship guide",url:"https://www.paved.com/blog/the-ultimate-newsletter-sponsorship-guide/"}};
+const RATES=Object.fromEntries(Object.entries(BENCH).map(([k,v])=>[k,v.r]));
+const NICHE_MULT=Object.fromEntries(uniq(CREATORS.map(c=>c.niche)).map(n=>[n,1]));
 const T={handle:"",platform:"YouTube",followers:"",views:"",niche:"Business"};
 const usdShort=n=>n>=1e6?"$"+(n/1e6).toFixed(1)+"M":n>=1e3?"$"+(Math.round(n/100)/10)+"K":"$"+Math.round(n);
 function pageTools(){return `<div class="wrap toolpage">
-  <section class="page-hero"><div class="eyebrow" style="color:var(--clay)">Tools</div><h1>How much is your reach worth?</h1><p>Enter your handle and audience for an instant sponsorship-value preview, then see creators in your industry who turned reach into companies.</p></section>
-  <section class="how" aria-labelledby="how-h"><h2 id="how-h">How it works</h2><ol>
-    <li><b>Enter your reach</b><span>Your handle, platform, industry, followers and average views per post.</span></li>
-    <li><b>See your preview</b><span>An estimated value per sponsored post, from benchmark rate ranges for your platform and industry.</span></li>
-    <li><b>Compare and get the report</b><span>See creators in your industry who built companies, and get the full report by email if you want it.</span></li></ol>
-    <p class="faint">The result is an indicative range, not a quote or an income prediction.</p></section>
+  <section class="page-hero"><div class="eyebrow" style="color:var(--clay)">Tools</div><h1>How much is your reach worth?</h1><p>An instant sponsorship-value preview from published rate benchmarks.</p></section>
   <div class="tool"><form class="in" id="toolForm"><div class="steps"><span class="on">1 · Your reach</span><span id="st2">2 · Preview</span><span id="st3">3 · Full report</span></div>
     <label class="flabel" for="t-handle">Your handle</label><input class="sel" id="t-handle" placeholder="@yourhandle" value="${esc(T.handle)}" required>
     <div class="row2"><div><label class="flabel" for="t-platform">Main platform</label><select class="sel" id="t-platform" style="width:100%">${Object.keys(RATES).map(p=>`<option ${T.platform===p?"selected":""}>${p}</option>`).join("")}</select></div>
-    <div><label class="flabel" for="t-niche">Industry</label><select class="sel" id="t-niche" style="width:100%">${Object.keys(NICHE_MULT).sort().map(p=>`<option ${T.niche===p?"selected":""}>${p}</option>`).join("")}</select></div></div>
+    <div><label class="flabel" for="t-niche">Industry <span class="faint" style="font-weight:400">(for comparisons)</span></label><select class="sel" id="t-niche" style="width:100%">${Object.keys(NICHE_MULT).sort().map(p=>`<option ${T.niche===p?"selected":""}>${p}</option>`).join("")}</select></div></div>
     <div class="row2"><div><label class="flabel" for="t-followers">Followers / subscribers</label><input class="sel" id="t-followers" type="number" min="100" step="1" required placeholder="e.g. 250000" value="${T.followers}"></div><div><label class="flabel" for="t-views">Average views per post</label><input class="sel" id="t-views" type="number" min="10" step="1" required placeholder="e.g. 60000" value="${T.views}"></div></div>
     <button class="btn btn-dark" style="width:100%;margin-top:18px;height:46px" type="submit">See my preview</button><p class="faint" style="font-size:12px;margin:10px 0 0">No sign-up needed for the preview. Enter your own figures; you can correct them at any time.</p></form>
   <div class="out" id="toolOut"><div class="eyebrow" style="color:rgba(255,255,255,.88)">Instant preview</div><div style="margin-top:56px;color:rgba(255,255,255,.88);font-size:15px;max-width:320px">Fill in your reach to see an estimated value per sponsored post, based on benchmark rate ranges.</div></div></div>
   <div id="toolMore"></div>
+  <section class="how how-c" aria-labelledby="how-h"><h2 id="how-h">How it works</h2><ol>
+    <li><b>Enter your reach</b><span>Platform, followers and average views per post.</span></li>
+    <li><b>See your preview</b><span>Views (or downloads or subscribers) × published rates per 1,000, with the source shown.</span></li>
+    <li><b>Compare and get the report</b><span>Creators in your industry who built companies, and the full report by email. No account needed.</span></li></ol>
+    <p class="faint">An indicative range, not a quote or an income prediction.</p></section>
 </div>`}
 function bindTools(){$("#toolForm").addEventListener("submit",e=>{e.preventDefault();
   T.handle=$("#t-handle").value.trim().replace(/^@?/,"@");T.platform=$("#t-platform").value;T.niche=$("#t-niche").value;T.followers=Math.max(0,+$("#t-followers").value);T.views=Math.max(0,+$("#t-views").value);
-  const [lo,hi]=RATES[T.platform],mu=NICHE_MULT[T.niche]||1,low=T.views/1000*lo*mu,high=T.views/1000*hi*mu,er=T.followers?T.views/T.followers:0,scale=Math.min(100,Math.log10(Math.max(10,high))/5*100);
+  if(!BENCH[T.platform])T.platform="YouTube";const BM=BENCH[T.platform],base=BM.unit==="subscribers"?T.followers:T.views;
+  const [lo,hi]=BM.r,low=base/1000*lo,high=base/1000*hi,er=T.followers?T.views/T.followers:0,scale=Math.min(100,Math.log10(Math.max(10,high))/5*100);
   track("tool_preview",{platform:T.platform,niche:T.niche});$("#st2").classList.add("on");
   $("#toolOut").innerHTML=`<div class="eyebrow" style="color:rgba(255,255,255,.88)">Preview for ${esc(T.handle)}</div><div style="margin-top:16px;color:rgba(255,255,255,.88);font-size:14px">Estimated value per sponsored post</div><div class="big">${usdShort(low)} – ${usdShort(high)}</div>
-    <div class="bar"><i style="left:${Math.max(0,scale-22)}%;right:${100-scale}%"></i></div><div class="note2">Benchmark range for ${esc(T.niche)} creators on ${T.platform}</div>
+    <div class="bar"><i style="left:${Math.max(0,scale-22)}%;right:${100-scale}%"></i></div><div class="note2">${T.platform} ${esc(BM.fmt)}: $${lo}–$${hi} per 1,000 ${BM.unit}. Source: <a href="${BM.url}" target="_blank" rel="noreferrer" style="color:#fff;text-decoration:underline">${esc(BM.src)}</a></div>
     <div class="mini"><div><small>View rate</small><b>${(er*100).toFixed(1)}%</b></div><div><small>2–4 deals / month</small><b>${usdShort(low*2)} – ${usdShort(high*4)}</b></div></div>
     <form id="reportForm" style="margin-top:20px;border-top:1px solid #0D3196;padding-top:16px"><div style="font-weight:600;margin-bottom:8px">Email me the full report</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="sel" type="email" required placeholder="you@example.com" style="flex:1;min-width:180px;background:#fff;border-color:#fff;color:var(--ink)" aria-label="Email for report"><button class="btn" style="background:#E7E1D7;color:var(--brand)">Send report</button></div>
@@ -1484,7 +1599,7 @@ function pageIssue(n){if(n!=="1")return notFound();const items=ACT.slice(0,6),to
   <h2>This week in the Index</h2>${actList(items,true)}
   <h2>The top of the Index</h2><div class="list">${top.map(c=>`<a class="li" href="#creator-${c.id}">${photo(c,34)}<div class="t"><b>#${c.pos} ${esc(c.name)}</b><span>${esc(c.biz.filter(b=>b.active).map(b=>b.name).slice(0,3).join(", "))}</span></div><div class="rt">${pvCell(c)}</div></a>`).join("")}</div>
   ${ev.length?`<h2>Coming up</h2><div class="list">${ev.map(e=>`<a class="li" href="${esc(e.url)}"><div class="t"><b>${esc(e.name)}</b><span>${esc(e.when)} · ${esc(e.where)}</span></div><span class="faint">→</span></a>`).join("")}</div>`:""}
-  <div class="nlbox" style="margin-top:28px"><h4>Get the next issue</h4><p>Creator businesses, launches, investments, acquisitions, founder interviews and industry events. Free, every Monday.</p><form class="nlf" data-src="issue_1"><input class="sel" type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn btn-dark">Subscribe</button></form><div class="ok"></div></div></div>`}
+  <div class="nlbox" style="margin-top:28px"><h4>Get the next issue</h4><p>Creator businesses, launches, investments, acquisitions, founder interviews and industry events. Free, every Monday.</p><form class="nlf" data-src="issue_1"><input class="sel" type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn btn-dark">Subscribe free</button></form><div class="ok"></div></div></div>`}
 function pageAbout(){return `<div class="narrow doc"><section class="page-hero" style="padding-left:0"><div class="eyebrow" style="color:var(--clay)">About</div><h1>The business behind fame.</h1><p>Famevest covers the companies creators build, own and invest in, and the people behind them.</p></section>
   <h2>What we do</h2><p>The Famevest Index stores the facts: ${CREATORS.length} creators, ${BIZ.length} companies and ${LINKS.length} sourced ownership links. Stories explain them, Tools make them personal, and Events connect the industry. ${NEWSLETTER} brings it together every Monday.</p>
   <h2>Who we cover</h2><p>Commercially established creators, celebrities and personal brands who found, co-found, own, hold or invest in companies, plus the talent managers, operators and investors around them. Agencies and platforms not founded or owned by creators are not included.</p>
@@ -1567,6 +1682,7 @@ function render(){
   CLEANUP.forEach(f=>f());CLEANUP=[];closeAll();$("#navlinks").classList.remove("open");
   const app=$("#app");let nav="",title="";const i=h.indexOf("-"),kind=i>0?h.slice(0,i):h,slug=i>0?h.slice(i+1):"";
   const hs=$("#hsearch");hs.classList.add("show");document.body.classList.add("hs");
+  if(h==="search"){history.replaceState(null,"","#index");h="index";setTimeout(()=>{const u=$("#uq");if(u){u.scrollIntoView({block:"center"});u.focus()}},80)}
   if(h==="index"||h==="companies"){const v=h==="index"?"creators":"companies";const back=lastRoute&&lastRoute!=="index"&&lastRoute!=="companies";
     if(IX.view!==v)IX.page=1;app.innerHTML=pageIndex(v);hs.classList.remove("show");document.body.classList.remove("hs");bindIndex();nav="index";title=h==="index"?"":"Companies";
     lastRoute=h;const y=back?IX.scroll:0;scrollTo({top:y,behavior:"instant"});requestAnimationFrame(()=>scrollTo({top:y,behavior:"instant"}));finish(nav,title,h);return}
@@ -1605,7 +1721,7 @@ document.addEventListener("click",e=>{const t=e.target;
 });
 function refreshFollow(){$$("[data-follow]").forEach(b=>{if(b.closest("#modal"))return;const on=follows.has(b.dataset.follow);
   if(b.classList.contains("mfol")){b.classList.toggle("on",on);b.textContent=on?"Following":"Follow";return}
-  if(b.classList.contains("fol")){b.classList.toggle("on",on);b.textContent=on?"✓ Following":"+ Follow";b.setAttribute("aria-label",(on?"Following ":"Follow ")+b.dataset.name);return}
+  if(b.classList.contains("fol")){b.classList.toggle("on",on);b.innerHTML=on?ICON.check:ICON.plus;b.setAttribute("aria-label",(on?"Following ":"Follow ")+b.dataset.name);b.dataset.tip=`${on?"Following":"Follow"} ${b.dataset.name}: get an email when anything changes`;return}
   if(b.closest(".pactions")){b.classList.toggle("btn-dark",on);b.classList.toggle("btn-line",!on);b.innerHTML=`${on?ICON.check:ICON.plus} ${on?"Following":"Follow"}`}})}
 document.addEventListener("submit",e=>{const f=e.target;if(f.id==="toolForm"||f.id==="reportForm")return;e.preventDefault();
   const ok=f.querySelector(".ok")||f.nextElementSibling;const show=m=>{if(ok&&ok.classList.contains("ok")){ok.textContent=m;ok.style.display="block"}};

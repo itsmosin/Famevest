@@ -12,6 +12,7 @@ a = sys.argv[1:]
 prev = a[a.index("--preview") + 1] if "--preview" in a else None
 subprocess.run([sys.executable, str(ROOT / "tools/check_data.py"), str(ROOT.parent / "build/data.json")], check=True)
 subprocess.run([sys.executable, str(ROOT / "tools/apply_media.py")], check=True)
+subprocess.run([sys.executable, str(ROOT / "tools/apply_extra.py")], check=True)
 build_events.build(prev)
 build_stories.build(prev, "--drafts" in a)
 out = pathlib.Path(prev) if prev else ROOT / "public"

@@ -204,7 +204,7 @@ def ents_strip(a, size=30):
 
 def card(S, path, a, size="m"):
     href = S.href(path, a["path"])
-    return f"""<article class="scard s-{size}"><a class="sc-art" href="{href}" tabindex="-1" aria-hidden="true">{G.svg(a, compact=True)}{ents_strip(a)}</a>
+    return f"""<article class="scard s-{size}" data-cat="{E(a['category'])}"><a class="sc-art" href="{href}" tabindex="-1" aria-hidden="true">{G.svg(a, compact=True)}</a>
 <div class="sc-body"><span class="kick">{E(a["category"])}</span><h3><a href="{href}">{E(a["title"])}</a></h3>{'<p>' + E(a["meta_description"]) + '</p>' if size != 's' else ''}</div></article>"""
 
 # ---------------------------------------------------------------- pages
@@ -240,7 +240,7 @@ def page_story(S, a, by_id, shown_ids, C, B, report):
     if cta_text:
         if dest is None:
             explore = f"""<aside class="explore wk"><span class="kick">Explore</span><p>{E(cta_text)}</p>
-<form class="nlf" data-src="story_cta_{a['id']}"><label class="sr" for="cta-{a['id']}">Email address</label><input id="cta-{a['id']}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-white">Subscribe</button></form>
+<form class="nlf" data-src="story_cta_{a['id']}"><label class="sr" for="cta-{a['id']}">Email address</label><input id="cta-{a['id']}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-white">Subscribe free</button></form>
 <p class="consent">{CONSENT.format(nl=NEWSLETTER)}</p><p class="ok" role="status" hidden></p></aside>"""
         else:
             target = a.get("cta_href") or dest[1]
@@ -297,6 +297,8 @@ def page_story(S, a, by_id, shown_ids, C, B, report):
 
 FONTS = ""
 
+STABS_JS = '<script>(()=>{const bs=[...document.querySelectorAll(".stabs button")];bs.forEach(b=>b.addEventListener("click",()=>{const c=b.dataset.cat;bs.forEach(x=>x.classList.toggle("on",x===b));\ndocument.querySelectorAll("[data-cat]:is(.scard,.lstory)").forEach(e=>e.hidden=!!c&&e.dataset.cat!==c);\ndocument.querySelectorAll(".secgrid,.catsec").forEach(g=>g.hidden=!g.querySelector("[data-cat]:not([hidden])"));\nconst none=document.querySelector(".stabs-none");if(none)none.hidden=!!document.querySelector("[data-cat]:is(.scard,.lstory):not([hidden])")}))})()</script>'
+
 def page_hub(S, shown, live, activity):
     path = "stories"
     cr, crld = crumbs(S, path, [("Home", ""), ("Stories", "stories")])
@@ -308,7 +310,7 @@ def page_hub(S, shown, live, activity):
     sec, nxt = rest[:3], rest[3:]
     def lead_html(a):
         href = S.href(path, a["path"])
-        return f"""<article class="lstory"><a class="lead-art" href="{href}" tabindex="-1" aria-hidden="true">{G.svg(a)}{ents_strip(a, 36)}</a><div class="lead-body"><span class="kick">{E(a["category"])}</span><h2><a href="{href}">{E(a["title"])}</a></h2><p>{E(a["meta_description"])}</p>{byline(a)}</div></article>"""
+        return f"""<article class="lstory" data-cat="{E(a['category'])}"><a class="lead-art" href="{href}" tabindex="-1" aria-hidden="true">{G.svg(a)}</a><div class="lead-body"><span class="kick">{E(a["category"])}</span><h2><a href="{href}">{E(a["title"])}</a></h2><p>{E(a["meta_description"])}</p>{byline(a)}</div></article>"""
     by_cat = {c: [a for a in nxt if a["category"] == c] for c, _ in CATS}
     thin = any(0 < len(v) < 3 for v in by_cat.values())
     cats_html = (f'''<section class="catsec" id="all"><div class="shead"><h2>More stories</h2></div><div class="relgrid">{"".join(card(S, path, a) for a in nxt)}</div></section>''' if nxt else "") if thin else "".join(f"""<section class="catsec" id="{CAT_SLUG(c)}"><div class="shead"><h2>{E(c)}</h2><p>{E(d)}</p></div><div class="relgrid">{''.join(card(S, path, a) for a in by_cat[c])}</div></section>""" for c, d in CATS if by_cat[c])
@@ -317,11 +319,13 @@ def page_hub(S, shown, live, activity):
     body = f"""<div class="wrap">{cr}
 <section class="hubhero compact"><div><h1>Stories</h1>
 <p class="lead">Business breakdowns, research and case studies on the companies creators build, own and invest in.</p></div></section>
+{('<nav class="stabs" aria-label="Story categories"><button class="on" data-cat="">All</button>' + "".join(f'<button data-cat="{E(c)}">{E(c)}</button>' for c, _ in CATS if any(a["category"] == c for a in shown)) + '</nav>') if shown else ''}
 {(lead_html(lead) + '<div class="secgrid">' + "".join(card(S, path, a, "s") for a in sec) + '</div>') if lead else '<div class="empty"><h3>Our first reported stories are in editorial review.</h3><p>Meanwhile, follow the latest ownership changes from the Index below.</p></div>'}
 {cats_html}
 <section class="updates" aria-labelledby="upd-h"><div class="shead"><h2 id="upd-h">Latest from the Index</h2></div><ul class="ulist">{upd}</ul><div class="secmore"><a class="btn btn-line" href="{S.href(path, "", "#updates")}">All Index updates →</a></div></section>
 {nl_form("hub", "Subscribe to get new stories plus the week's investments, acquisitions and launches in one five-minute read.", "Get the business behind fame in your inbox.")}
-</div>"""
+</div>
+{STABS_JS}"""
     S.write(path, head(S, path, f"Stories: The Business of Creators, Reported | {BRAND}",
                        "Business breakdowns, research and case studies on creator-owned companies, investments and acquisitions, with sources and links to the Famevest Index.",
                        jsonld=lds, active="stories", extra=FONTS, css_extra=("stories.css",)) + body + foot(S, path))

@@ -13,6 +13,7 @@ and full postal address (Google Event requirements). Landing pages are indexed o
 they list at least MIN_INDEX events; thinner pages are noindex,follow and left out of the sitemap.
 """
 import json, sys, pathlib, html, datetime, re, shutil
+import social
 from collections import Counter, defaultdict
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -124,7 +125,7 @@ def head(S, path, title, desc, robots="index,follow", jsonld=(), keywords=None, 
     <a href="{S.href(path, '')}">Index</a><a {'class="active" aria-current="page" ' if active=="stories" else ''}href="{S.href(path, 'stories')}">Stories</a><a href="{S.href(path, '', '#tools')}">Tools</a><a {'class="active" aria-current="page" ' if active=="events" else ''}href="{S.href(path, 'events')}">Events</a>
     <div class="mx"><div class="mx-links"><a href="{S.href(path, '', '#methodology')}">How the Index works</a><a href="{S.href(path, '', '#contact')}">Submit a company</a><a href="{S.href(path, 'events/submit')}">Submit an event</a><a href="{S.href(path, '', '#about')}">About</a><a href="{S.href(path, '', '#contact')}">Contact &amp; partnerships</a></div><div class="mx-cta"><a class="btn btn-dark mx-sub" href="{S.href(path, '', '#newsletter')}">Subscribe free</a><p>Free, every Monday. Unsubscribe at any time.</p></div></div>
   </nav>
-  <div class="nav-right"><a class="btn btn-dark" href="{S.href(path, '', '#newsletter')}">Subscribe free</a><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="ic-m" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="ic-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="nav-right"><a class="gsearch" href="{S.href(path, '', '#search')}" aria-label="Search creators or companies"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn btn-dark" href="{S.href(path, '', '#newsletter')}">Subscribe free</a><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="ic-m" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="ic-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </div></header>
 <nav class="tabbar" aria-label="Sections">{tabbar(S, path, active)}</nav>
 <main>"""
@@ -139,6 +140,7 @@ def foot(S, path, scripts=""):
     <div><h4>Contribute</h4><a href="{S.href(path,'','#contact')}">Submit a company</a><a href="{S.href(path,'','#contact')}">Suggest an edit</a><a href="{S.href(path,'events/submit')}">Submit an event</a><a href="{S.href(path,'','#contact')}">Submit a story</a></div>
     <div><h4>Explore</h4><a href="{S.href(path,'')}">Creators</a><a href="{S.href(path,'','#companies')}">Companies</a><a href="{S.href(path,'stories')}">Stories</a><a href="{S.href(path,'','#tools')}">Tools</a><a href="{S.href(path,'events')}">Events</a></div>
   </div>
+  {social.html_icons()}
   <div class="fbottom"><span>© 2026 Famevest, a media business of Gaply. Sponsorships are always labelled.</span><a href="{S.href(path,'','#gaply')}">Build with Gaply →</a></div>
 </div></footer>
 {scripts}<script src="{js}" defer></script>
@@ -346,9 +348,7 @@ def page_hub(S, pub, landing, data):
     body = f"""<div class="wrap">{cr}
 <section class="hubhero big evhero">
  <div><span class="kicker">Famevest Events · {YEAR}</span><h1>Creator economy events {YEAR}</h1>
-  <p class="lead">A worldwide calendar of creator conferences, influencer marketing summits and industry meetups, with dates, locations and links to each organizer's official website.</p>
-  <p class="host"><b>Hosting a creator economy event? Submit it here.</b></p>
-  <a class="btn btn-dark" href="{S.href(path,'events/submit')}">Submit an event</a></div>
+  <p class="lead">Creator conferences, influencer marketing summits and industry meetups worldwide, with official links.</p></div>
 </section>
 {featured(S, path, pub)}
 <div class="shead" id="calendar"><h2>The {YEAR} calendar</h2><p class="muted">Pick a month, filter by place or category, or switch to the calendar view.</p></div>
@@ -364,6 +364,7 @@ def page_hub(S, pub, landing, data):
 <p class="resultbar" id="resultbar" aria-live="polite"></p>
 <div id="listview">{group_list(S, path, pub)}<div class="morewrap"><button type="button" class="btn btn-line" id="showmore" hidden>Show more events</button></div><div class="empty" id="empty" hidden><h3>No events match these filters</h3><p>Try another month or region, or <a href="{S.href(path,'events/submit')}">submit an event</a>.</p></div></div>
 <div id="calview" hidden></div>
+<section class="cta2 evsubmit"><div><h2>Hosting a creator economy event?</h2><p>Organizers can submit events for review. We check every date against the official website.</p></div><a class="btn btn-dark" href="{S.href(path,'events/submit')}">Submit an event</a></section>
 {nl_block(S, path, 'hub')}
 </div>"""
     cal_json = json.dumps(cal_data, ensure_ascii=False).replace("</", "<\\/")

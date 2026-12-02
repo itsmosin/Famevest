@@ -34,7 +34,11 @@ if evs.exists():
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import apply_media, json
 media, _ = apply_media.load()
-reps.append(('window.FV_CAPTURE_ENDPOINT="";', 'window.FV_CAPTURE_ENDPOINT=""; window.FV_MEDIA=' + json.dumps(media).replace("</", "<\\/") + ';'))
+import social
+reps.append(('<div class="fbottom">', social.html_icons() + '<div class="fbottom">'))
+import apply_extra
+extra, _ = apply_extra.load()
+reps.append(('window.FV_CAPTURE_ENDPOINT="";', 'window.FV_CAPTURE_ENDPOINT=""; window.FV_MEDIA=' + json.dumps(media).replace("</", "<\\/") + '; window.FV_EXTRA=' + json.dumps(extra).replace("</", "<\\/") + ';'))
 for a, b in reps:
     assert s.count(a) == 1, a[:60]
     s = s.replace(a, b)
