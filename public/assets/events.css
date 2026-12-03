@@ -428,3 +428,24 @@ h1,h2,h3{font-weight:700}
 .gsearch{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
 .gsearch:hover{color:var(--brand);background:rgba(0,37,129,.06)}
 .nav-right{display:flex;align-items:center;gap:6px}
+
+/* ================= Phone redesign, round 3 ================= */
+.morefilt{display:none}
+@media (max-width:620px){
+  /* events: search + month + "More filters"; region, country and category on demand */
+  .toolbar>#f-region,.toolbar>#f-country,.toolbar>#f-category{display:none!important}
+  .toolbar.mopen>#f-region,.toolbar.mopen>#f-country,.toolbar.mopen>#f-category{display:block!important}
+  .morefilt{display:block;height:40px;border-radius:10px;border:1px solid var(--line2);background:#fff;font:600 14px var(--sans);color:var(--brand)}
+  .toolbar.mopen .morefilt{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .evhero .lead{font-size:15px!important}
+  .shead p{display:none}
+  .evsubmit{padding:22px!important;border-radius:18px!important}
+  .evsubmit h2{font-size:20px!important}
+  .evsubmit p{font-size:14.5px!important}
+}
+@media (max-width:820px){
+  footer .fgrid>div:first-child>p{display:none}
+  footer{padding-top:26px!important}
+}
+
+.fopt label{position:relative}.fopt input{width:1px;height:1px;margin:0;left:0;top:0;pointer-events:none}

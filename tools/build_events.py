@@ -355,6 +355,7 @@ def page_hub(S, pub, landing, data):
 <form class="toolbar" id="filters" role="search" aria-label="Filter events" onsubmit="return false">
  <label class="field"><span class="sr">Search events</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Search events, cities…"></label>
  <label class="sr" for="f-month">Month</label><select class="sel" id="f-month" name="month"><option value="">All months</option>{opt(months, lambda m: MONTHS[m-1] + " " + str(YEAR))}</select>
+ <button type="button" class="morefilt" onclick="this.closest('form').classList.toggle('mopen');this.setAttribute('aria-expanded',this.closest('form').classList.contains('mopen'))" aria-expanded="false">More filters</button>
  <label class="sr" for="f-region">Region</label><select class="sel" id="f-region" name="region"><option value="">All regions</option>{opt(regions)}</select>
  <label class="sr" for="f-country">Country</label><select class="sel" id="f-country" name="country"><option value="">All countries</option>{opt(countries)}</select>
  <label class="sr" for="f-category">Category</label><select class="sel" id="f-category" name="category"><option value="">All categories</option>{opt(cats)}</select>
