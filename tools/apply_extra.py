@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Read data/profiles-extra.csv: optional profile facts the team adds by hand.
-Columns: type (creator|company), id, name, bio, founded, headquarters, business_model,
+Columns: type (creator|company), id, name, website (official site), bio, founded, headquarters, business_model,
 instagram, youtube, tiktok, x, linkedin (official profile URLs), audience_total, audience_as_of, source_url.
 Rules: a row is only used when source_url is an https link that supports its facts. Social links must be https.
 Creators use bio, social links and audience; companies use bio, founded, headquarters and business_model."""
 import csv, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SOC = ["instagram", "youtube", "tiktok", "x", "linkedin"]
+SOC = ["website", "instagram", "youtube", "tiktok", "x", "linkedin"]
 def load():
     out = {"creators": {}, "companies": {}}; errors = []
     p = ROOT / "data/profiles-extra.csv"

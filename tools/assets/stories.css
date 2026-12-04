@@ -238,3 +238,4 @@ li:target{background:var(--peach2);border-radius:10px}
 }
 
 @media (max-width:620px){.instory.mob{display:none!important}}
+@media (min-width:821px){.updates .ulist>li:nth-child(n+4){display:none}}

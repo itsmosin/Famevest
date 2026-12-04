@@ -449,3 +449,14 @@ h1,h2,h3{font-weight:700}
 }
 
 .fopt label{position:relative}.fopt input{width:1px;height:1px;margin:0;left:0;top:0;pointer-events:none}
+
+/* ================= Desktop refinement ================= */
+@media (min-width:821px){
+  footer .fgrid{grid-template-columns:1.6fr 1fr 1fr!important}
+  footer .fgrid>div:nth-child(4){display:none}
+  .toolbar{display:flex;flex-wrap:nowrap!important;gap:8px}
+  .toolbar>.field{flex:1.4 1 0;min-width:0}
+  .toolbar>select.sel{flex:1 1 0;min-width:0;width:auto!important}
+  .toolbar>.seg{flex:none}
+  .toolbar>.seg button{padding:0 10px}
+}
