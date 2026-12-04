@@ -2,7 +2,7 @@
 """Read data/profiles-extra.csv: optional profile facts the team adds by hand.
 Columns: type (creator|company), id, name, website (official site), bio, founded, headquarters, business_model,
 instagram, youtube, tiktok, x, linkedin (official profile URLs), audience_total, audience_as_of, source_url.
-Rules: a row is only used when source_url is an https link that supports its facts. Social links must be https.
+Rules: source_url is optional (team-supplied rows may leave it blank) but must be https when given. Social links must be https.
 Creators use bio, social links and audience; companies use bio, founded, headquarters and business_model."""
 import csv, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -16,7 +16,7 @@ def load():
         facts = {k: r.get(k, "") for k in ["bio", "founded", "headquarters", "business_model", "audience_total", "audience_as_of"] + SOC}
         if not any(facts.values()): continue
         src = r.get("source_url", "")
-        if not re.match(r"^https://\S+$", src): errors.append(f"profiles-extra.csv line {i}: add an https source_url for {r.get('name')}"); continue
+        if src and not re.match(r"^https://\S+$", src): errors.append(f"profiles-extra.csv line {i}: source_url must be an https link ({r.get('name')})"); continue
         bad = [k for k in SOC if facts[k] and not re.match(r"^https://\S+$", facts[k])]
         if bad: errors.append(f"profiles-extra.csv line {i}: {', '.join(bad)} must be https links"); continue
         if facts["founded"] and not re.match(r"^(1[89]|20)\d\d$", facts["founded"]): errors.append(f"profiles-extra.csv line {i}: founded must be a year"); continue
