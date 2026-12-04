@@ -88,3 +88,6 @@ Optional verified fields per event (in the verification log): `event_status` (Sc
 - Set `FORM_ENDPOINT` for event submissions; connect newsletter forms to your email platform.
 - Recheck official sources weekly, and more often near event dates. Past events stay listed with a "Past" label; don't overwrite 2027 dates with 2028.
 - Validate a few event pages in Google's Rich Results Test and submit `sitemap.xml` in Search Console.
+
+## Filling photos, logos, websites and social links
+Open `data/famevest-profiles-to-fill.csv` in Excel or Google Sheets (one row per creator and company, biggest first), fill what you have, save as CSV, then run `python3 tools/import_fill.py` and `python3 tools/build_site.py`. Empty cells never erase existing values.
