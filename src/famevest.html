@@ -975,12 +975,12 @@ details.sec>summary::-webkit-details-marker{display:none}
   .pgrid .sec{margin:0 0 30px!important;order:5}
   .pgrid .sec-acts{order:1}.pgrid .sec-stories{order:2}.pgrid .sec-sim{order:3}.pgrid .sec-src{order:4}.pgrid .nlbox{order:6;margin:4px 0 0}
   .box-tool,.box-facts,.sec-people{display:none!important}
-  .sec-acts .list>.li:nth-child(n+4){display:none}
-  .sec-acts.has-latest .list>.li:first-child{display:none}
-  .sec-acts.has-latest .list>.li:nth-child(n+5){display:none}
+  .sec-acts .tl>.tl-item:nth-child(n+4){display:none}
+  .sec-acts.has-latest .tl>.tl-item:first-child{display:none}
+  .sec-acts.has-latest .tl>.tl-item:nth-child(n+5){display:none}
   .sec-acts.has-latest.only1{display:none!important}
-  .sec-acts.all .list>.li{display:flex!important}
-  .sec-acts.all.has-latest .list>.li:first-child{display:none!important}
+  .sec-acts.all .tl>.tl-item{display:block!important}
+  .sec-acts.all.has-latest .tl>.tl-item:first-child{display:none!important}
   .mmore{display:block;width:100%;margin-top:10px;height:44px;border-radius:12px;border:1px solid var(--line2);background:#fff;font-weight:600;color:var(--brand)}
   details.sec-src>summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px}
   details.sec-src>summary h3{margin:0!important}
@@ -1018,8 +1018,8 @@ details.sec>summary::-webkit-details-marker{display:none}
   footer .fgrid>div:nth-child(4){display:none}
   /* profiles: one promo is enough; long lists collapse */
   .box-tool{display:none}
-  .sec-acts .list>.li:nth-child(n+6){display:none}
-  .sec-acts.all .list>.li{display:flex!important}
+  .sec-acts .tl>.tl-item:nth-child(n+6){display:none}
+  .sec-acts.all .tl>.tl-item{display:block!important}
   .sec-acts .mmore{display:block;margin-top:10px;height:40px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-weight:600;color:var(--brand);cursor:pointer}
   details.sec-src>summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:12px}
   details.sec-src>summary h3{margin:0!important}
@@ -1032,7 +1032,7 @@ details.sec>summary::-webkit-details-marker{display:none}
   .ix-foot{margin-top:22px!important}
   .how-c{margin-top:44px!important}
 }
-@media (min-width:821px){.sec-acts:not(:has(.list>.li:nth-child(6))) .mmore{display:none!important}}
+@media (min-width:821px){.sec-acts:not(:has(.tl>.tl-item:nth-child(6))) .mmore{display:none!important}}
 
 /* ================= Desktop profile hero ================= */
 .phero{background:#fff;border:1px solid var(--line);border-radius:20px;margin-top:6px;overflow:hidden;box-shadow:0 1px 2px rgba(20,18,15,.04),0 18px 40px -28px rgba(20,18,15,.25)}
@@ -1069,6 +1069,28 @@ details.sec>summary::-webkit-details-marker{display:none}
 .phero+.pgrid,.phero~.pgrid{margin-top:34px}
 .ph-stats b span{font-size:inherit;color:inherit;white-space:normal;overflow:visible}
 .ph-stats>div>span .msrc{font-size:13px}
+
+/* ================= Activity timeline ================= */
+.tl{position:relative;padding:4px 0 2px 28px}
+.tl::before{content:"";position:absolute;left:7px;top:14px;bottom:18px;width:2px;border-radius:2px;background:linear-gradient(var(--line2),var(--line2))}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item:last-child{padding-bottom:4px}
+.tl-item::before{content:"";position:absolute;left:-28px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--dot,#8D96B8);box-shadow:0 0 0 4px var(--paper)}
+.tl-item::after{content:"";position:absolute;left:-23px;top:8px;width:6px;height:6px;border-radius:50%;background:#fff}
+.k-acq{--dot:#7A4FD8;--tint:#EFE9FB}.k-fund{--dot:#1F8A5B;--tint:#E3F3EA}.k-launch{--dot:#1F5FD6;--tint:#E5EDFB}
+.k-rev{--dot:#C98A12;--tint:#FBF1DC}.k-own{--dot:#6B7390;--tint:#ECEEF3}.k-val{--dot:#13838A;--tint:#E0F2F2}.k-shut{--dot:#C2412D;--tint:#FBE6E2}
+.tl-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tl-type{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dot);background:var(--tint);padding:3px 9px;border-radius:999px}
+.tl-meta time{font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.tl-name{display:inline-block;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.2px;margin-bottom:2px}
+.tl-name:hover{color:var(--brand)}
+.tl-sum{margin:0;font-size:15px;line-height:1.55;color:#45413c;max-width:720px}
+.tl-src{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.tl-src a{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.tl-src a::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/%3E%3C/svg%3E") center/contain no-repeat}
+.tl-src a:hover{color:var(--brand)}
+.sec-acts .mmore{margin-left:28px}
+@media (max-width:820px){.tl{padding-left:26px}.tl-name{font-size:17.5px}.tl-sum{font-size:14.5px}.tl-item{padding-bottom:22px}.sec-acts .mmore{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1473,7 +1495,13 @@ function profileActions(kind,id,name){const on=follows.has(folKey(kind,id));retu
   <button class="btn ${on?"btn-dark":"btn-line"}" data-follow="${kind}:${id}" data-name="${esc(name)}">${on?ICON.check:ICON.plus} ${on?"Following":"Follow"}</button>
   <button class="btn btn-line" data-share="${kind}:${id}">${ICON.share} Share</button>
   <button class="btn btn-line" data-modal="edit" data-target="${esc(name)}">${ICON.edit} Suggest an edit</button></div>`}
-function actList(list,showName){return `<div class="list">${list.map(a=>`<div class="li" style="align-items:flex-start"><span class="datebox" style="width:52px;padding:5px 0;flex:none"><small>${fmt(a.date,{month:"short"})}</small><b style="font-size:17px;margin:2px 0">${D(a.date).getDate()}</b><span>${D(a.date).getFullYear()}</span></span><div class="t"><b>${esc(a.type)}${showName?` · <a href="${a.about==="Business"?"#company-":"#creator-"}${a.ref}" class="ul">${esc(a.name)}</a>`:""}</b><span style="white-space:normal;color:#3a3734;font-size:13.5px;margin-top:2px">${esc(a.sum)}</span><span style="margin-top:4px">${a.src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noreferrer" class="ul" style="margin-right:10px">${esc(SRC[u]?.[1]||host(u))} ↗</a>`).join("")}</span></div></div>`).join("")}</div>`}
+const ACTK={"Acquisition":"acq","Funding":"fund","Launch":"launch","Revenue disclosure":"rev","Ownership confirmation":"own","New valuation":"val","Shutdown":"shut"};
+function actList(list,showName){return `<div class="tl">${list.map(a=>`<article class="tl-item k-${ACTK[a.type]||"own"}">
+  <div class="tl-meta"><span class="tl-type">${esc(a.type)}</span><time datetime="${a.date}">${fmt(a.date,{day:"numeric",month:"short",year:"numeric"})}</time></div>
+  ${showName?`<a class="tl-name" href="${a.about==="Business"?"#company-":"#creator-"}${a.ref}">${esc(a.name)}</a>`:""}
+  <p class="tl-sum">${esc(a.sum)}</p>
+  ${a.src.length?`<div class="tl-src">${a.src.map(u=>`<a href="${esc(u)}" target="_blank" rel="noreferrer">${esc(SRC[u]?.[1]||host(u))}</a>`).join("")}</div>`:""}
+</article>`).join("")}</div>`}
 function nlBox(ctx){return `<div class="nlbox"><h4>${NEWSLETTER}</h4><p>${ctx||"Business launches, investments and acquisitions from the Index, every Monday."}</p><form class="nlf" data-src="profile"><input class="sel" type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn btn-dark">Subscribe free</button></form><div class="ok"></div></div>`}
 function nlStrip(src){return `<section class="nlstrip"><div><h3>Get the business behind fame in your inbox.</h3><p>Subscribe to ${NEWSLETTER} for the week's creator launches, investments and acquisitions in one five-minute read. Free, every Monday.</p></div><form class="nlf" data-src="${src}"><input class="sel" type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn" style="background:#fff;color:var(--brand)">Subscribe free</button></form><div class="ok"></div></section>`}
 function storiesFor(key){return STORIES.filter(s=>(s.ents||[]).includes(key))}
