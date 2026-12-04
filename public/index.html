@@ -1033,6 +1033,42 @@ details.sec>summary::-webkit-details-marker{display:none}
   .how-c{margin-top:44px!important}
 }
 @media (min-width:821px){.sec-acts:not(:has(.list>.li:nth-child(6))) .mmore{display:none!important}}
+
+/* ================= Desktop profile hero ================= */
+.phero{background:#fff;border:1px solid var(--line);border-radius:20px;margin-top:6px;overflow:hidden;box-shadow:0 1px 2px rgba(20,18,15,.04),0 18px 40px -28px rgba(20,18,15,.25)}
+.ph-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:start;padding:28px 30px 24px}
+.ph-top>.av{box-shadow:none!important}
+.ph-top>.av-r{box-shadow:0 0 0 1px var(--line)!important}
+.ph-id h1{font-size:40px;line-height:1.05;letter-spacing:-1.2px;margin:2px 0 10px}
+.ph-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;font-size:14.5px;color:var(--muted)}
+.ph-meta>*+*::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:#B5AEA4;margin:0 10px;vertical-align:middle}
+.ph-meta a{color:var(--muted);text-decoration:none}
+.ph-meta a:hover{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+.ph-meta .prank{color:var(--ink);font-weight:700}
+.ph-meta .pill{margin:0}
+.ph-desc{font-size:15.5px;line-height:1.55;color:#4a4642;max-width:640px;margin:12px 0 0}
+.phero .plinks{margin-top:14px;gap:6px}
+.phero .plinks a{height:32px;min-width:32px;background:var(--paper);border-color:transparent}
+.phero .plinks a:hover{background:var(--brand);color:#fff}
+.ph-act{display:flex;gap:8px;align-items:center}
+.ph-fol{height:42px;padding:0 20px;border-radius:12px;font-size:15px;gap:6px}
+.ph-fol svg{width:15px;height:15px}
+.ph-ic{width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;color:var(--ink);cursor:pointer}
+.ph-ic:hover{border-color:var(--brand);color:var(--brand)}
+.ph-ic svg{width:17px;height:17px}
+.ph-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:#FBFAF7}
+.ph-stats>div{padding:18px 30px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ph-stats>div+div{border-left:1px solid var(--line)}
+.ph-stats small{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:6px}
+.ph-stats b{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:-.6px;color:var(--ink);line-height:1.15}
+.ph-stats span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-i{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid #C9C2B8;font:700 9.5px/1 var(--sans);font-style:normal;color:var(--faint);cursor:help;letter-spacing:0;text-transform:none}
+.ph-note{padding:12px 30px;border-top:1px solid var(--line);background:#EEF1FA;font-size:14px;color:#3a3d55}
+.ph-note a{color:var(--brand)}
+.crumbs.dk{margin-bottom:12px}
+.phero+.pgrid,.phero~.pgrid{margin-top:34px}
+.ph-stats b span{font-size:inherit;color:inherit;white-space:normal;overflow:visible}
+.ph-stats>div>span .msrc{font-size:13px}
 </style>
 </head>
 <body>
@@ -1485,6 +1521,16 @@ function mCompanyHead(b){
     <dl class="mkv">${kv.map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join("")}</dl>
     ${a?`<div class="mlabel">Latest</div><div class="mlatest"><small>${fmt(a.date,{day:"numeric",month:"short",year:"numeric"})} · ${esc(a.type)}</small><p>${esc(a.sum)}</p>${a.src[0]?`<a href="${esc(a.src[0])}" target="_blank" rel="noreferrer">Source: ${esc(SRC[a.src[0]]?.[1]||host(a.src[0]))}</a>`:""}</div>`:""}
   </section>`}
+
+/* ---------- desktop profile hero: identity, actions and key numbers in one card ---------- */
+function pHero(o){const on=follows.has(folKey(o.kind,o.id));
+  return `<section class="phero dk">
+  <div class="ph-top">${o.pic}<div class="ph-id"><h1>${esc(o.name)}</h1><div class="ph-meta">${o.meta}</div>${o.desc?`<p class="ph-desc">${esc(o.desc)}</p>`:""}${o.links||""}</div>
+    <div class="ph-act"><button class="btn ${on?"btn-line":"btn-dark"} ph-fol" data-follow="${o.kind}:${o.id}" data-name="${esc(o.name)}">${on?ICON.check+" Following":ICON.plus+" Follow"}</button>
+      <button class="ph-ic" data-share="${o.kind}:${o.id}" data-tip="Share" aria-label="Share ${esc(o.name)}">${ICON.share}</button>
+      <button class="ph-ic" data-modal="edit" data-target="${esc(o.name)}" data-tip="Suggest an edit" aria-label="Suggest an edit">${ICON.edit}</button></div></div>
+  <div class="ph-stats">${o.stats.map(([k,v,cap,tip])=>`<div><small>${k}${tip?` <i class="ph-i" tabindex="0" data-tip="${esc(tip)}">i</i>`:""}</small><b>${v}</b><span>${cap}</span></div>`).join("")}</div>
+  ${o.note?`<div class="ph-note">${o.note}</div>`:""}</section>`}
 function pageCompany(id){
   const b=B[id];if(!b)return notFound();
   const vt=valText(b),parent=b.parent?B[b.parent]:null;
@@ -1497,13 +1543,13 @@ function pageCompany(id){
   const acq=b.acq,buyer=acq?B[acq.buyer]:null;
   return `<div class="wrap">${mCompanyHead(b)}
     <div class="crumbs dk"><a href="#companies">Index</a> / <a href="#companies">Companies</a> / ${esc(b.name)}</div>
-    <div class="phead dk">${logo(b,72)}<div class="id"><div class="sub">${activePill(b)}<a class="tg" href="#companies" data-setsector="${esc(b.sector)}">${esc(b.sector)}</a><a class="tg" href="#companies" data-setccountry="${esc(b.country)}">${esc(cn(b.country))}</a></div><h1>${esc(b.name)}</h1><p class="muted" style="margin:0;font-size:16.5px;max-width:680px">${esc(b.desc)}</p>${linkRow(b.x||(b.web?{website:b.web}:null),b.name)}</div>${profileActions("company",b.id,b.name)}</div>
-    ${parent||acq?`<div class="callout dk">${acq&&buyer?`Acquired by <a href="#company-${buyer.id}" class="ul"><b>${esc(buyer.name)}</b></a> (${esc(acq.state.toLowerCase())} ${fmt(acq.date)}; price ${acq.price?usd(acq.price):"not disclosed"}).`:`Part of <a href="#company-${parent.id}" class="ul"><b>${esc(parent.name)}</b></a>.`}${parent&&b.rank===0&&parent.vtype!=="Undisclosed"?` Its value is counted once, inside ${esc(parent.name)}'s valuation, so it is excluded from rankings and portfolio values.`:""}</div>`:""}
-    <div class="tiles dk">
-      <div class="tile"><small>Valuation</small><b>${vt?`<span class="${b.est?"est":""}" data-tip="${esc(valTip(b))}">${b.est?"~":""}${esc(vt)}</span>`:"—"}</b><span class="asof">${typeLabel(b)}${b.vasof&&vt?" · as of "+fmt(b.vasof):""}${b.cur?` · converted to USD from ${esc(b.cur)}`:""}${vt?" · "+srcA(b.vsrc[0]):""}</span></div>
-      <div class="tile"><small>Capital raised</small><b>${b.rstatus==="Amount"?usd(b.raised):b.rstatus==="Bootstrapped"?"Bootstrapped":"—"}</b><span class="asof">${b.rstatus==="Amount"?esc(b.raisedNote||(b.rounds?.length?`Across ${b.rounds.length} disclosed ${b.rounds.length===1?"round":"rounds"}`:"Disclosed total")):b.rstatus==="Bootstrapped"?"No outside capital reported":"Not disclosed"}${b.rstatus==="Amount"?" · "+srcA((b.rounds||[]).flatMap(r=>r.src)[0]||b.acts.filter(a=>a.type==="Funding").flatMap(a=>a.src)[0]||b.vsrc[0]):""}</span></div>
-      ${b.revenue?`<div class="tile"><small>Revenue</small><b>${usd(b.revenue.amount)}</b><span class="asof">${esc(b.revenue.kind)}, ${esc(b.revenue.period)}${b.revenue.src?.[0]?" · "+srcA(b.revenue.src[0]):""}</span></div>`:`<div class="tile"><small>Index rank</small><b>${b.pos?"#"+b.pos:"—"}</b><span class="asof">${b.pos?"Active companies by valuation":b.active?"Not ranked: valuation undisclosed or counted in parent":"Not ranked: inactive"}</span></div>`}
-    </div>
+    ${pHero({kind:"company",id:b.id,name:b.name,pic:logo(b,76),
+      meta:`${activePill(b)}<a href="#companies" data-setsector="${esc(b.sector)}">${esc(b.sector)}</a><a href="#companies" data-setccountry="${esc(b.country)}">${esc(cn(b.country))}</a>`,
+      desc:b.desc,links:linkRow(b.x||(b.web?{website:b.web}:null),b.name),
+      stats:[["Valuation",vt?`<span class="${b.est?"est":""}">${b.est?"~":""}${esc(vt)}</span>`:"—",vt?`${typeLabel(b)}${b.vasof?" · "+fmt(b.vasof,{month:"short",year:"numeric"}):""} · ${srcA(b.vsrc[0])}`:"Not disclosed",vt?valTip(b):""],
+        ["Capital raised",b.rstatus==="Amount"?usd(b.raised):b.rstatus==="Bootstrapped"?"Bootstrapped":"—",b.rstatus==="Amount"?`${b.rounds?.length?`${b.rounds.length} disclosed ${b.rounds.length===1?"round":"rounds"}`:"Disclosed total"} · ${srcA((b.rounds||[]).flatMap(r=>r.src)[0]||b.acts.filter(a=>a.type==="Funding").flatMap(a=>a.src)[0]||b.vsrc[0])}`:b.rstatus==="Bootstrapped"?"No outside capital":"Not disclosed",""],
+        b.revenue?["Revenue",usd(b.revenue.amount),`${esc(b.revenue.kind)}, ${esc(b.revenue.period)}${b.revenue.src?.[0]?" · "+srcA(b.revenue.src[0]):""}`,""]:["Index rank",b.pos?"#"+b.pos:"—",b.pos?"By valuation":b.active?"Counted in parent or undisclosed":"Inactive",""]],
+      note:parent||acq?`${acq&&buyer?`Acquired by <a href="#company-${buyer.id}" class="ul"><b>${esc(buyer.name)}</b></a> (${esc(acq.state.toLowerCase())} ${fmt(acq.date)}; price ${acq.price?usd(acq.price):"not disclosed"}).`:`Part of <a href="#company-${parent.id}" class="ul"><b>${esc(parent.name)}</b></a>.`}${parent&&b.rank===0&&parent.vtype!=="Undisclosed"?` Its value is counted once, inside ${esc(parent.name)}'s valuation, so it is excluded from rankings and portfolio values.`:""}`:""})}
     <div class="pgrid"><div>
       <div class="sec sec-people"><h3>Key people</h3><div class="list">${links.map(l=>{const c=C[l.c];return `<a class="li" href="#creator-${c.id}">${photo(c,44)}<div class="t"><b>${esc(c.name)}</b><span>${esc(l.rel)} · ${esc(c.niche)}${l.conf?" · relationship confirmed "+fmt(l.conf):""}</span></div><span class="faint">→</span></a>`}).join("")}</div></div>
       ${b.rounds?.length?`<div class="sec"><h3>Funding rounds</h3><div class="rtable"><table><thead><tr><th>Date</th><th class="r">Amount</th><th class="r">Valuation</th><th>Lead investor</th><th>Status</th></tr></thead><tbody>${[...b.rounds].sort((x,y)=>y.date.localeCompare(x.date)).map(r=>`<tr><td>${fmt(r.date,{month:"short",year:"numeric"})}</td><td class="r">${usd(r.amount)}</td><td class="r">${r.val?usd(r.val):"—"}</td><td>${esc(r.lead||"—")}</td><td>${esc(r.state)}</td></tr>`).join("")}</tbody></table></div></div>`:""}
@@ -1530,14 +1576,15 @@ function pageCreator(id){
   const row=l=>{const b=B[l.b];return `<a class="li" href="#company-${b.id}">${logo(b,38)}<div class="t"><b>${esc(b.name)}</b><span>${esc(l.rel)} · ${esc(b.sector)}${l.conf?" · confirmed "+fmt(l.conf,{month:"short",year:"numeric"}):""}</span></div><div class="rt">${b.acq?`<span class="pill">Acquired</span>`:activePill(b)}<div class="fin"><span><small>Value</small>${valCell(b)}</span><span><small>Raised</small>${b.rstatus==="Amount"?usd(b.raised):b.rstatus==="Bootstrapped"?"Bootstrapped":NA()}</span></div></div></a>`};
   return `<div class="wrap">${mCreatorHead(c,lk,cur)}
     <div class="crumbs dk"><a href="#index">Index</a> / <a href="#index">Creators</a> / ${esc(c.name)}</div>
-    <div class="phead dk">${photo(c,112)}<div class="id"><div class="sub"><a class="pill peach tg" href="#index" data-setniche="${esc(c.niche)}">${esc(c.niche)}</a><a class="tg" href="#index" data-setcountry="${esc(c.country)}">${esc(cn(c.country))}</a>${c.platforms.length?`<span>${c.platforms.map(p=>PLAT[p]||p).join(", ")}</span>`:""}</div><h1>${esc(c.name)}</h1><p class="muted" style="margin:0;font-size:15.5px">${c.pos?`Ranked #${c.pos} by portfolio value`:"Not ranked: no disclosed portfolio value"} · ${c.all} ${c.all===1?"company":"companies"}</p>${linkRow(c.x,c.name)}</div>${profileActions("creator",c.id,c.name)}</div>
+    ${pHero({kind:"creator",id:c.id,name:c.name,pic:photo(c,76),
+      meta:`${c.pos?`<span class="prank">#${c.pos}</span>`:""}<a href="#index" data-setniche="${esc(c.niche)}">${esc(c.niche)}</a><a href="#index" data-setcountry="${esc(c.country)}">${esc(cn(c.country))}</a>`,
+      links:linkRow(c.x,c.name),
+      stats:[["Portfolio value",pv?`<span class="${c.est?"est":""}">${c.est?"~":""}${esc(pv)}</span>`:"—",`${c.valN} of ${c.n} companies valued`,"Combined disclosed valuations of active companies. Not net worth or equity value."],
+        ["Capital raised",c.raisedV!=null?usd(c.raisedV):"—",c.raisedParts.length?`From ${c.raisedParts.slice(0,2).map(b=>esc(b.name)).join(" and ")}${c.raisedParts.length>2?` +${c.raisedParts.length-2}`:""}`:"Not disclosed",
+          c.raisedParts.length?`${c.raisedParts.map(b=>b.name+" "+usd(b.raised)).join(" + ")}.${c.raisedSkip.length?` ${c.raisedSkip.map(b=>b.name+" ("+usd(b.raised)+")").join(", ")} sits inside ${B[c.raisedSkip[0].parent].name}, so it isn't added again.`:""}`:""],
+        ["Companies",String(c.all),past.length?`${cur.length} current · ${past.length} past`:"All current",""]]})}
     ${c.x?`<div class="dk">${xBlock(c.x)}</div>`:""}
     ${c.status==="Disputed"?`<div class="note" style="margin-top:16px">⚠︎ <span><b>Disputed.</b> Some facts on this profile are disputed. See sources below.</span></div>`:""}
-    <div class="tiles dk">
-      <div class="tile"><small>Portfolio value</small><b>${pv?`<span class="${c.est?"est":""}" data-tip="${esc("Combined disclosed valuations of active companies. Not net worth or equity value.")}">${c.est?"~":""}${esc(pv)}</span>`:"—"}</b><span class="asof">Disclosed valuations for ${c.valN} of ${c.n} ${c.n===1?"company":"companies"}</span></div>
-      <div class="tile"><small>Capital raised</small><b>${c.raisedV!=null?usd(c.raisedV):"—"}</b><span class="asof">${c.raisedParts.length?c.raisedParts.slice(0,3).map(b=>`${esc(b.name)} ${usd(b.raised)}`).join(" + ")+(c.raisedParts.length>3?` + ${c.raisedParts.length-3} more`:""):`Not disclosed for any of ${c.n} ${c.n===1?"company":"companies"}`}${c.raisedSkip.length?`. ${c.raisedSkip.map(b=>`${esc(b.name)} (${usd(b.raised)})`).join(", ")} sits inside ${esc(B[c.raisedSkip[0].parent].name)}, so it isn't added again`:""} · <a class="msrc" href="#csrc">Sources ↓</a></span></div>
-      <div class="tile"><small>Companies</small><b>${c.all}</b><span class="asof">${past.length?`${cur.length} current, ${past.length} past`:"All current"} · statuses below</span></div>
-    </div>
     <div class="pgrid"><div>
       <div class="sec dk"><h3>Portfolio</h3>${cur.length?`<div class="meta" style="margin:0 2px 6px">Current</div><div class="list">${cur.map(row).join("")}</div>`:""}${past.length?`<div class="meta" style="margin:14px 2px 6px">Past and inactive</div><div class="list">${past.map(row).join("")}</div>`:""}</div>
       ${storyList("creator:"+c.id,c.name)}
@@ -1810,6 +1857,7 @@ document.addEventListener("click",e=>{const t=e.target;
 function refreshFollow(){$$("[data-follow]").forEach(b=>{if(b.closest("#modal"))return;const on=follows.has(b.dataset.follow);
   if(b.classList.contains("mfol")){b.classList.toggle("on",on);b.textContent=on?"Following":"Follow";return}
   if(b.classList.contains("fol")){b.classList.toggle("on",on);b.innerHTML=on?ICON.check:ICON.plus;b.setAttribute("aria-label",(on?"Following ":"Follow ")+b.dataset.name);b.dataset.tip=`${on?"Following":"Follow"} ${b.dataset.name}: get an email when anything changes`;return}
+  if(b.classList.contains("ph-fol")){b.classList.toggle("btn-dark",!on);b.classList.toggle("btn-line",on);b.innerHTML=on?ICON.check+" Following":ICON.plus+" Follow";return}
   if(b.closest(".pactions")){b.classList.toggle("btn-dark",on);b.classList.toggle("btn-line",!on);b.innerHTML=`${on?ICON.check:ICON.plus} ${on?"Following":"Follow"}`}})}
 document.addEventListener("submit",e=>{const f=e.target;if(f.id==="toolForm"||f.id==="reportForm")return;e.preventDefault();
   const ok=f.querySelector(".ok")||f.nextElementSibling;const show=m=>{if(ok&&ok.classList.contains("ok")){ok.textContent=m;ok.style.display="block"}};
