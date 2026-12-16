@@ -10,7 +10,8 @@ import build_events, build_stories
 ROOT = build_events.ROOT
 a = sys.argv[1:]
 prev = a[a.index("--preview") + 1] if "--preview" in a else None
-subprocess.run([sys.executable, str(ROOT / "tools/check_data.py"), str(ROOT.parent / "build/data.json")], check=True)
+subprocess.run([sys.executable, str(ROOT / "spa/assemble.py")], check=True)
+subprocess.run([sys.executable, str(ROOT / "tools/check_data.py"), str(ROOT / "build/data.json")], check=True)
 subprocess.run([sys.executable, str(ROOT / "tools/apply_media.py")], check=True)
 subprocess.run([sys.executable, str(ROOT / "tools/apply_extra.py")], check=True)
 build_events.build(prev)

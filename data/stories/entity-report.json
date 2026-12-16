@@ -2,6 +2,7 @@
  "fv-01": {
   "linked": [
    "creator:kim-kardashian",
+   "creator:hailey-bieber",
    "company:skims",
    "creator:mrbeast",
    "company:beast-industries",
@@ -13,7 +14,6 @@
   ],
   "matched_not_mentioned": [],
   "no_index_profile": [
-   "Hailey Bieber",
    "rhode"
   ]
  },
@@ -40,16 +40,20 @@
   ]
  },
  "fv-04": {
-  "linked": [],
+  "linked": [
+   "creator:jonathan-katz-moses"
+  ],
   "matched_not_mentioned": [],
   "no_index_profile": [
-   "Slow Ventures",
-   "Jonathan Katz-Moses"
+   "Slow Ventures"
   ]
  },
  "fv-05": {
   "linked": [
+   "creator:hailey-bieber",
+   "company:august",
    "company:the-ringer",
+   "creator:ryan-reynolds",
    "creator:bill-simmons"
   ],
   "matched_not_mentioned": [],
@@ -65,18 +69,20 @@
  },
  "fv-06": {
   "linked": [
+   "creator:jonathan-katz-moses",
    "creator:mark-rober",
    "company:crunchlabs"
   ],
   "matched_not_mentioned": [],
   "no_index_profile": [
-   "Jonathan Katz-Moses",
    "Slow Ventures"
   ]
  },
  "fv-07": {
   "linked": [
+   "creator:khloe-kardashian",
    "creator:kim-kardashian",
+   "company:good-american",
    "company:skims",
    "company:dude-perfect"
   ],
@@ -84,8 +90,7 @@
   "no_index_profile": [
    "Jens Grede",
    "Emma Grede",
-   "Andrew Yaffe",
-   "Good American"
+   "Andrew Yaffe"
   ]
  },
  "fv-08": {
