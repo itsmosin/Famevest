@@ -16,8 +16,6 @@ reps = [
   f'<section class="page-hero"><div class="eyebrow" style="color:var(--clay)">Index updates</div><h1>Latest from the Index.</h1><p>Sourced launches, funding, acquisitions and ownership changes for the creators and companies we track. For reported analysis, read <a class="ul" href="{sbase}">Stories</a>.</p></section>'),
  ('${CATS.map(([c])=>{const n=c==="News"?ACT.length:STORIES.filter(s=>s.cat===c).length;return `<button class="chip ${SS.cat===c?"on":""}" data-cat2="${esc(c)}">${esc(c)}<span>${n}</span></button>`}).join("")}', ''),
  ('<a href="#events" data-nav="events">Events</a>', f'<a href="{base}" data-nav="events">Events</a>'),
- ('<a class="tb" href="#stories"', f'<a class="tb" href="{sbase}"'),
- ('<a class="tb" href="#events"', f'<a class="tb" href="{base}"'),
  ('<a href="#tools">Tools</a><a href="#events">Events</a></div>', f'<a href="#tools">Tools</a><a href="{base}">Events</a></div>'),
  ('<button data-modal="edit">Suggest an edit</button><button data-modal="intake" data-cat="Submit an event">Submit an event</button>', f'<button data-modal="edit">Suggest an edit</button><a href="{sub}">Submit an event</a>'),
  ('else if(h==="events"){app.innerHTML=pageEvents();bindEvents();nav="events";title="Events"}',

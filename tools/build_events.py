@@ -127,7 +127,6 @@ def head(S, path, title, desc, robots="index,follow", jsonld=(), keywords=None, 
   </nav>
   <div class="nav-right"><a class="gsearch" href="{S.href(path, '', '#search')}" aria-label="Search creators or companies"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn btn-dark" href="{S.href(path, '', '#newsletter')}">Subscribe free</a><button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="ic-m" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="ic-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 </div></header>
-<nav class="tabbar" aria-label="Sections">{tabbar(S, path, active)}</nav>
 <main>"""
 
 def foot(S, path, scripts=""):
