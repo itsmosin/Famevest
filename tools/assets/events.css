@@ -344,7 +344,7 @@ footer .brand .wm{height:22px}
 .tabbar,.navlinks .mx{display:none}
 @media (max-width:820px){
   :root{--hh:56px}
-  body{padding-bottom:calc(66px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+  body{padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
   .wrap{width:calc(100% - 32px)!important}
   header.top{background:rgba(255,249,239,.82);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-bottom:.5px solid rgba(0,0,0,.12)}
   .brand svg{height:20px!important;width:auto}
