@@ -111,7 +111,7 @@ def head(S, path, title, desc, robots="index,follow", jsonld=(), keywords=None, 
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="{og_image or SITE + '/assets/famevest-og.png'}"><meta name="twitter:image" content="{og_image or SITE + '/assets/famevest-og.png'}">
 {extra}
-<link rel="icon" href="{FAVICON}"><meta name="theme-color" content="#002581">
+<link rel="icon" href="{FAVICON}"><meta name="theme-color" content="#020202">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{css}">

@@ -3,7 +3,7 @@
 missing sources and outdated figures. Usage: check_data.py [DATA_JSON]  (exit code 1 on errors)"""
 import json, sys, re, datetime, collections, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-p = sys.argv[1] if len(sys.argv) > 1 else str(ROOT.parent / "build/data.json")
+p = sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "build/data.json")
 d = json.loads(open(p).read()); today = datetime.date.today()
 B = {b["id"]: b for b in d["businesses"]}; C = {c["id"]: c for c in d["creators"]}; S = d["sources"]
 err, warn = [], []

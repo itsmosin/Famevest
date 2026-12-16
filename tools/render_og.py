@@ -16,15 +16,15 @@ async def main():
             await pg.screenshot(path=str(f.with_suffix(".png")))
         sys.path.insert(0, str(ROOT / "tools")); import story_graphics as G
         wm = lambda h, x, y, fill: f'<g transform="translate({x} {y}) scale({h / G.WM_H:.5f})"><path fill="{fill}" fill-rule="evenodd" d="{G.WM_PATH}"/></g>'
-        OG = ('<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="630" fill="#E7E1D7"/>'
-              + wm(64, 72, 80, "#002581") +
-              '<text x="72" y="360" font-family="Urbanist" font-size="96" font-weight="700" letter-spacing="-2" fill="#0F1222">The business</text>'
-              '<text x="72" y="460" font-family="Urbanist" font-size="96" font-weight="700" letter-spacing="-2" fill="#002581">behind fame.</text>'
+        OG = ('<svg viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="630" fill="#FFF9EF"/>'
+              + wm(64, 72, 80, "#020202") +
+              '<text x="72" y="360" font-family="Urbanist" font-size="96" font-weight="700" letter-spacing="-2" fill="#000000">The business</text>'
+              '<text x="72" y="460" font-family="Urbanist" font-size="96" font-weight="700" letter-spacing="-2" fill="#020202">behind fame.</text>'
               '<text x="72" y="550" font-family="Inter,system-ui,sans-serif" font-size="28" fill="#4a4740">The companies creators build, own and invest in.</text></svg>')
         await pg.set_content(PAGE % (FONT, 1200, 630, OG)); await pg.wait_for_timeout(150)
         await pg.screenshot(path=str(out / "assets/famevest-og.png"))
         await pg.set_viewport_size({"width": 600, "height": 111})
-        LOGO = f'<svg viewBox="0 0 {G.WM_W} {G.WM_H}" xmlns="http://www.w3.org/2000/svg"><path fill="#002581" fill-rule="evenodd" d="{G.WM_PATH}"/></svg>'
+        LOGO = f'<svg viewBox="0 0 {G.WM_W} {G.WM_H}" xmlns="http://www.w3.org/2000/svg"><path fill="#020202" fill-rule="evenodd" d="{G.WM_PATH}"/></svg>'
         await pg.set_content(PAGE % (FONT, 600, 111, LOGO)); await pg.screenshot(path=str(out / "assets/famevest-logo.png"), omit_background=True)
         await b.close()
 asyncio.run(main())

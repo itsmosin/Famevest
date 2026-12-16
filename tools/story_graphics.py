@@ -11,11 +11,11 @@ WM_PATH = 'M1713 234 L1698 240 L1694 243 L1685 253 L1681 261 L1680 267 L1679 268
 E = lambda s: html.escape(str(s), quote=True)
 SERIF = "Urbanist, 'Inter', Arial, sans-serif"
 SANS = "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
-TH = {  # bg, ink, muted, accent, accent2, line  (Famevest blue #002581 and cream #E7E1D7)
-    "dark":  ("#002581", "#F4EFE7", "#B9C5E8", "#E7E1D7", "#7E93D3", "#2D4BA3"),
-    "sand":  ("#E7E1D7", "#0F1222", "#5F5B55", "#002581", "#9DAEDC", "#D3CBBE"),
-    "sage":  ("#DCE3F1", "#0F1222", "#4F5B7C", "#002581", "#9DAEDC", "#C3CDE5"),
-    "lilac": ("#F4F0E9", "#0F1222", "#5F5B55", "#002581", "#A7B6E0", "#DDD6CB"),
+TH = {  # bg, ink, muted, accent, accent2, line  (Famevest blue #020202 and cream #FFF9EF)
+    "dark":  ("#020202", "#FFF9EF", "#C9C1B6", "#FFF9EF", "#938C82", "#2B2621"),
+    "sand":  ("#FFF9EF", "#000000", "#433C34", "#020202", "#938C82", "#D3CBBE"),
+    "sage":  ("#F6EDDE", "#000000", "#433C34", "#020202", "#938C82", "#E6DCCB"),
+    "lilac": ("#FBF3E8", "#000000", "#433C34", "#020202", "#938C82", "#DDD6CB"),
 }
 
 def money(v, unit):

@@ -62,7 +62,7 @@ def load(include_drafts):
     shown = [a for a in arts if a["live"] or include_drafts]
     return arts, shown
 
-PAL = ["#DCE2F1", "#EFEAE2", "#DCE2F1", "#E2DACD", "#E7E1D7", "#D3DBEF", "#C9D4EE"]
+PAL = ["#F9F1E6", "#FBF3E8", "#F9F1E6", "#F6EDDE", "#FFF9EF", "#F6EDDE", "#F9F1E6"]
 def _fnv(s):
     h = 2166136261
     for ch in s: h = ((h ^ ord(ch)) * 16777619) & 0xFFFFFFFF
