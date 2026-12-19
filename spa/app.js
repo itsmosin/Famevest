@@ -9,12 +9,15 @@
    parent). Not net worth, not equity.
    Optional per-row fields: logo (company), photo (creator), cur/orig (original currency).
    ===================================================================== */
-const DATA=JSON.parse(document.getElementById("rwdata").textContent);
+const DATA=window.FV_DATA||JSON.parse(document.getElementById("rwdata").textContent);
+
 const BRAND="Famevest", NEWSLETTER="Famevest Weekly", BASE_URL="https://famevest.com"; // domain: confirm before launch
 const BIZ=DATA.businesses, CREATORS=DATA.creators, LINKS=DATA.links, ACT=DATA.activity, SRC=DATA.sources;
 const B=Object.fromEntries(BIZ.map(b=>[b.id,b])), C=Object.fromEntries(CREATORS.map(c=>[c.id,c]));
 const COUNTRY={AE:"United Arab Emirates",AR:"Argentina",AU:"Australia",BD:"Bangladesh",BR:"Brazil",CA:"Canada",CN:"China",DE:"Germany",ES:"Spain",FI:"Finland",FR:"France",GB:"United Kingdom",HK:"Hong Kong",ID:"Indonesia",IE:"Ireland",IL:"Israel",IN:"India",IT:"Italy",JP:"Japan",KR:"South Korea",KW:"Kuwait",LB:"Lebanon",MX:"Mexico",MY:"Malaysia",NL:"Netherlands",PE:"Peru",PH:"Philippines",PK:"Pakistan",PL:"Poland",SA:"Saudi Arabia",SE:"Sweden",SG:"Singapore",TW:"Taiwan",US:"United States"};
 const cn=c=>COUNTRY[c]||c||"—";
+/* Creators imported without a category are labelled by their main business sector instead of "Other". */
+const oth=c=>c.niche==="Other"&&c.sector,nicheL=c=>oth(c)?c.sector:c.niche,catA=(c,cls="")=>oth(c)?`<a${cls?` class="${cls}"`:""} href="#index?sector=${encodeURIComponent(c.sector)}">${esc(c.sector)}</a>`:null;
 const PLAT={youtube:"YouTube",instagram:"Instagram",tiktok:"TikTok",twitch:"Twitch",podcast:"Podcast",newsletter:"Newsletter",x:"X"};
 
 BIZ.forEach(b=>{b.links=[];b.children=[];b.acts=[]});
@@ -155,7 +158,7 @@ function searchGroups(q,lim=5){q=q.trim().toLowerCase();if(!q)return[];
   const score=(n)=>{n=n.toLowerCase();return n.startsWith(q)?0:n.split(/\s+/).some(w=>w.startsWith(q))?1:n.includes(q)?2:9};
   const cr=CREATORS.map(c=>[score(c.name),c]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||(a[1].pos||1e9)-(b[1].pos||1e9)).map(x=>x[1]);
   const co=BIZ.map(b=>[score(b.name),b]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||(a[1].pos||1e9)-(b[1].pos||1e9)).map(x=>x[1]);
-  return [["Creators",cr.length,cr.slice(0,lim).map(c=>({h:"#creator-"+c.id,t:c.name,d:`${c.niche} · ${c.n} ${c.n===1?"company":"companies"}`,ic:photo(c,36),r:pvText(c)?(c.est?"~":"")+pvText(c):""}))],
+  return [["Creators",cr.length,cr.slice(0,lim).map(c=>({h:"#creator-"+c.id,t:c.name,d:`${nicheL(c)} · ${c.n} ${c.n===1?"company":"companies"}`,ic:photo(c,36),r:pvText(c)?(c.est?"~":"")+pvText(c):""}))],
           ["Companies",co.length,co.slice(0,lim).map(b=>({h:"#company-"+b.id,t:b.name,d:`${b.sector} · ${b.links.map(l=>C[l.c].name).slice(0,2).join(", ")}`,ic:logo(b,30),r:valText(b)?(b.est?"~":"")+valText(b):""}))]].filter(g=>g[2].length)}
 function attachSearch(input,drop,{onSubmit}){
   let sel=-1;
@@ -295,7 +298,7 @@ function renderTable(){
   const body=slice.map(r=>{
     if(v==="creators"){const more=r.biz.length-1;
       return `<tr data-href="#creator-${r.id}"><td class="c-rk sl sl0">${r.pos??NA("Not ranked: no disclosed portfolio value.")}</td>
-      <td class="sl sl1"><div class="ent">${photo(r,36)}<div style="min-width:0"><a class="nm" href="#creator-${r.id}">${hl(r.name,q)}</a><button class="tag" data-niche="${esc(r.niche)}" data-tip="Filter by ${esc(r.niche)}">${esc(r.niche)}</button><span class="msub2">${r.biz[0]?esc(r.biz[0].name):""}${more>0?` <b>+${more}</b>`:""}</span></div></div></td>
+      <td class="sl sl1"><div class="ent">${photo(r,36)}<div style="min-width:0"><a class="nm" href="#creator-${r.id}">${hl(r.name,q)}</a>${oth(r)?`<a class="tag" href="#index?sector=${encodeURIComponent(r.sector)}" data-tip="Filter by ${esc(r.sector)}">${esc(r.sector)}</a>`:`<button class="tag" data-niche="${esc(r.niche)}" data-tip="Filter by ${esc(r.niche)}">${esc(r.niche)}</button>`}<span class="msub2">${r.biz[0]?esc(r.biz[0].name):""}${more>0?` <b>+${more}</b>`:""}</span></div></div></td>
       <td><div class="pf">${pchip(r.biz[0])}${more>0?`<button class="more" data-more="c:${r.id}" aria-label="Show ${more} more ${more===1?"company":"companies"}">+${more}</button>`:""}</div></td>
       <td class="r num">${pvCell(r)}${r.raisedV!=null?`<small class="mraised">Raised ${usd(r.raisedV)}</small>`:""}</td><td class="r num">${craisedCell(r)}</td><td>${esc(r.sector)}</td><td class="c-fo">${folBtn("creator",r.id,r.name)}</td></tr>`}
     const crs=r.links.map(l=>C[l.c]).sort((x,y)=>(x.pos||1e9)-(y.pos||1e9)),more=crs.length-1;
@@ -413,7 +416,7 @@ function mCreatorHead(c,lk,cur,lm,nav){
   const note=top&&c.pvV?`${top.vlow/c.pvV>.5?"Mostly":"Largest holding:"} ${esc(top.name)}, valued at ${b2v(top)}${top.vasof?" in "+fmt(top.vasof,{month:"short",year:"numeric"}):""}. <a href="#methodology">How we calculate</a>`:`No disclosed company valuations yet. <a href="#methodology">How we calculate</a>`;
   return `<section class="mhead">
     <nav class="mcrumbs"><a href="#index">Index</a> / Creators</nav>
-    ${c.photo?`<div class="mhero">${photo(c,92)}<div class="mhero-t"><h1>${esc(c.name)}</h1><p class="msub">${c.pos?"#"+c.pos+" · ":""}<a href="#index?industry=${encodeURIComponent(c.niche)}">${esc(c.niche)}</a> · ${c.country?`<a href="#index?country=${encodeURIComponent(c.country)}">${esc(cn(c.country))}</a>`:""}</p></div></div>`:`<h1>${esc(c.name)}</h1><p class="msub">${c.pos?"#"+c.pos+" · ":""}<a href="#index?industry=${encodeURIComponent(c.niche)}">${esc(c.niche)}</a>${c.country?` · <a href="#index?country=${encodeURIComponent(c.country)}">${esc(cn(c.country))}</a>`:""}</p>`}
+    ${c.photo?`<div class="mhero">${photo(c,92)}<div class="mhero-t"><h1>${esc(c.name)}</h1><p class="msub">${c.pos?"#"+c.pos+" · ":""}${catA(c)||`<a href="#index?industry=${encodeURIComponent(c.niche)}">${esc(c.niche)}</a>`} · ${c.country?`<a href="#index?country=${encodeURIComponent(c.country)}">${esc(cn(c.country))}</a>`:""}</p></div></div>`:`<h1>${esc(c.name)}</h1><p class="msub">${c.pos?"#"+c.pos+" · ":""}${catA(c)||`<a href="#index?industry=${encodeURIComponent(c.niche)}">${esc(c.niche)}</a>`}${c.country?` · <a href="#index?country=${encodeURIComponent(c.country)}">${esc(cn(c.country))}</a>`:""}</p>`}
     ${linkRow(c.x,c.name)}${c.x?`<div class="mx-extra">${xBlock(c.x)}</div>`:""}
     ${mActions("creator",c.id,c.name)}
     <div class="mstats"><div><b>${pv?(c.est?"~":"")+esc(pv):"—"}</b><span>Portfolio${c.est?" · est.":""}</span></div><div><b>${c.all}</b><span>${c.all===1?"Company":"Companies"}</span></div><div><b>${cur.length}</b><span>Active</span></div></div>
@@ -471,7 +474,7 @@ function pageCompany(id){
       note:parent||acq?`${acq&&buyer?`Acquired by <a href="#company-${buyer.id}" class="ul"><b>${esc(buyer.name)}</b></a> (${esc(acq.state.toLowerCase())} ${fmt(acq.date)}; price ${acq.price?usd(acq.price):"not disclosed"}).`:`Part of <a href="#company-${parent.id}" class="ul"><b>${esc(parent.name)}</b></a>.`}${parent&&b.rank===0&&parent.vtype!=="Undisclosed"?` Its value is counted once, inside ${esc(parent.name)}'s valuation, so it is excluded from rankings and portfolio values.`:""}`:""})}
     ${pnav([links.length?["people","People",links.length]:null,b.rounds?.length?["funding","Funding",b.rounds.length]:null,b.children.length?["brands","Brands",b.children.length]:null,b.acts.length?["timeline","Timeline",b.acts.length]:null,storiesFor("company:"+b.id).length?["stories","Stories"]:null,sim.length?["similar","Similar"]:null,["sources","Sources"]])}
     <div class="pgrid"><div>
-      <div class="sec sec-people" data-sec="people"><h3>Key people</h3><div class="list">${links.map(l=>{const c=C[l.c];return `<a class="li" href="#creator-${c.id}">${photo(c,44)}<div class="t"><b>${esc(c.name)}</b><span>${esc(l.rel)} · ${esc(c.niche)}${l.conf?" · relationship confirmed "+fmt(l.conf):""}</span></div><span class="faint">→</span></a>`}).join("")}</div></div>
+      <div class="sec sec-people" data-sec="people"><h3>Key people</h3><div class="list">${links.map(l=>{const c=C[l.c];return `<a class="li" href="#creator-${c.id}">${photo(c,44)}<div class="t"><b>${esc(c.name)}</b><span>${esc(l.rel)} · ${esc(nicheL(c))}${l.conf?" · relationship confirmed "+fmt(l.conf):""}</span></div><span class="faint">→</span></a>`}).join("")}</div></div>
       ${b.rounds?.length?`<div class="sec" data-sec="funding"><h3>Funding rounds</h3><div class="rtable"><table><thead><tr><th>Date</th><th class="r">Amount</th><th class="r">Valuation</th><th>Lead investor</th><th>Status</th></tr></thead><tbody>${[...b.rounds].sort((x,y)=>y.date.localeCompare(x.date)).map(r=>`<tr><td data-l="Date">${fmt(r.date,{month:"short",year:"numeric"})}</td><td class="r" data-l="Amount">${usd(r.amount)}</td><td class="r" data-l="Valuation">${r.val?usd(r.val):"—"}</td><td data-l="Lead investor">${esc(r.lead||"—")}</td><td data-l="Status">${esc(r.state)}</td></tr>`).join("")}</tbody></table></div></div>`:""}
       ${b.children.length?`<div class="sec" data-sec="brands"><h3>Brands and subsidiaries</h3><div class="list">${b.children.map(x=>`<a class="li" href="#company-${x.id}">${logo(x,34)}<div class="t"><b>${esc(x.name)}</b><span>${esc(x.sector)} · ${x.acq?"Acquired "+fmt(x.acq.date,{month:"short",year:"numeric"}):x.active?"Active":"Inactive"}</span></div><div class="rt">${valCell(x,false)}</div></a>`).join("")}</div>${b.vtype!=="Undisclosed"&&b.children.some(x=>x.rank===0)?`<p class="faint" style="font-size:12.5px;margin:8px 2px 0">Brands without a separate ranking value are counted inside ${esc(b.name)}'s valuation.</p>`:""}</div>`:""}
       ${b.acts.length?`<div class="sec sec-tl" data-sec="timeline"><h3>Timeline</h3>${tlList([...b.acts].sort((x,y)=>y.date.localeCompare(x.date)),false)}</div>`:""}
@@ -502,7 +505,7 @@ function pageCreator(id){
   return `<div class="wrap">${mCreatorHead(c,lk,cur,lm,nav)}
     <div class="crumbs dk"><a href="#index">Index</a> / <a href="#index">Creators</a> / ${esc(c.name)}</div>
     ${pHero({kind:"creator",id:c.id,name:c.name,pic:photo(c,76),desc:summary,
-      meta:`${c.pos?`<span class="prank">#${c.pos}</span>`:""}<a href="#index" data-setniche="${esc(c.niche)}">${esc(c.niche)}</a>${c.country?`<a href="#index" data-setcountry="${esc(c.country)}">${esc(cn(c.country))}</a>`:""}`,
+      meta:`${c.pos?`<span class="prank">#${c.pos}</span>`:""}${catA(c)||`<a href="#index" data-setniche="${esc(c.niche)}">${esc(c.niche)}</a>`}${c.country?`<a href="#index" data-setcountry="${esc(c.country)}">${esc(cn(c.country))}</a>`:""}`,
       links:linkRow(c.x,c.name),
       stats:[["Portfolio value",pv?`<span class="${c.est?"est":""}">${c.est?"~":""}${esc(pv)}</span>`:"—",`${c.valN} of ${c.n} companies valued`,"Combined disclosed valuations of active companies. Not net worth or equity value."],
         ["Capital raised",c.raisedV!=null?usd(c.raisedV):"—",c.raisedParts.length?`From ${c.raisedParts.slice(0,2).map(b=>esc(b.name)).join(" and ")}${c.raisedParts.length>2?` +${c.raisedParts.length-2}`:""}`:"Not disclosed",
@@ -595,7 +598,11 @@ function pageTools(){return `<div class="wrap toolpage">
     <div><label class="flabel" for="t-niche">Industry <span class="faint" style="font-weight:400">(for comparisons)</span></label><select class="sel" id="t-niche" style="width:100%">${Object.keys(NICHE_MULT).sort().map(p=>`<option ${T.niche===p?"selected":""}>${p}</option>`).join("")}</select></div></div>
     <div class="row2"><div><label class="flabel" for="t-followers">Followers / subscribers</label><input class="sel" id="t-followers" type="number" min="100" step="1" required placeholder="e.g. 250000" value="${T.followers}"></div><div><label class="flabel" for="t-views">Average views per post</label><input class="sel" id="t-views" type="number" min="10" step="1" required placeholder="e.g. 60000" value="${T.views}"></div></div>
     <button class="btn btn-dark" style="width:100%;margin-top:18px;height:46px" type="submit">See my preview</button><p class="faint" style="font-size:12px;margin:10px 0 0">No sign-up needed for the preview. Enter your own figures; you can correct them at any time.</p></form>
-  <div class="out" id="toolOut"><div class="eyebrow" style="color:rgba(255,255,255,.88)">Instant preview</div><div style="margin-top:56px;color:rgba(255,255,255,.88);font-size:15px;max-width:320px">Fill in your reach to see an estimated value per sponsored post, based on benchmark rate ranges.</div></div></div>
+  <div class="out" id="toolOut"><div class="eyebrow" style="color:rgba(255,255,255,.88)">Instant preview</div>
+    <div class="tp-ghost" aria-hidden="true"><small>Estimated value per sponsored post</small><b>$ ··· – $ ···</b><div class="tp-bar"><i></i></div><div class="tp-rows"><span></span><span></span><span></span></div></div>
+    <p class="tp-hint">Fill in your reach to see an estimated value per sponsored post, based on published rate ranges.</p>
+    <ul class="tp-bench">${Object.entries(BENCH).map(([k,v])=>`<li><span>${esc(k)}</span><b>$${v.r[0]}–$${v.r[1]}</b><small>per 1,000 ${esc(v.unit)}</small></li>`).join("")}</ul>
+    <p class="tp-src">Rates from Modash, Libsyn Ads and Paved.</p></div></div>
   <div id="toolMore"></div>
   <section class="how how-c" aria-labelledby="how-h"><h2 id="how-h">How it works</h2><ol>
     <li><b>Enter your reach</b><span>Platform, followers and average views per post.</span></li>
@@ -735,7 +742,21 @@ function closeAll(){["#modal","#overlay"].forEach(s=>$(s).classList.remove("open
    ===================================================================== */
 let CLEANUP=[],lastRoute=null;
 try{history.scrollRestoration="manual"}catch(e){}
+/* Two-stage load (tools/split_assets.py): the Index renders from a slim core file; descriptions, sources,
+   funding rounds and activity arrive in a second, long-cached file and are merged here. */
+let DETAIL_READY=!window.FV_DETAIL&&!window.FV_DETAIL_DATA;
+function mergeDetail(d){const U=d.sources.map(x=>x[0]);d.sources.forEach(x=>SRC[x[0]]=x.slice(1));
+  const dec=o=>{if(Array.isArray(o))return o.map(dec);if(o&&typeof o==="object"){for(const k in o)o[k]=(k==="src"||k==="vsrc")&&Array.isArray(o[k])?o[k].map(i=>typeof i==="number"?U[i]:i):dec(o[k]);return o}return o};
+  Object.entries(d.b).forEach(([id,f])=>{if(B[id])Object.assign(B[id],dec(f))});
+  d.l.forEach((src,i)=>{if(LINKS[i])LINKS[i].src=dec({src}).src});
+  dec(d.activity).forEach(a=>{const e=a.about==="Business"?B[a.ref]:C[a.ref];if(e){ACT.push(a);e.acts.push(a)}});
+  ACT.sort((a,b)=>b.date.localeCompare(a.date));BIZ.forEach(b=>b.acts.sort((x,y)=>y.date.localeCompare(x.date)));CREATORS.forEach(c=>c.acts.sort((x,y)=>y.date.localeCompare(x.date)));
+  DETAIL_READY=true}
+const needsDetail=h=>!/^(index|companies|search)?(\?.*)?$/.test(h);
+if(window.FV_DETAIL_DATA)mergeDetail(window.FV_DETAIL_DATA);
+else if(window.FV_DETAIL)window.FV_DETAIL.then(d=>{mergeDetail(d);if(needsDetail(location.hash.slice(1)))render()}).catch(()=>{});
 function render(){
+  if(!DETAIL_READY&&needsDetail(location.hash.slice(1))){$("#app").innerHTML=`<div class="wrap sk" aria-busy="true"><i class="sk-h"></i><i class="sk-p"></i><i class="sk-b"></i></div>`;return}
   let h=location.hash.slice(1)||"index";const qi=h.indexOf("?");
   if(qi>=0){const qp=new URLSearchParams(h.slice(qi+1));h=h.slice(0,qi);const v=h==="companies"?"companies":"creators",f=IX[v];
     const keys=v==="creators"?["niche","sector","country"]:["sector","country","active"];keys.forEach(k=>f[k]=qp.get(k==="niche"?"industry":k==="active"?"status":k)||"");

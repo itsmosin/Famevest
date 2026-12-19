@@ -1,3 +1,4 @@
+@font-face{font-family:"Inter";src:url("fonts/Inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Urbanist";src:url("fonts/Urbanist.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 /* Famevest Events — shares the main site's tokens, type and components */
 :root{--paper:#FFF9EF;--ink:#000000;--muted:#433C34;--faint:#8a847d;--line:#938C82;--line2:#938C82;--peach:#F9F1E6;--peach2:#FBF3E8;--clay:#020202;--soft:#F6EDDE;--green:#286344;--greenbg:#F6EDDE;
@@ -7,7 +8,7 @@ body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);-
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
-.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.wrap{width:min(1280px,calc(100% - 48px));margin:0 auto}
 .narrow{width:min(760px,calc(100% - 40px))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .muted{color:var(--muted)}.small{font-size:13px}

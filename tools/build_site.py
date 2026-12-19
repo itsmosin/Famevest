@@ -19,4 +19,5 @@ build_stories.build(prev, "--drafts" in a)
 out = pathlib.Path(prev) if prev else ROOT / "public"
 subprocess.run([sys.executable, str(ROOT / "tools/patch_spa.py"), str(ROOT / "src/famevest.html"), str(out / "index.html"),
                 "events/index.html" if prev else "/events", "stories/index.html" if prev else "/stories"], check=True)
+subprocess.run([sys.executable, str(ROOT / "tools/split_assets.py"), str(out)], check=True)
 subprocess.run([sys.executable, str(ROOT / "tools/render_og.py"), str(out)], check=True)
