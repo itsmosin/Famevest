@@ -371,8 +371,18 @@ function srcGroup(title,urls){if(!urls.length)return "";const K=4,more=urls.leng
 /* ---------- phone-only profile headers (no avatars; desktop header unchanged) ---------- */
 const VLBL=b=>({"Exact":b.est?"Estimated":"Reported","Floor (at least)":"At least","Range":"Range","Undisclosed":"Undisclosed"}[b.vtype]);
 function mActions(kind,id,name){const on=follows.has(folKey(kind,id));return `<div class="mact"><button class="mfol ${on?"on":""}" data-follow="${kind}:${id}" data-name="${esc(name)}">${on?"Following":"Follow"}</button><button class="mshare" data-share="${kind}:${id}" aria-label="Share ${esc(name)}">${ICON.share}</button></div>`}
+const relLabel=l=>{const b=B[l.b];return l.rel==="Holding owner"&&b.parent&&B[b.parent]?"Owned via "+B[b.parent].name:l.rel};
+const MIXC=["#14110F","#6F675E","#A39A8E","#CFC6B8","#E8DFD0"];
+function mixBlock(c){const act=c.biz.filter(b=>b.active);if(!act.length)return "";
+  const byVal={},byN={};act.forEach(b=>{byN[b.sector]=(byN[b.sector]||0)+1;if(b.rv)byVal[b.sector]=(byVal[b.sector]||0)+b.rv});
+  const useV=Object.keys(byVal).length>0;let ent=Object.entries(useV?byVal:byN).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  if(ent.length>5)ent=[...ent.slice(0,4),["Other",ent.slice(4).reduce((a,x)=>a+x[1],0)]];
+  const T=ent.reduce((a,x)=>a+x[1],0);
+  return `<div class="mix"><div class="mix-h"><b>${useV?"Where the value sits":"What they build"}</b><span>${useV?"Disclosed value of active companies, by sector":"Active companies, by sector"}</span></div>
+    <div class="mix-bar" role="img" aria-label="${esc(ent.map(([k,v])=>k+" "+Math.round(v/T*100)+"%").join(", "))}">${ent.map(([k,v],i)=>`<i style="flex:${v};background:${MIXC[i]}"></i>`).join("")}</div>
+    <ul class="mix-l">${ent.map(([k,v],i)=>`<li><i style="background:${MIXC[i]}"></i><span>${esc(k)}</span><b>${useV?usd(v):v+(v===1?" company":" companies")}</b><em>${Math.round(v/T*100)}%</em></li>`).join("")}</ul></div>`}
 function mBizRow(l){const b=B[l.b],v=valText(b),inP=b.parent&&b.rank===0&&v;
-  return `<a class="mrow" href="#company-${b.id}">${logo(b,36)}<div class="mt"><b>${esc(b.name)}${b.acq?` <span class="mtag">Acquired</span>`:!b.active?` <span class="mtag off">Inactive</span>`:""}</b><span>${esc(l.rel)} · ${esc(b.sector)}</span></div><div class="mv"><b class="${v?"":"na"}">${v?(b.est?"~":"")+esc(v):"—"}</b><small>${inP?"In "+esc(B[b.parent].name):VLBL(b)}</small></div></a>`}
+  return `<a class="mrow" href="#company-${b.id}">${logo(b,36)}<div class="mt"><b>${esc(b.name)}${b.acq?` <span class="mtag">Acquired</span>`:!b.active?` <span class="mtag off">Inactive</span>`:""}</b><span>${esc(relLabel(l))} · ${esc(b.sector)}</span></div><div class="mv">${v?`<b>${(b.est?"~":"")+esc(v)}</b><small>${inP?"In "+esc(B[b.parent].name):VLBL(b)}</small>`:`<small class="und">Undisclosed</small>`}</div></a>`}
 function mCreatorHead(c,lk,cur){
   const pv=pvText(c),act=c.biz.filter(b=>b.active&&b.rank>0&&b.vlow);
   const top=act.sort((x,y)=>y.vlow-x.vlow)[0];
@@ -384,6 +394,7 @@ function mCreatorHead(c,lk,cur){
     ${mActions("creator",c.id,c.name)}
     <div class="mstats"><div><b>${pv?(c.est?"~":"")+esc(pv):"—"}</b><span>Portfolio${c.est?" · est.":""}</span></div><div><b>${c.all}</b><span>${c.all===1?"Company":"Companies"}</span></div><div><b>${cur.length}</b><span>Active</span></div></div>
     <p class="mnote">${note}</p>
+    ${mixBlock(c)}
     <div class="mlabel">Portfolio</div>
     <div class="mlist">${lk.map(mBizRow).join("")}</div>
   </section>`}
@@ -459,7 +470,7 @@ function pageCreator(id){
   const fin=uniq(c.biz.filter(b=>b.active).flatMap(b=>[...b.vsrc,...(b.rounds||[]).flatMap(r=>r.src),...(b.revenue?.src||[])])).filter(u=>!own.includes(u));
   const sim=CREATORS.filter(x=>x.id!==c.id&&!x.links.some(l=>c.links.some(m=>m.b===l.b))).map(x=>[relScore(c,x),x]).filter(([s])=>s>=3).sort((a,b)=>b[0]-a[0]||(a[1].pos||1e9)-(b[1].pos||1e9)).slice(0,5).map(([,x])=>x);
   const pv=pvText(c);
-  const row=l=>{const b=B[l.b];return `<a class="li prow" href="#company-${b.id}">${logo(b,38)}<div class="t"><b>${esc(b.name)}</b><span>${esc(l.rel)} · ${esc(b.sector)}${l.conf?` · <span class="since">since ${fmt(l.conf,{month:"short",year:"numeric"})}</span>`:""}</span></div><div class="pc pc-v">${valCell(b)}</div><div class="pc pc-r">${b.rstatus==="Amount"?usd(b.raised):b.rstatus==="Bootstrapped"?`<span class="faint">Bootstrapped</span>`:NA()}</div><div class="pc pc-s">${b.acq?`<span class="pill">Acquired</span>`:activePill(b)}</div></a>`};
+  const row=l=>{const b=B[l.b];return `<a class="li prow" href="#company-${b.id}">${logo(b,38)}<div class="t"><b>${esc(b.name)}</b><span>${esc(relLabel(l))} · ${esc(b.sector)}${l.conf?` · <span class="since">since ${fmt(l.conf,{month:"short",year:"numeric"})}</span>`:""}</span></div><div class="pc pc-v">${valCell(b)}</div><div class="pc pc-r">${b.rstatus==="Amount"?usd(b.raised):b.rstatus==="Bootstrapped"?`<span class="faint">Bootstrapped</span>`:NA()}</div><div class="pc pc-s">${b.acq?`<span class="pill">Acquired</span>`:activePill(b)}</div></a>`};
   const phead=`<div class="prow-h" aria-hidden="true"><span>Company</span><span>Value</span><span>Raised</span><span>Status</span></div>`;
   return `<div class="wrap">${mCreatorHead(c,lk,cur)}
     <div class="crumbs dk"><a href="#index">Index</a> / <a href="#index">Creators</a> / ${esc(c.name)}</div>
@@ -476,13 +487,13 @@ function pageCreator(id){
       <div class="sec dk"><h3>Portfolio</h3>${cur.length?`<div class="list plist">${phead}${cur.map(row).join("")}</div>`:""}${past.length?`<div class="meta" style="margin:18px 2px 8px">Past and inactive</div><div class="list plist">${past.map(row).join("")}</div>`:""}</div>
       ${acts.length?`<div class="sec sec-acts"><h3>Activity</h3>${actList(acts.slice(0,12),true)}${Math.min(acts.length,12)>3?`<button class="mmore" data-mmore>Show all ${Math.min(acts.length,12)} updates</button>`:""}</div>`:""}
       ${storyList("creator:"+c.id,c.name)}
-      ${sim.length?`<div class="sec sec-sim"><h3>Similar creators <a href="#index" data-setniche="${esc(c.niche)}">See all</a></h3><div class="list">${sim.map(x=>`<a class="li" href="#creator-${x.id}">${photo(x,44)}<div class="t"><b>${esc(x.name)}</b><span>${x.pos?"#"+x.pos+" · ":""}${x.n} ${x.n===1?"company":"companies"} · ${esc(cn(x.country))}</span></div><div class="rt">${pvCell(x)}</div></a>`).join("")}</div></div>`:""}
+      ${sim.length?`<div class="sec sec-sim ph-only"><h3>Similar creators <a href="#index" data-setniche="${esc(c.niche)}">See all</a></h3><div class="list">${sim.map(x=>`<a class="li" href="#creator-${x.id}">${photo(x,44)}<div class="t"><b>${esc(x.name)}</b><span>${x.pos?"#"+x.pos+" · ":""}${x.n} ${x.n===1?"company":"companies"} · ${esc(cn(x.country))}</span></div><div class="rt">${pvCell(x)}</div></a>`).join("")}</div></div>`:""}
       ${own.length||fin.length?`<details class="sec sec-src" id="csrc"><summary><h3>Sources <span class="faint">(${own.length+fin.length})</span></h3></summary>${srcGroup("Ownership and relationships",own)}${srcGroup("Financial data",fin)}<p class="faint" style="font-size:12.5px;margin:10px 2px 0">Ownership and financial figures are verified separately. <a href="#methodology" class="ul">Methodology</a></p></details>`:""}
     </div>
     <aside class="side">
-      <div class="box box-facts"><h4>At a glance</h4><dl class="kv"><dt>Index rank</dt><dd>${c.pos?"#"+c.pos+` <span class="faint">of ${CREATORS.filter(x=>x.pos).length}</span>`:`<span class="faint">Not ranked</span>`}</dd><dt>Category</dt><dd><a href="#index" data-setniche="${esc(c.niche)}" class="ul">${esc(c.niche)}</a></dd>${c.country?`<dt>Country</dt><dd>${esc(cn(c.country))}</dd>`:""}<dt>Companies</dt><dd>${cur.length} current${past.length?` · ${past.length} past`:""}</dd>${c.platforms?.length?`<dt>Platforms</dt><dd>${c.platforms.map(x=>esc(PLAT[x]||x[0].toUpperCase()+x.slice(1))).join(", ")}</dd>`:""}${c.changed?`<dt>Updated</dt><dd>${fmt(c.changed)}</dd>`:""}</dl><button class="clear facts-edit" data-modal="edit" data-target="${esc(c.name)}">Suggest an edit</button></div>
+      <div class="box box-mix">${mixBlock(c)}<dl class="kv kv-s">${c.platforms?.length?`<dt>Platforms</dt><dd>${c.platforms.map(x=>esc(PLAT[x]||x[0].toUpperCase()+x.slice(1))).join(", ")}</dd>`:""}<dt>Profile</dt><dd>${statusPill(c.status||"Unverified")}</dd>${c.changed?`<dt>Updated</dt><dd>${fmt(c.changed)}</dd>`:""}</dl><button class="clear facts-edit" data-modal="edit" data-target="${esc(c.name)}">Suggest an edit</button></div>
+      ${sim.length?`<div class="box box-sim"><h4>Similar creators <a href="#index" data-setniche="${esc(c.niche)}">See all</a></h4>${sim.map(x=>`<a class="ssim" href="#creator-${x.id}">${photo(x,34)}<span class="t"><b>${esc(x.name)}</b><small>${x.pos?"#"+x.pos+" · ":""}${x.n} ${x.n===1?"company":"companies"}</small></span><span class="v">${pvCell(x)}</span></a>`).join("")}</div>`:""}
       ${nlBox(`Get the business moves of creators like ${esc(c.name)} in your inbox every Monday.`)}
-      <div class="box box-tool"><h4>How much is your reach worth?</h4><p>Get a sponsorship-value preview and compare with ${esc(c.niche.toLowerCase())} creators in the Index.</p><a class="btn btn-line" style="width:100%" href="#tools">Try the tool →</a></div>
     </aside></div></div>`;
 }
 
