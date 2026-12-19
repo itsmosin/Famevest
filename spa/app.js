@@ -409,7 +409,11 @@ function mixBlock(c){const act=c.biz.filter(b=>b.active);if(!act.length)return "
     <div class="mix-bar" role="img" aria-label="${esc(ent.map(([k,v])=>k+" "+Math.round(v/T*100)+"%").join(", "))}">${ent.map(([k,v],i)=>`<i style="flex:${v};background:${MIXC[i]}"></i>`).join("")}</div>
     <ul class="mix-l">${ent.map(([k,v],i)=>`<li><i style="background:${MIXC[i]}"></i><span>${esc(k)}</span><b>${useV?usd(v):v+(v===1?" company":" companies")}</b><em>${Math.round(v/T*100)}%</em></li>`).join("")}</ul></div>`}
 function mBizRow(l){const b=B[l.b],v=valText(b),inP=b.parent&&b.rank===0&&v;
-  return `<a class="mrow" href="#company-${b.id}">${logo(b,36)}<div class="mt"><b>${esc(b.name)}${b.acq?` <span class="mtag">Acquired</span>`:!b.active?` <span class="mtag off">Inactive</span>`:""}</b><span>${esc(relLabel(l))} · ${esc(b.sector)}</span></div><div class="mv">${v?`<b>${(b.est?"~":"")+esc(v)}</b><small>${inP?"In "+esc(B[b.parent].name):VLBL(b)}</small>`:`<small class="und">Undisclosed</small>`}</div></a>`}
+  const st=b.acq?`<span class="mst">Acquired</span>`:!b.active?`<span class="mst off">Inactive</span>`:"";
+  return `<a class="mrow${b.active?"":" past"}" href="#company-${b.id}">${logo(b,40)}<div class="mt"><b>${esc(b.name)}</b><span>${st}${esc(relLabel(l))} · ${esc(b.sector)}</span></div>${v?`<div class="mv"><b>${(b.est?"~":"")+esc(v)}</b>${inP?`<small>in ${esc(B[b.parent].name)}</small>`:""}</div>`:""}<i class="mchev" aria-hidden="true"></i></a>`}
+function mList(lk){const val=[],nov=[],past=[];lk.forEach(l=>{const b=B[l.b];(!b.active?past:valText(b)?val:nov).push(l)});
+  const grp=(t,a,n)=>a.length?`${t?`<div class="mgl">${t}${n!=null?` <span>${n}</span>`:""}</div>`:""}<div class="mlist">${a.map(mBizRow).join("")}</div>`:"";
+  return grp(val.length&&(nov.length||past.length)?"Valued":"",val,val.length)+grp(nov.length?"Value not disclosed":"",nov,nov.length)+grp("Past and inactive",past,past.length)}
 function mCreatorHead(c,lk,cur,lm,nav){
   const pv=pvText(c),act=c.biz.filter(b=>b.active&&b.rank>0&&b.vlow);
   const top=act.sort((x,y)=>y.vlow-x.vlow)[0];
@@ -422,7 +426,7 @@ function mCreatorHead(c,lk,cur,lm,nav){
     <div class="mstats"><div><b>${pv?(c.est?"~":"")+esc(pv):"—"}</b><span>Portfolio${c.est?" · est.":""}</span></div><div><b>${c.all}</b><span>${c.all===1?"Company":"Companies"}</span></div><div><b>${cur.length}</b><span>Active</span></div></div>
     <p class="mnote">${note}</p>
     ${lm?`<button class="mlatest" data-goto="timeline"><small>Latest · ${fmt(lm.a.date,{month:"short",day:"numeric",year:"numeric"})}</small><b>${esc(lm.type)} · ${esc(lm.a.name)}</b><span>${esc(lm.a.sum)}</span></button>`:""}
-  </section>${nav.replace('class="pnav ','class="pnav ph-only ')}<section class="mport ph-only" data-sec="portfolio"><div class="mlabel">Portfolio <span>${c.all}</span></div>${mixBlock(c)}<div class="mlist">${lk.map(mBizRow).join("")}</div></section>`}
+  </section>${nav.replace('class="pnav ','class="pnav ph-only ')}<section class="mport ph-only" data-sec="portfolio"><div class="mlabel">Portfolio <span>${c.all}</span></div>${mixBlock(c)}${mList(lk)}</section>`}
 const b2v=b=>(b.est?"~":"")+valText(b);
 function mCompanyHead(b){
   const links=[...b.links].sort((x,y)=>relRank[x.rel]-relRank[y.rel]),first=links[0]&&C[links[0].c];

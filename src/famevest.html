@@ -1278,6 +1278,28 @@ details.sec>summary::-webkit-details-marker{display:none}
 .tp-bench b{color:#fff;font-weight:700;font-variant-numeric:tabular-nums}.tp-bench small{color:rgba(255,255,255,.6);font-size:12px}
 .tp-src{margin:12px 0 0;font-size:12px;color:rgba(255,255,255,.6)}
 @media (max-width:820px){.tp-ghost{display:none}.tp-hint{margin-top:14px}.tp-bench li{grid-template-columns:1fr auto 110px}}
+
+/* Phone portfolio list v2 */
+@media (max-width:820px){
+  .mport .mlist{margin:0;background:#fff;border:1px solid #E6DCCB;border-radius:16px;overflow:hidden}
+  .mport .mrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto 10px;align-items:center;gap:12px;padding:12px 14px;border:0}
+  .mport .mrow+.mrow{border-top:0;box-shadow:inset 66px 1px 0 -65px #fff,inset 0 1px 0 #F0E7D9}
+  .mport .mrow .av{border-radius:10px}
+  .mport .mt{min-width:0}
+  .mport .mt b{display:block;font-size:15.5px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mport .mt>span{display:block;font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mport .mst{display:inline-block;font:600 11px/1 var(--sans,Inter),sans-serif;letter-spacing:.02em;padding:3px 6px;border-radius:5px;background:#F1E8DA;color:#433C34;margin-right:6px;vertical-align:2px}
+  .mport .mst.off{background:#F6E1DC;color:#9B3B2E}
+  .mport .mv{text-align:right;gap:1px}
+  .mport .mv b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+  .mport .mv small{font-size:11.5px;color:var(--faint);white-space:nowrap}
+  .mchev{width:7px;height:7px;border-right:1.6px solid #B9AF9F;border-top:1.6px solid #B9AF9F;transform:rotate(45deg);justify-self:end}
+  .mport .mrow:active{background:#FBF5EC}
+  .mport .mrow.past .av,.mport .mrow.past .mt b{opacity:.6}
+  .mgl{font:700 11.5px/1 var(--sans,Inter),sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:18px 2px 8px}
+  .mgl span{color:#B9AF9F;margin-left:3px}
+  .mport .mix+.mgl{margin-top:16px}
+}
 </style>
 </head>
 <body>
@@ -1739,7 +1761,11 @@ function mixBlock(c){const act=c.biz.filter(b=>b.active);if(!act.length)return "
     <div class="mix-bar" role="img" aria-label="${esc(ent.map(([k,v])=>k+" "+Math.round(v/T*100)+"%").join(", "))}">${ent.map(([k,v],i)=>`<i style="flex:${v};background:${MIXC[i]}"></i>`).join("")}</div>
     <ul class="mix-l">${ent.map(([k,v],i)=>`<li><i style="background:${MIXC[i]}"></i><span>${esc(k)}</span><b>${useV?usd(v):v+(v===1?" company":" companies")}</b><em>${Math.round(v/T*100)}%</em></li>`).join("")}</ul></div>`}
 function mBizRow(l){const b=B[l.b],v=valText(b),inP=b.parent&&b.rank===0&&v;
-  return `<a class="mrow" href="#company-${b.id}">${logo(b,36)}<div class="mt"><b>${esc(b.name)}${b.acq?` <span class="mtag">Acquired</span>`:!b.active?` <span class="mtag off">Inactive</span>`:""}</b><span>${esc(relLabel(l))} · ${esc(b.sector)}</span></div><div class="mv">${v?`<b>${(b.est?"~":"")+esc(v)}</b><small>${inP?"In "+esc(B[b.parent].name):VLBL(b)}</small>`:`<small class="und">Undisclosed</small>`}</div></a>`}
+  const st=b.acq?`<span class="mst">Acquired</span>`:!b.active?`<span class="mst off">Inactive</span>`:"";
+  return `<a class="mrow${b.active?"":" past"}" href="#company-${b.id}">${logo(b,40)}<div class="mt"><b>${esc(b.name)}</b><span>${st}${esc(relLabel(l))} · ${esc(b.sector)}</span></div>${v?`<div class="mv"><b>${(b.est?"~":"")+esc(v)}</b>${inP?`<small>in ${esc(B[b.parent].name)}</small>`:""}</div>`:""}<i class="mchev" aria-hidden="true"></i></a>`}
+function mList(lk){const val=[],nov=[],past=[];lk.forEach(l=>{const b=B[l.b];(!b.active?past:valText(b)?val:nov).push(l)});
+  const grp=(t,a,n)=>a.length?`${t?`<div class="mgl">${t}${n!=null?` <span>${n}</span>`:""}</div>`:""}<div class="mlist">${a.map(mBizRow).join("")}</div>`:"";
+  return grp(val.length&&(nov.length||past.length)?"Valued":"",val,val.length)+grp(nov.length?"Value not disclosed":"",nov,nov.length)+grp("Past and inactive",past,past.length)}
 function mCreatorHead(c,lk,cur,lm,nav){
   const pv=pvText(c),act=c.biz.filter(b=>b.active&&b.rank>0&&b.vlow);
   const top=act.sort((x,y)=>y.vlow-x.vlow)[0];
@@ -1752,7 +1778,7 @@ function mCreatorHead(c,lk,cur,lm,nav){
     <div class="mstats"><div><b>${pv?(c.est?"~":"")+esc(pv):"—"}</b><span>Portfolio${c.est?" · est.":""}</span></div><div><b>${c.all}</b><span>${c.all===1?"Company":"Companies"}</span></div><div><b>${cur.length}</b><span>Active</span></div></div>
     <p class="mnote">${note}</p>
     ${lm?`<button class="mlatest" data-goto="timeline"><small>Latest · ${fmt(lm.a.date,{month:"short",day:"numeric",year:"numeric"})}</small><b>${esc(lm.type)} · ${esc(lm.a.name)}</b><span>${esc(lm.a.sum)}</span></button>`:""}
-  </section>${nav.replace('class="pnav ','class="pnav ph-only ')}<section class="mport ph-only" data-sec="portfolio"><div class="mlabel">Portfolio <span>${c.all}</span></div>${mixBlock(c)}<div class="mlist">${lk.map(mBizRow).join("")}</div></section>`}
+  </section>${nav.replace('class="pnav ','class="pnav ph-only ')}<section class="mport ph-only" data-sec="portfolio"><div class="mlabel">Portfolio <span>${c.all}</span></div>${mixBlock(c)}${mList(lk)}</section>`}
 const b2v=b=>(b.est?"~":"")+valText(b);
 function mCompanyHead(b){
   const links=[...b.links].sort((x,y)=>relRank[x.rel]-relRank[y.rel]),first=links[0]&&C[links[0].c];
