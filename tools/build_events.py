@@ -112,8 +112,8 @@ def head(S, path, title, desc, robots="index,follow", jsonld=(), keywords=None, 
 <meta property="og:image" content="{og_image or SITE + '/assets/famevest-og.png'}"><meta name="twitter:image" content="{og_image or SITE + '/assets/famevest-og.png'}">
 {extra}
 <link rel="icon" href="{FAVICON}"><meta name="theme-color" content="#020202">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="{css.rsplit('/',1)[0]}/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{css.rsplit('/',1)[0]}/fonts/Urbanist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{css}">
 {"".join(f'<link rel="stylesheet" href="{asset(S, path, c)}">' for c in css_extra)}
 {ld}
@@ -448,7 +448,7 @@ def build(preview=None):
             landing[mk(slug)] = (kind, name, len(evs), len(evs) >= MIN_INDEX)
     if S.out.exists() and preview: shutil.rmtree(S.out / "events", ignore_errors=True)
     # assets
-    for f in ("events.css", "events.js", "fonts/Urbanist.woff2", "fonts/OFL.txt"):
+    for f in ("events.css", "events.js", "fonts/Urbanist.woff2", "fonts/OFL.txt", "fonts/Inter.woff2", "fonts/Inter-OFL.txt"):
         (S.out / "assets" / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / "tools/assets" / f, S.out / "assets" / f)
     page_hub(S, pub, landing, data)
