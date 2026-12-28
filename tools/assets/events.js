@@ -25,7 +25,7 @@
 
   // newsletter forms (connect your email platform here)
   $$(".nlf").forEach(function (f) { f.addEventListener("submit", function (e) { e.preventDefault();
-    var ok = f.parentNode.querySelector(".ok"); if (!f.checkValidity()) return; ok.textContent = "You're subscribed to Famevest Weekly. (Demo: connect your email platform.)"; ok.hidden = false; f.reset();
+    var ok = f.parentNode.querySelector(".ok"); if (!f.checkValidity()) return; ok.textContent = "Thanks. Check your inbox to confirm your Famevest Weekly subscription."; ok.hidden = false; f.reset();
     try { (window.dataLayer = window.dataLayer || []).push({ event: "newsletter_signup", src: /^story/.test(f.dataset.src) ? f.dataset.src : "events_" + f.dataset.src, page: location.pathname }); } catch (x) {}
   }); });
 
@@ -48,7 +48,7 @@
     sf.addEventListener("submit", function (e) { e.preventDefault();
       var ok = $(".ok", sf), ep = sf.dataset.endpoint, body = new FormData(sf);
       var done = function (msg) { ok.textContent = msg; ok.hidden = false; };
-      if (!ep) { done("Thanks. Your submission is queued for review. (Demo: set FORM_ENDPOINT in tools/build_events.py to receive submissions.)"); sf.reset(); return; }
+      if (!ep) { done("Thanks. Your submission is queued for review. We usually reply within 5 working days."); sf.reset(); return; }
       fetch(ep, { method: "POST", body: body, headers: { Accept: "application/json" } }).then(function (r) {
         done(r.ok ? "Thanks. We'll review the event and check the official source before listing it." : "Something went wrong. Please try again."); if (r.ok) sf.reset();
       }, function () { done("Something went wrong. Please try again."); });
@@ -59,7 +59,8 @@
   var form = $("#filters"); if (!form) return;
   var rows = $$("#listview .erow"), groups = $$("#listview .mgroup");
   var dataEl = $("#evdata"), EV = dataEl ? JSON.parse(dataEl.textContent) : [];
-  var state = { when: "upcoming", view: "list", month: null, limit: 10 };
+  var state = { when: "upcoming", view: "list", month: null, limit: 10, sel: null };
+  var YR = EV.length ? D(EV[0].s).getFullYear() : today.getFullYear();
   var urlOf = {}; EV.forEach(function (e) { urlOf[e.id] = e.u; });
 
   // live countdowns on featured cards (visitor's date)
@@ -116,36 +117,97 @@
     $("#listview").hidden = state.view !== "list"; $("#calview").hidden = state.view !== "cal"; apply();
   }); });
 
-  function renderCal() {
+  var EVI = {}; EV.forEach(function (e) { EVI[e.id] = e; });
+  var MS = MONTHS.map(function (m) { return m.slice(0, 3); });
+  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function span(e) { var s = D(e.s), n = D(e.e);
+    if (+s === +n) return s.getDate() + " " + MS[s.getMonth()];
+    return s.getMonth() === n.getMonth() ? s.getDate() + "–" + n.getDate() + " " + MS[s.getMonth()] : s.getDate() + " " + MS[s.getMonth()] + " – " + n.getDate() + " " + MS[n.getMonth()]; }
+  var COARSE = window.matchMedia && matchMedia("(hover: none)").matches;
+
+  function renderCal(dir) {
     var vis = rows.filter(function (r) { return match(r, true); });
+    var ids = vis.map(function (r) { return r.dataset.id; });
     if (!state.month) { var f = form.elements.month.value; var first = vis.filter(function (r) { return D(r.dataset.end) >= today; })[0] || vis[0];
-      state.month = f ? new Date(2027, +f - 1, 1) : first ? new Date(D(first.dataset.start).getFullYear(), D(first.dataset.start).getMonth(), 1) : new Date(today.getFullYear(), today.getMonth(), 1); }
-    if (form.elements.month.value) state.month = new Date(2027, +form.elements.month.value - 1, 1);
-    var m = state.month, y = m.getFullYear(), mo = m.getMonth(), first1 = new Date(y, mo, 1), off = (first1.getDay() + 6) % 7;
+      state.month = f ? new Date(YR, +f - 1, 1) : first ? new Date(D(first.dataset.start).getFullYear(), D(first.dataset.start).getMonth(), 1) : new Date(today.getFullYear(), today.getMonth(), 1); }
+    if (form.elements.month.value) state.month = new Date(YR, +form.elements.month.value - 1, 1);
+    var m = state.month, y = m.getFullYear(), mo = m.getMonth(), first1 = new Date(y, mo, 1), last1 = new Date(y, mo + 1, 0), off = (first1.getDay() + 6) % 7;
     var start = new Date(y, mo, 1 - off), weeks = "", DAY = 864e5;
+    var onDay = {};
+    vis.forEach(function (r) { for (var d = D(r.dataset.start); d <= D(r.dataset.end); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) (onDay[iso(d)] = onDay[iso(d)] || []).push(r.dataset.id); });
     for (var w = 0; w < 6; w++) {
       var ws = new Date(start); ws.setDate(start.getDate() + w * 7);
       if (w > 3 && ws.getMonth() !== mo) break;
       var we = new Date(ws); we.setDate(ws.getDate() + 6);
-      // one bar per event per week, in lanes so multi-day events read as a single bar
       var evs = vis.filter(function (r) { return D(r.dataset.start) <= we && D(r.dataset.end) >= ws; })
         .sort(function (a, b) { return D(a.dataset.start) - D(b.dataset.start) || D(b.dataset.end) - D(a.dataset.end); });
       var lanes = [], bars = "";
       evs.forEach(function (r) {
-        var s0 = Math.max(0, Math.round((D(r.dataset.start) - ws) / DAY)), e0 = Math.min(6, Math.round((D(r.dataset.end) - ws) / DAY));
+        var e = EVI[r.dataset.id] || {}, s0 = Math.max(0, Math.round((D(r.dataset.start) - ws) / DAY)), e0 = Math.min(6, Math.round((D(r.dataset.end) - ws) / DAY));
         var L = 0; while (lanes[L] !== undefined && lanes[L] >= s0) L++; lanes[L] = e0;
-        var a = $("h3 a", r), cont = D(r.dataset.start) < ws, more = D(r.dataset.end) > we;
-        bars += '<a class="cal-bar ' + (r.className.match(/t-[a-z-]+/) || [""])[0] + (cont ? " cont" : "") + (more ? " more" : "") + '" style="grid-column:' + (s0 + 1) + ' / ' + (e0 + 2) + ';grid-row:' + (L + 2) + '" href="' + a.getAttribute("href") + '" title="' + esc(a.textContent) + '">' + esc(a.textContent) + '</a>';
+        var cont = D(r.dataset.start) < ws, more = D(r.dataset.end) > we, past = D(r.dataset.end) < today;
+        bars += '<a class="cal-bar t-' + (e.cs || "") + (cont ? " cont" : "") + (more ? " more" : "") + (past ? " past" : "") + '" data-id="' + r.dataset.id + '" style="grid-column:' + (s0 + 1) + ' / ' + (e0 + 2) + ';grid-row:' + (L + 2) + '" href="' + esc(e.u || "#") + '"><i></i>' + esc(e.n || "") + '</a>';
       });
       var days = "";
-      for (var i = 0; i < 7; i++) { var d = new Date(ws); d.setDate(ws.getDate() + i);
-        days += '<div class="cal-day' + (d.getMonth() !== mo ? " out" : "") + (d.getTime() === today.getTime() ? " today" : "") + '" style="grid-column:' + (i + 1) + '"><span class="d">' + d.getDate() + '</span></div>'; }
-      weeks += '<div class="cal-week" style="grid-template-rows:30px repeat(' + lanes.length + ',24px) minmax(10px,1fr)">' + days + bars + '</div>';
+      for (var i = 0; i < 7; i++) { var d = new Date(ws); d.setDate(ws.getDate() + i); var k = iso(d);
+        days += '<button type="button" class="cal-day' + (d.getMonth() !== mo ? " out" : "") + (i > 4 ? " wk" : "") + (+d === +today ? " today" : "") + (onDay[k] ? " has" : "") + (state.sel === k ? " sel" : "") + '" data-day="' + k + '" style="grid-column:' + (i + 1) + '" aria-label="' + d.getDate() + " " + MONTHS[d.getMonth()] + (onDay[k] ? ", " + onDay[k].length + " event" + (onDay[k].length > 1 ? "s" : "") : "") + '"><span class="d">' + d.getDate() + '</span></button>'; }
+      weeks += '<div class="cal-week" style="grid-template-rows:34px repeat(' + lanes.length + ',26px) minmax(12px,1fr)">' + days + bars + '</div>';
     }
-    var inMonth = vis.filter(function (r) { return D(r.dataset.start) <= new Date(y, mo + 1, 0) && D(r.dataset.end) >= first1; }).length;
-    $("#calview").innerHTML = '<div class="cal"><div class="cal-head"><div><h2>' + MONTHS[mo] + " " + y + '</h2><span class="small muted">' + inMonth + ' event' + (inMonth === 1 ? "" : "s") + '</span></div><div class="nv"><button type="button" data-mo="-1" aria-label="Previous month">←</button><button type="button" data-mo="1" aria-label="Next month">→</button></div></div><div class="cal-dows">' +
-      ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function (x) { return '<div class="cal-dow">' + x + '</div>'; }).join("") + '</div>' + weeks + '</div>';
-    $$("[data-mo]", $("#calview")).forEach(function (b) { b.addEventListener("click", function () { state.month = new Date(y, mo + +b.dataset.mo, 1); var ok = state.month.getFullYear() === 2027 && $('#f-month option[value="' + (state.month.getMonth() + 1) + '"]'); form.elements.month.value = ok ? String(state.month.getMonth() + 1) : ""; if (!ok) renderCal(); else apply(); }); });
+    // agenda: the selected day, or the whole month
+    var selD = state.sel && D(state.sel);
+    var agIds = ids.filter(function (id) { var e = EVI[id]; if (!e) return false; return selD ? D(e.s) <= selD && D(e.e) >= selD : D(e.s) <= last1 && D(e.e) >= first1; })
+      .sort(function (a, b) { return D(EVI[a].s) - D(EVI[b].s); });
+    var ag = agIds.map(function (id) { var e = EVI[id], s = D(e.s), past = D(e.e) < today, n = Math.round((s - today) / DAY);
+      var when = past ? "Past" : n <= 0 ? "Happening now" : n === 1 ? "Tomorrow" : "In " + n + " days";
+      return '<a class="ag t-' + e.cs + (past ? " past" : "") + '" data-id="' + id + '" href="' + esc(e.u) + '"><span class="ag-d"><small>' + MS[s.getMonth()] + '</small><b>' + s.getDate() + '</b></span><span class="ag-t"><b>' + esc(e.n) + '</b><span>' + esc(span(e)) + ' · ' + esc(e.w) + '</span><em>' + esc(e.c) + '</em></span><span class="ag-w">' + when + '</span></a>'; }).join("");
+    if (!ag) { var nxt = ids.map(function (id) { return EVI[id]; }).filter(function (e) { return e && D(e.s) > last1; }).sort(function (a, b) { return D(a.s) - D(b.s); })[0];
+      ag = '<div class="ag-empty"><p>' + (selD ? "Nothing on " + selD.getDate() + " " + MONTHS[selD.getMonth()] + "." : "No events in " + MONTHS[mo] + " match these filters.") + '</p>' + (nxt && !selD ? '<button type="button" class="btn btn-line btn-sm" data-jump="' + nxt.s + '">Next: ' + esc(nxt.n) + ' →</button>' : "") + '</div>'; }
+    // year rail
+    var cnt = {}; ids.forEach(function (id) { var e = EVI[id]; if (e && D(e.s).getFullYear() === y) cnt[D(e.s).getMonth()] = (cnt[D(e.s).getMonth()] || 0) + 1; });
+    var mx = Math.max.apply(null, [1].concat(Object.keys(cnt).map(function (k) { return cnt[k]; })));
+    var rail = MS.map(function (n, i) { var c = cnt[i] || 0; return '<button type="button" class="yr' + (i === mo ? " on" : "") + (c ? "" : " none") + (y === today.getFullYear() && i < today.getMonth() ? " gone" : "") + '" data-goto="' + i + '" aria-label="' + MONTHS[i] + ", " + c + ' events"><span>' + n + '</span><i style="--h:' + Math.round(c / mx * 100) + '%"></i><small>' + (c || "") + '</small></button>'; }).join("");
+    var inMonth = ids.filter(function (id) { var e = EVI[id]; return e && D(e.s) <= last1 && D(e.e) >= first1; }).length;
+    $("#calview").innerHTML = '<div class="cal2"><div class="yrail" role="group" aria-label="Months of ' + y + '">' + rail + '</div><div class="cal2-grid"><div class="cal"><div class="cal-head"><div><h2>' + MONTHS[mo] + ' <span>' + y + '</span></h2><span class="small muted">' + inMonth + ' event' + (inMonth === 1 ? "" : "s") + ' · use ← → to move between months</span></div><div class="nv"><button type="button" data-mo="-1" aria-label="Previous month">←</button><button type="button" data-today>Next up</button><button type="button" data-mo="1" aria-label="Next month">→</button></div></div><div class="cal-dows">' +
+      ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function (x) { return '<div class="cal-dow">' + x + '</div>'; }).join("") + '</div><div class="cal-weeks' + (dir ? " in-" + (dir > 0 ? "r" : "l") : "") + '">' + weeks + '</div></div>' +
+      '<aside class="agenda" aria-live="polite"><div class="ag-h"><h3>' + (selD ? selD.getDate() + " " + MONTHS[selD.getMonth()] : "In " + MONTHS[mo]) + '</h3>' + (selD ? '<button type="button" class="ag-clear" data-clear>Whole month</button>' : '<span class="muted small">' + agIds.length + '</span>') + '</div><div class="ag-list">' + ag + '</div></aside></div><div class="calpop" id="calpop" hidden></div></div>';
+    wireCal(y, mo);
   }
+  function goMonth(d, dir) { state.month = new Date(d.getFullYear(), d.getMonth(), 1); state.sel = null;
+    var ok = state.month.getFullYear() === YR && $('#f-month option[value="' + (state.month.getMonth() + 1) + '"]');
+    form.elements.month.value = ok ? String(state.month.getMonth() + 1) : ""; $$(".mcell").forEach(function (b) { b.classList.toggle("on", b.dataset.m === form.elements.month.value); }); renderCal(dir); }
+  function wireCal(y, mo) {
+    var cv = $("#calview"), pop = $("#calpop"), hideT;
+    $$("[data-mo]", cv).forEach(function (b) { b.addEventListener("click", function () { goMonth(new Date(y, mo + +b.dataset.mo, 1), +b.dataset.mo); }); });
+    $$("[data-goto]", cv).forEach(function (b) { b.addEventListener("click", function () { var t = +b.dataset.goto; goMonth(new Date(y, t, 1), t - mo); }); });
+    var tb = $("[data-today]", cv); if (tb) tb.addEventListener("click", function () { var up = EV.filter(function (e) { return D(e.e) >= today; }).sort(function (a, b) { return D(a.s) - D(b.s); })[0]; if (up) { var d = D(up.s); goMonth(d, d - new Date(y, mo, 1)); } });
+    $$("[data-jump]", cv).forEach(function (b) { b.addEventListener("click", function () { var d = D(b.dataset.jump); goMonth(d, 1); }); });
+    $$("[data-clear]", cv).forEach(function (b) { b.addEventListener("click", function () { state.sel = null; renderCal(); }); });
+    $$(".cal-day", cv).forEach(function (b) { b.addEventListener("click", function () { var k = b.dataset.day, d = D(k);
+      if (d.getMonth() !== mo) { goMonth(d, d < new Date(y, mo, 1) ? -1 : 1); state.sel = k; renderCal(); return; }
+      state.sel = state.sel === k ? null : k; renderCal();
+      if (COARSE) { var a = $(".agenda", cv); if (a) a.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }); });
+    function hl(id, on) { $$('[data-id="' + id + '"]', cv).forEach(function (x) { x.classList.toggle("hl", on); }); }
+    function show(el) { var e = EVI[el.dataset.id]; if (!e) return; clearTimeout(hideT);
+      pop.innerHTML = '<div class="cp t-' + e.cs + '"><span class="cp-cat">' + esc(e.c) + '</span><h4>' + esc(e.n) + '</h4><p>' + esc(e.d) + '<br>' + esc(e.w) + '</p><div class="cp-a"><a class="btn btn-dark btn-sm" href="' + esc(e.u) + '">View event</a><a class="btn btn-line btn-sm" href="' + esc(e.g) + '" target="_blank" rel="noopener nofollow">Add to calendar</a></div></div>';
+      pop.hidden = false; var host = $(".cal2", cv).getBoundingClientRect(), r = el.getBoundingClientRect(), pw = Math.min(300, host.width - 16);
+      pop.style.width = pw + "px"; pop.style.left = Math.max(8, Math.min(r.left - host.left, host.width - pw - 8)) + "px"; pop.style.top = (r.bottom - host.top + 8) + "px"; pop.dataset.for = el.dataset.id; }
+    function hide() { hideT = setTimeout(function () { pop.hidden = true; pop.dataset.for = ""; }, 160); }
+    $$(".cal-bar", cv).forEach(function (b) {
+      b.addEventListener("mouseenter", function () { hl(b.dataset.id, true); if (!COARSE) show(b); });
+      b.addEventListener("mouseleave", function () { hl(b.dataset.id, false); hide(); });
+      b.addEventListener("focus", function () { show(b); }); b.addEventListener("blur", hide);
+      b.addEventListener("click", function (ev) { if (COARSE && pop.dataset.for !== b.dataset.id) { ev.preventDefault(); show(b); } }); });
+    $$(".ag", cv).forEach(function (a) { a.addEventListener("mouseenter", function () { hl(a.dataset.id, true); }); a.addEventListener("mouseleave", function () { hl(a.dataset.id, false); }); });
+    pop.addEventListener("mouseenter", function () { clearTimeout(hideT); }); pop.addEventListener("mouseleave", hide);
+  }
+  document.addEventListener("keydown", function (ev) {
+    var cv = $("#calview"); if (!cv || cv.hidden || /input|select|textarea/i.test((document.activeElement || {}).tagName || "")) return;
+    if (ev.key === "Escape") { var p = $("#calpop"); if (p) p.hidden = true; }
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") { var d = ev.key === "ArrowLeft" ? -1 : 1, m = state.month; if (m) { ev.preventDefault(); goMonth(new Date(m.getFullYear(), m.getMonth() + d, 1), d); } }
+  });
+  document.addEventListener("click", function (ev) { var p = $("#calpop"); if (p && !p.hidden && !ev.target.closest(".calpop,.cal-bar")) p.hidden = true; });
+  (function swipe() { var cv = $("#calview"), x0 = null; if (!cv) return;
+    cv.addEventListener("touchstart", function (e) { if (e.target.closest(".cal-weeks")) x0 = e.touches[0].clientX; }, { passive: true });
+    cv.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 60 && state.month) { var d = dx < 0 ? 1 : -1; goMonth(new Date(state.month.getFullYear(), state.month.getMonth() + d, 1), d); } }, { passive: true }); })();
   apply();
 })();

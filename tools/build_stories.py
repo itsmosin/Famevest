@@ -183,9 +183,16 @@ def render_body(S, path, a, ents):
 def fmt_date(s): return datetime.date.fromisoformat(s[:10]).strftime("%-d %B %Y")
 def words(a): return len(re.findall(r"\w+", a["body_markdown"]))
 
+AUTHOR_URLS = {"Konstantinos Papadakis": "https://www.linkedin.com/in/fuztastiq/"}
+
 def byline(a):
     bits = []
-    if a.get("author"): bits.append(f'<span>By <b>{E(a["author"])}</b></span>')
+    names = a.get("authors") or ([a["author"]] if a.get("author") else [])
+    if names:
+        def one(n):
+            u = AUTHOR_URLS.get(n)
+            return f'<a class="author" href="{E(u)}" rel="author noopener" target="_blank">{E(n)}</a>' if u else f'<b class="author">{E(n)}</b>'
+        bits.append('<span>By ' + " and ".join(one(n) for n in names) + '</span>')
     if a.get("published_at"):
         bits.append(f'<time datetime="{a["published_at"][:10]}">{fmt_date(a["published_at"])}</time>')
         if a.get("updated_at") and a["updated_at"][:10] != a["published_at"][:10]:
@@ -221,7 +228,8 @@ def page_story(S, a, by_id, shown_ids, C, B, report):
            "mainEntityOfPage": canon, "url": canon, "image": [og], "articleSection": a["category"], "inLanguage": "en",
            "publisher": {"@type": "Organization", "name": BRAND, "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/famevest-logo.png"}},
            "citation": [s["url"] for s in a["sources"]]}
-    if a.get("author"): art["author"] = {"@type": "Person", "name": a["author"]}
+    names = a.get("authors") or ([a["author"]] if a.get("author") else [])
+    if names: art["author"] = [{"@type": "Person", "name": n, **({"sameAs": AUTHOR_URLS[n]} if n in AUTHOR_URLS else {})} for n in names]
     if a["live"]:
         art["datePublished"] = a["published_at"]; art["dateModified"] = a.get("updated_at") or a["published_at"]
     # body with contextual signup after the second section (unless the CTA itself is the signup)
