@@ -367,7 +367,7 @@ def build(preview=None, drafts=False):
               "".join(f"  <url><loc>{S.canon(a['path'])}</loc><lastmod>{(a.get('updated_at') or a['published_at'])[:10]}</lastmod></url>\n" for a in live)
         sm.write_text(s.replace("</urlset>", add + "</urlset>"))
     cards = [{"title": a["title"], "cat": a["category"], "dek": a["meta_description"], "url": S.href("", a["path"]),
-              "ents": [f"{k}:{p}" for k, p, *_ in a.get("_linked", [])], "art": G.svg(a, compact=True)} for a in shown]
+              "ents": [f"{k}:{p}" for k, p, *_ in a.get("_linked", [])], "art": G.svg(a, compact=True), "tk": a.get("key_takeaways") or [], "by": a.get("authors") or ([a["author"]] if a.get("author") else []), "mins": max(1, round(words(a) / 230))} for a in shown]
     (ROOT / "data/stories/.app-cards.json").write_text(json.dumps(cards, ensure_ascii=False))
     print(f"stories: {len(arts)} in data | live {len(live)} | rendered {len(shown)} ({'drafts included, noindex' if include else 'production'}) -> {S.out}")
     for k, v in report.items(): print(" ", k, "linked:", ", ".join(v["linked"]) or "-", "| no Index profile:", ", ".join(v["no_index_profile"]) or "-")

@@ -661,18 +661,82 @@ function pageEvent(id){const e=EVENTS.find(x=>x.id===id);if(!e)return notFound()
 /* =====================================================================
    NEWSLETTER & STATIC PAGES
    ===================================================================== */
-function pageNewsletter(){return `<div class="wrap">
-  <section class="nl-hero"><div><div class="eyebrow" style="color:rgba(255,255,255,.88)">${NEWSLETTER} · Free · Every Monday</div><h1>The business behind fame, in five minutes.</h1><p>Creator businesses, launches, investments, acquisitions, founder interviews and industry events. Free, every Monday.</p><p style="margin-top:14px"><a class="ul" style="color:#fff" href="#weekly-1">Read the first issue →</a></p></div>
-  <form class="nl-form" id="nlForm"><label class="flabel" for="nl-email">Email</label><input class="sel" id="nl-email" type="email" required placeholder="you@example.com" autocomplete="email">
-    <button class="btn" style="width:100%;margin-top:16px;height:46px;background:#fff;color:#111">Subscribe free</button><p style="font-size:12px;color:rgba(255,255,255,.88);margin:10px 0 0">Only the newsletter. Unsubscribe or change preferences from any issue.</p><div class="ok"></div></form></section>
-  <h2 style="margin:8px 0 6px">Latest from the Index</h2><p class="muted" style="margin:0 0 16px">Sourced launches, funding, acquisitions and ownership changes. <a class="ul" href="#updates">All Index updates</a></p>${actList(ACT.slice(0,6),true)}</div>`}
-function pageIssue(n){if(n!=="1")return notFound();const items=ACT.slice(0,6),top=CREATORS.filter(c=>c.pos).sort((a,b)=>a.pos-b.pos).slice(0,5),ev=(window.FV_EVENTS||[]).slice(0,3);
-  return `<div class="narrow doc issue"><div class="crumbs" style="padding-top:20px"><a href="#newsletter">${NEWSLETTER}</a> / Issue 1</div>
-  <section class="page-hero" style="padding-left:0"><div class="eyebrow" style="color:var(--clay)">${NEWSLETTER} · Issue 1</div><h1>The business behind fame, this week.</h1><p>The deals, launches and ownership changes we tracked in the Famevest Index, with sources.</p></section>
-  <h2>This week in the Index</h2>${actList(items,true)}
-  <h2>The top of the Index</h2><div class="list">${top.map(c=>`<a class="li" href="#creator-${c.id}">${photo(c,34)}<div class="t"><b>#${c.pos} ${esc(c.name)}</b><span>${esc(c.biz.filter(b=>b.active).map(b=>b.name).slice(0,3).join(", "))}</span></div><div class="rt">${pvCell(c)}</div></a>`).join("")}</div>
-  ${ev.length?`<h2>Coming up</h2><div class="list">${ev.map(e=>`<a class="li" href="${esc(e.url)}"><div class="t"><b>${esc(e.name)}</b><span>${esc(e.when)} · ${esc(e.where)}</span></div><span class="faint">→</span></a>`).join("")}</div>`:""}
-  <div class="nlbox" style="margin-top:28px"><h4>Get the next issue</h4><p>Creator businesses, launches, investments, acquisitions, founder interviews and industry events. Free, every Monday.</p><form class="nlf" data-src="issue_1"><input class="sel" type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn btn-dark">Subscribe free</button></form><div class="ok"></div></div></div>`}
+/* ---------- Famevest Weekly: subscribe page + issue reading format ---------- */
+const AUTHORS=[["Rayka Moradi",""],["Mosin Shaikh",""],["Konstantinos Papadakis","https://www.linkedin.com/in/fuztastiq/"]];
+const ISSUE_SECTIONS=[["The big number","One figure from the week, and what it actually means.","30 sec"],["The deal sheet","Launches, raises, acquisitions and ownership changes, each with a source.","2 min"],["One story, explained","The week's best breakdown, in three takeaways.","2 min"],["The leaderboard","Who leads the Index right now.","30 sec"],["On the calendar","The industry events worth knowing about.","30 sec"]];
+function bigNum(){for(const a of ACT.slice(0,12)){const m=(a.sum||"").match(/\$\s?\d[\d.,]*\s?(?:bn\b|[KMB]\b|billion\b|million\b)?/i);if(m)return{a,n:m[0].replace(/\s/g,"")}}return null}
+function nlForm(id,src,label){return `<form class="nlbig" ${id?`id="${id}"`:""} data-src="${src}" novalidate><label class="sr" for="${id||src}-e">Email address</label><div class="nlbig-row"><input class="sel" id="${id||src}-e" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn">${label||"Get Monday's issue"}</button></div><p class="nlbig-fine">Free · One email a week · Unsubscribe in one click</p><div class="ok"></div></form>`}
+function nlDone(email){return `<div class="nl-done2"><span class="nd-badge">${ICON.check||"✓"}</span><h3>You're in. One last step.</h3>
+  <ol class="nd-steps"><li><b>Confirm your email.</b> We sent a link to ${esc(email||"your inbox")}. Your first issue arrives the Monday after you confirm.</li>
+  <li><b>Keep us out of spam.</b> Add Famevest Weekly to your contacts, or move it to your Primary tab in Gmail.</li>
+  <li><b>While you wait,</b> <a class="ul" href="#weekly-1">read Issue 1</a>.</li></ol>${store.get("fv-profiled",false)?"":profileStep("newsletter_page")}</div>`}
+function pageNewsletter(){const bn=bigNum(),st=(STORIES||[]).slice(0,3),sub=!!ME.email&&store.get("fv-nl",false);
+  return `<div class="nlp">
+  <section class="nlp-hero"><div class="wrap nlp-hgrid">
+   <div class="nlp-copy"><span class="nlp-eye">${NEWSLETTER} · Every Monday</span>
+    <h1>The business behind fame, in five minutes.</h1>
+    <p class="nlp-sub">The deals, launches and ownership changes behind the world's biggest creators. Every figure sourced, nothing hyped.</p>
+    ${sub?nlDone(ME.email):nlForm("nlForm","newsletter_page")}
+    <ul class="nlp-proof"><li><b>${CREATORS.length.toLocaleString()}</b><span>creators tracked</span></li><li><b>${BIZ.length.toLocaleString()}</b><span>companies</span></li><li><b>100%</b><span>sourced figures</span></li></ul>
+   </div>
+   <div class="nlp-mock" aria-hidden="true">
+    <div class="mk-inbox"><div class="mk-row on"><span class="mk-av">F</span><div><b>${NEWSLETTER}</b><span class="mk-subj">${bn?esc(bn.n)+": "+esc(bn.a.name):"This week behind the fame"}</span><span class="mk-pre">The deal sheet, one story explained and who leads the Index…</span></div><time>Mon</time></div></div>
+    <div class="mk-issue"><span class="mk-k">01 · The big number</span><b class="mk-n">${bn?esc(bn.n):"$5B"}</b><p>${bn?esc(bn.a.sum):"SKIMS' financing valuation, November 2025."}</p>
+     <span class="mk-k">02 · The deal sheet</span>${ACT.slice(0,3).map(a=>`<div class="mk-d"><i class="k-${ACTK[a.type]||"own"}"></i><span><b>${esc(a.name)}</b> ${esc(a.type.toLowerCase())}</span></div>`).join("")}</div>
+   </div></div></section>
+
+  <section class="wrap nlp-sec"><div class="nlp-h"><span class="nlp-k">The format</span><h2>Same five sections. Every Monday.</h2><p>You'll know exactly where to look, and you'll be done before your coffee is.</p></div>
+   <ol class="nlp-anat">${ISSUE_SECTIONS.map(([t,d,m],i)=>`<li><span class="an-n">0${i+1}</span><div><b>${t}</b><p>${d}</p></div><span class="an-t">${m}</span></li>`).join("")}
+    <li class="an-q"><span class="an-n">+</span><div><b>One question for you</b><p>A one-tap poll at the end. Your answers decide what we cover next.</p></div><span class="an-t">5 sec</span></li></ol>
+   <div class="nlp-cta-row"><a class="btn btn-dark" href="#weekly-1">Read Issue 1</a><span class="muted small">No sign-up needed to read it.</span></div></section>
+
+  ${st.length?`<section class="wrap nlp-sec"><div class="nlp-h"><span class="nlp-k">The kind of thing you'll read</span><h2>Recent breakdowns</h2></div>
+   <div class="nlp-stories">${st.map(s=>`<a class="nlp-st" href="${esc(s.url)}"><div class="nlp-art">${s.art}</div><span class="nlp-cat">${esc(s.cat)}</span><b>${esc(s.title)}</b>${s.by?`<span class="nlp-by">By ${esc(s.by.join(" and "))}</span>`:""}</a>`).join("")}</div></section>`:""}
+
+  <section class="wrap nlp-sec"><div class="nlp-promise"><div class="nlp-h"><span class="nlp-k">Our promises</span><h2>Built to be worth opening.</h2></div>
+   <ul>${[["Five minutes, not fifty","Short enough to finish. If an issue runs long, we cut it, not you."],["Sourced, not speculated","Every number links to where it came from. We never guess at anyone's net worth or stake."],["Your inbox, not a list for sale","We never sell or share your email. Gaply only hears from you if you ask it to."],["Leave in one click","Every issue has an unsubscribe link and a link to change what you get."]].map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join("")}</ul></div></section>
+
+  <section class="wrap nlp-sec nlp-two"><div><div class="nlp-h"><span class="nlp-k">Who writes it</span><h2>The Famevest team</h2></div>
+   <ul class="nlp-auth">${AUTHORS.map(([n,u])=>`<li><span class="au-av">${n.split(" ").map(x=>x[0]).join("")}</span>${u?`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`:`<b>${esc(n)}</b>`}</li>`).join("")}</ul>
+   <p class="muted">Reporting draws on the <a class="ul" href="#index">Famevest Index</a>: ${CREATORS.length.toLocaleString()} creators, ${BIZ.length.toLocaleString()} companies and ${LINKS.length.toLocaleString()} sourced ownership links.</p></div>
+   <div class="nlp-faq"><div class="nlp-h"><span class="nlp-k">Questions</span><h2>Good to know</h2></div>
+    ${[["When does it arrive?","Every Monday. Your first issue comes the Monday after you confirm your email."],["Is it really free?","Yes. Sponsored placements, when there are any, are always labelled."],["Can I choose what I get?","Yes. After you subscribe, pick your role and interests, and you can change them from any issue."],["How is it different from the Index?","The Index stores the facts. The newsletter picks what mattered this week and explains it."],["How do I unsubscribe?","One click, from the link at the bottom of every email."]].map(([q,a],i)=>`<details ${i?"":"open"}><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>
+
+  ${sub?"":`<section class="wrap nlp-sec"><div class="nlp-final"><h2>Your Monday, five minutes smarter.</h2><p>Join for free. Unsubscribe any time.</p>${nlForm("","newsletter_page_bottom","Subscribe free")}</div></section>`}
+  </div>`}
+
+function pageIssue(n){if(n!=="1")return notFound();
+  const items=ACT.slice(0,6),top=CREATORS.filter(c=>c.pos).sort((a,b)=>a.pos-b.pos).slice(0,5),ev=(window.FV_EVENTS||[]).slice(0,3),bn=bigNum(),s=(STORIES||[])[0],last=ACT[0]?.date,polled=store.get("fv-poll-1","");
+  const SEC=(i,t)=>`<div class="iss-k"><span>0${i}</span>${t}</div>`;
+  const toc=[bn&&"The big number",items.length&&"The deal sheet",s&&"One story, explained",top.length&&"The leaderboard",ev.length&&"On the calendar"].filter(Boolean);
+  let i=0;
+  return `<div class="iss-prog" aria-hidden="true"><i></i></div><article class="iss">
+  <header class="iss-mast"><a class="iss-back" href="#newsletter">${NEWSLETTER}</a><span class="iss-no">Issue 1${last?` · Index updates to ${fmt(last,{day:"numeric",month:"short",year:"numeric"})}`:""} · 5 min read</span>
+   <h1>${bn?`${esc(bn.n)}, and what it really means`:"The business behind fame, this week"}</h1>
+   <p class="iss-dek">This week: ${esc(items.slice(0,3).map(a=>a.name).join(", "))}${s?`, and ${esc(s.cat==="Case Studies"?"a case study":"a breakdown")} on ${esc(s.title.split(":")[0].replace(/[?.]$/,"").toLowerCase())}`:""}.</p>
+   <nav class="iss-toc" aria-label="In this issue"><b>In this issue</b><ol>${toc.map(t=>`<li>${t}</li>`).join("")}</ol></nav></header>
+
+  ${bn?`<section class="iss-s">${SEC(++i,"The big number")}<div class="iss-big"><b>${esc(bn.n)}</b><p>${esc(bn.a.sum)}</p><a href="#${bn.a.about==="Business"?"company":"creator"}-${bn.a.ref}">${esc(bn.a.name)} in the Index →</a></div></section>`:""}
+
+  ${items.length?`<section class="iss-s">${SEC(++i,"The deal sheet")}<ul class="iss-deals">${items.map(a=>`<li><span class="ds-t k-${ACTK[a.type]||"own"}">${esc(a.type)}</span><p><a class="ds-n" href="#${a.about==="Business"?"company":"creator"}-${a.ref}">${esc(a.name)}.</a> ${esc(a.sum)}${a.src[0]?` <a class="ds-src" href="${esc(a.src[0])}" target="_blank" rel="noreferrer">${esc(SRC[a.src[0]]?.[1]||host(a.src[0]))} ↗</a>`:""}</p></li>`).join("")}</ul><a class="iss-more" href="#updates">Every Index update →</a></section>`:""}
+
+  ${s?`<section class="iss-s">${SEC(++i,"One story, explained")}<a class="iss-story" href="${esc(s.url)}"><div class="nlp-art">${s.art}</div><span class="nlp-cat">${esc(s.cat)}${s.by?` · ${esc(s.by.join(" and "))}`:""}</span><h2>${esc(s.title)}</h2></a>
+   ${s.tk&&s.tk.length?`<ol class="iss-tk">${s.tk.map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`:`<p>${esc(s.dek)}</p>`}<a class="iss-more" href="${esc(s.url)}">Read the full story${s.mins?` (${s.mins} min)`:""} →</a></section>`:""}
+
+  ${top.length?`<section class="iss-s">${SEC(++i,"The leaderboard")}<p class="iss-note">The five creators with the largest disclosed business portfolios in the Index.</p><ol class="iss-lb">${top.map(c=>`<li><a href="#creator-${c.id}"><span class="lb-p">${c.pos}</span>${photo(c,36)}<span class="lb-t"><b>${esc(c.name)}</b><small>${esc(c.biz.filter(b=>b.active).map(b=>b.name).slice(0,3).join(", "))}</small></span><span class="lb-v">${pvCell(c)}</span></a></li>`).join("")}</ol><a class="iss-more" href="#index">See the full Index →</a></section>`:""}
+
+  ${ev.length?`<section class="iss-s">${SEC(++i,"On the calendar")}<ul class="iss-ev">${ev.map(e=>`<li><a href="${esc(e.url)}"><b>${esc(e.name)}</b><span>${esc(e.when)} · ${esc(e.where)}</span></a></li>`).join("")}</ul></section>`:""}
+
+  <section class="iss-s iss-poll" data-poll-id="1"><div class="iss-k"><span>+</span>One question for you</div><h3>What should we dig into more next week?</h3>
+   <div class="poll">${["Deal breakdowns","Founder and operator interviews","Rankings and data","Events and people to meet"].map(o=>`<button type="button" data-poll="${esc(o)}" class="${polled===o?"on":""}">${esc(o)}</button>`).join("")}</div><p class="poll-ok" ${polled?"":"hidden"}>Thanks. Noted for next week.</p></section>
+
+  <footer class="iss-end"><p class="iss-sign">That's the week. See you Monday.<br><span>The Famevest team</span></p>
+   <div class="iss-share"><span>Know someone who'd like this?</span><button class="btn btn-line btn-sm" data-copy="${BASE_URL}/#weekly-1">Copy link</button><a class="btn btn-line btn-sm" target="_blank" rel="noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(BASE_URL+"/#weekly-1")}">LinkedIn</a><a class="btn btn-line btn-sm" target="_blank" rel="noreferrer" href="https://x.com/intent/post?text=${encodeURIComponent(NEWSLETTER+", Issue 1")}&url=${encodeURIComponent(BASE_URL+"/#weekly-1")}">X</a></div>
+   ${store.get("fv-nl",false)?"":`<div class="iss-sub"><h3>Get the next issue on Monday</h3><p>Five minutes. Every figure sourced. Free.</p>${nlForm("","issue_1","Subscribe free")}</div>`}</footer></article>
+  ${store.get("fv-nl",false)||store.get("fv-nlbar-x",false)?"":`<div class="iss-bar" hidden><span><b>${NEWSLETTER}</b> · 5 min every Monday</span><a class="btn btn-sm" href="#newsletter">Subscribe</a><button type="button" class="iss-x" aria-label="Dismiss" data-nlbar-x>×</button></div>`}`}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-poll]");if(p){const w=p.closest(".iss-poll");$$("[data-poll]",w).forEach(b=>b.classList.toggle("on",b===p));store.set("fv-poll-"+w.dataset.pollId,p.dataset.poll);track("issue_poll",{issue:w.dataset.pollId,answer:p.dataset.poll});$(".poll-ok",w).hidden=false;return}
+  if(e.target.closest("[data-nlbar-x]")){store.set("fv-nlbar-x",true);const b=$(".iss-bar");if(b)b.remove()}});
+addEventListener("scroll",()=>{const is=$(".iss");if(!is)return;const r=is.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const bar=$(".iss-prog i");if(bar)bar.style.transform=`scaleX(${p})`;const sb=$(".iss-bar");if(sb)sb.hidden=p<.25||p>.92},{passive:true});
 function pageAbout(){return `<div class="narrow doc"><section class="page-hero" style="padding-left:0"><div class="eyebrow" style="color:var(--clay)">About</div><h1>The business behind fame.</h1><p>Famevest covers the companies creators build, own and invest in, and the people behind them.</p></section>
   <h2>What we do</h2><p>The Famevest Index stores the facts: ${CREATORS.length} creators, ${BIZ.length} companies and ${LINKS.length} sourced ownership links. Stories explain them, Tools make them personal, and Events connect the industry. ${NEWSLETTER} brings it together every Monday.</p>
   <h2>Who we cover</h2><p>Commercially established creators, celebrities and personal brands who found, co-found, own, hold or invest in companies, plus the talent managers, operators and investors around them. Agencies and platforms not founded or owned by creators are not included.</p>
@@ -815,8 +879,9 @@ function refreshFollow(){$$("[data-follow]").forEach(b=>{if(b.closest("#modal"))
 document.addEventListener("submit",e=>{const f=e.target;if(f.id==="toolForm"||f.id==="reportForm")return;e.preventDefault();
   const ok=f.querySelector(".ok")||f.nextElementSibling;const show=m=>{if(ok&&ok.classList.contains("ok")){ok.textContent=m;ok.style.display="block"}};
   const email=()=>($("input[type=email]",f)?.value||"").trim();
-  if(f.classList.contains("nlf")){capture({email:email(),source:"newsletter_"+(f.dataset.src||"form"),newsletter:true});show(`Thanks. Check your inbox to confirm your ${NEWSLETTER} subscription.`);f.reset();return}
-  if(f.id==="nlForm"){capture({email:email(),source:"newsletter_page",newsletter:true});f.outerHTML=`<div class="nl-done"><h3>Check your inbox to confirm.</h3><p>We sent a confirmation link to ${esc(ME.email)}.</p>${profileStep("newsletter_page")}</div>`;return}
+  if(f.classList.contains("nlf")){capture({email:email(),source:"newsletter_"+(f.dataset.src||"form"),newsletter:true});store.set("fv-nl",true);show(`Thanks. Check your inbox to confirm your ${NEWSLETTER} subscription.`);f.reset();return}
+  if(f.classList.contains("nlbig")){const em=email();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){const ok=$(".ok",f);ok.textContent="Please enter a valid email address.";ok.style.display="block";ok.classList.add("err");$("input",f).focus();return}
+    capture({email:em,source:"newsletter_"+(f.dataset.src||"page"),newsletter:true});store.set("fv-nl",true);track("newsletter_signup",{src:f.dataset.src});f.outerHTML=nlDone(em);return}
   const k=f.dataset.kind;
   if(k==="profile"){store.set("fv-profiled",true);const ints=$$("input[name=int]:checked",f).map(x=>x.value);capture({source:"profile_"+f.dataset.src,role:f.role.value||null,interests:ints});f.outerHTML=`<p class="ok" style="display:block">Saved. Thanks.</p>`;return}
   if(k==="follow"){const em=email(),wantNl=f.nl.checked;follows.add(f.dataset.key);store.set("fv-follows",[...follows]);
