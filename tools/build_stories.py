@@ -183,9 +183,16 @@ def render_body(S, path, a, ents):
 def fmt_date(s): return datetime.date.fromisoformat(s[:10]).strftime("%-d %B %Y")
 def words(a): return len(re.findall(r"\w+", a["body_markdown"]))
 
+AUTHOR_URLS = {"Konstantinos Papadakis": "https://www.linkedin.com/in/fuztastiq/"}
+
 def byline(a):
     bits = []
-    if a.get("author"): bits.append(f'<span>By <b>{E(a["author"])}</b></span>')
+    names = a.get("authors") or ([a["author"]] if a.get("author") else [])
+    if names:
+        def one(n):
+            u = AUTHOR_URLS.get(n)
+            return f'<a class="author" href="{E(u)}" rel="author noopener" target="_blank">{E(n)}</a>' if u else f'<b class="author">{E(n)}</b>'
+        bits.append('<span>By ' + " and ".join(one(n) for n in names) + '</span>')
     if a.get("published_at"):
         bits.append(f'<time datetime="{a["published_at"][:10]}">{fmt_date(a["published_at"])}</time>')
         if a.get("updated_at") and a["updated_at"][:10] != a["published_at"][:10]:
@@ -195,7 +202,7 @@ def byline(a):
 
 def nl_form(src, ctx, title=None):
     return f"""<section class="snl" aria-label="{NEWSLETTER} signup"><div class="snl-t"><span class="kick">{NEWSLETTER}</span><h3>{E(title or ctx)}</h3>{'<p>Free, every Monday.</p>' if title else ''}</div>
-<form class="nlf" data-src="story_{src}"><label class="sr" for="nl-{src}">Email address</label><input id="nl-{src}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-dark">Subscribe free</button></form>
+<form class="nlf" data-src="story_{src}"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="sr" for="nl-{src}">Email address</label><input id="nl-{src}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-dark">Subscribe free</button></form>
 <p class="consent">{CONSENT.format(nl=NEWSLETTER)}</p><p class="ok" role="status" hidden></p></section>"""
 
 def ents_strip(a, size=30):
@@ -221,7 +228,8 @@ def page_story(S, a, by_id, shown_ids, C, B, report):
            "mainEntityOfPage": canon, "url": canon, "image": [og], "articleSection": a["category"], "inLanguage": "en",
            "publisher": {"@type": "Organization", "name": BRAND, "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/assets/famevest-logo.png"}},
            "citation": [s["url"] for s in a["sources"]]}
-    if a.get("author"): art["author"] = {"@type": "Person", "name": a["author"]}
+    names = a.get("authors") or ([a["author"]] if a.get("author") else [])
+    if names: art["author"] = [{"@type": "Person", "name": n, **({"sameAs": AUTHOR_URLS[n]} if n in AUTHOR_URLS else {})} for n in names]
     if a["live"]:
         art["datePublished"] = a["published_at"]; art["dateModified"] = a.get("updated_at") or a["published_at"]
     # body with contextual signup after the second section (unless the CTA itself is the signup)
@@ -240,7 +248,7 @@ def page_story(S, a, by_id, shown_ids, C, B, report):
     if cta_text:
         if dest is None:
             explore = f"""<aside class="explore wk"><span class="kick">Explore</span><p>{E(cta_text)}</p>
-<form class="nlf" data-src="story_cta_{a['id']}"><label class="sr" for="cta-{a['id']}">Email address</label><input id="cta-{a['id']}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-white">Subscribe free</button></form>
+<form class="nlf" data-src="story_cta_{a['id']}"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="sr" for="cta-{a['id']}">Email address</label><input id="cta-{a['id']}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-white">Subscribe free</button></form>
 <p class="consent">{CONSENT.format(nl=NEWSLETTER)}</p><p class="ok" role="status" hidden></p></aside>"""
         else:
             target = a.get("cta_href") or dest[1]
@@ -359,7 +367,7 @@ def build(preview=None, drafts=False):
               "".join(f"  <url><loc>{S.canon(a['path'])}</loc><lastmod>{(a.get('updated_at') or a['published_at'])[:10]}</lastmod></url>\n" for a in live)
         sm.write_text(s.replace("</urlset>", add + "</urlset>"))
     cards = [{"title": a["title"], "cat": a["category"], "dek": a["meta_description"], "url": S.href("", a["path"]),
-              "ents": [f"{k}:{p}" for k, p, *_ in a.get("_linked", [])], "art": G.svg(a, compact=True)} for a in shown]
+              "ents": [f"{k}:{p}" for k, p, *_ in a.get("_linked", [])], "art": G.svg(a, compact=True), "tk": a.get("key_takeaways") or [], "by": a.get("authors") or ([a["author"]] if a.get("author") else []), "mins": max(1, round(words(a) / 230))} for a in shown]
     (ROOT / "data/stories/.app-cards.json").write_text(json.dumps(cards, ensure_ascii=False))
     print(f"stories: {len(arts)} in data | live {len(live)} | rendered {len(shown)} ({'drafts included, noindex' if include else 'production'}) -> {S.out}")
     for k, v in report.items(): print(" ", k, "linked:", ", ".join(v["linked"]) or "-", "| no Index profile:", ", ".join(v["no_index_profile"]) or "-")

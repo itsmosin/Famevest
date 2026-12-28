@@ -1,0 +1,5 @@
+{
+  "_note": "Public values only. url = Project URL; publishable_key = the sb_publishable_... key (or the legacy anon key). Never put the secret / service_role key or database password here.",
+  "url": "https://liyfqdasuubqfjbsqrhl.supabase.co",
+  "publishable_key": "sb_publishable_bvUuPpQphS88lcvXF5yEZg_mkBbEMXb"
+}

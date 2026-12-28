@@ -239,3 +239,7 @@ li:target{background:var(--peach2);border-radius:10px}
 
 @media (max-width:620px){.instory.mob{display:none!important}}
 @media (min-width:821px){.updates .ulist>li:nth-child(n+4){display:none}}
+.byline a.author{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.ok.err{background:#FBE6E2!important;color:#8c2a20!important}
