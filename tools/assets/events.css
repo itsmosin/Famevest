@@ -564,3 +564,6 @@ h1,h2,h3{font-weight:700}
   .cal-head .nv button[data-today]{display:none}
   .cal-head .small{display:none}
 }
+
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.ok.err{background:#FBE6E2!important;color:#8c2a20!important}

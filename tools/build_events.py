@@ -90,6 +90,9 @@ def tabbar(S, path, active):
     items = [("index", "Index", S.href(path, "")), ("stories", "Stories", S.href(path, "stories")), ("tools", "Tools", S.href(path, "", "#tools")), ("events", "Events", S.href(path, "events"))]
     return "".join(f'<a class="tb{" active" if k == active else ""}" href="{h}"{' aria-current="page"' if k == active else ""}>{TAB_ICONS[k]}<span>{t}</span></a>' for k, t, h in items)
 
+import sbconfig
+SB_TAG = sbconfig.script_tag()
+
 def head(S, path, title, desc, robots="index,follow", jsonld=(), keywords=None, og_type="website", active="events", og_image=None, extra="", css_extra=()):
     css = asset(S, path, "events.css")
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
@@ -112,6 +115,7 @@ def head(S, path, title, desc, robots="index,follow", jsonld=(), keywords=None, 
 <meta property="og:image" content="{og_image or SITE + '/assets/famevest-og.png'}"><meta name="twitter:image" content="{og_image or SITE + '/assets/famevest-og.png'}">
 {extra}
 <link rel="icon" href="{FAVICON}" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#020202">
+{SB_TAG}
 <link rel="preload" href="{css.rsplit('/',1)[0]}/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{css.rsplit('/',1)[0]}/fonts/Urbanist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{css}">
@@ -218,7 +222,7 @@ def group_list(S, path, evs):
 
 def nl_block(S, path, src, text=None):
     return f"""<section class="nlstrip" aria-labelledby="nl-{src}"><div><h3 id="nl-{src}">Never miss a creator economy event.</h3><p>{E(text or "Subscribe to " + NEWSLETTER + " for upcoming events plus the week's creator launches, investments and acquisitions in one five-minute read. Free, every Monday.")}</p></div>
-<form class="nlf" data-src="{src}"><label class="sr" for="nle-{src}">Email</label><input id="nle-{src}" type="email" required placeholder="you@example.com"><button class="btn btn-white">Subscribe free</button></form><p class="ok" role="status" hidden></p></section>"""
+<form class="nlf" data-src="{src}"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="sr" for="nle-{src}">Email</label><input id="nle-{src}" type="email" required placeholder="you@example.com"><button class="btn btn-white">Subscribe free</button></form><p class="ok" role="status" hidden></p></section>"""
 
 def gcal(e):
     s = D(e["start_date"]); en = D(e["end_date"] or e["start_date"]) + datetime.timedelta(days=1)
@@ -400,7 +404,7 @@ def page_submit(S, pub):
     cats = sorted({e["category"] for e in pub} | {"Creator commerce", "Content marketing", "Food creators", "Adjacent technology"})
     body = f"""<div class="wrap narrow">{cr}
 <section class="hubhero"><div><h1>Submit an event</h1><p class="lead">Organizers can submit creator economy events, corrections to existing listings or media partnership inquiries. We publish an event only after its dates are confirmed on an official source. Submitting does not guarantee a listing, and listings are never sold.</p></div></section>
-<form class="submit" id="submitForm" data-endpoint="{E(FORM_ENDPOINT)}">
+<form class="submit" id="submitForm" data-endpoint="{E(FORM_ENDPOINT)}"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
  <fieldset><legend>What would you like to do?</legend>
   <div class="fopt" role="radiogroup"><label><input type="radio" name="inquiry" value="listing" checked><span>List an event</span></label><label><input type="radio" name="inquiry" value="correction"><span>Correct a listing</span></label><label><input type="radio" name="inquiry" value="media_partnership"><span>Media partnership</span></label></div>
   <p class="muted small" style="margin:6px 0 0">Media partnerships are handled separately from editorial listings and never affect whether an event is listed.</p>

@@ -36,7 +36,8 @@ import social
 reps.append(('<div class="fbottom">', social.html_icons() + '<div class="fbottom">'))
 import apply_extra
 extra, _ = apply_extra.load()
-reps.append(('window.FV_CAPTURE_ENDPOINT="";', 'window.FV_CAPTURE_ENDPOINT=""; window.FV_MEDIA=' + json.dumps(media).replace("</", "<\\/") + '; window.FV_EXTRA=' + json.dumps(extra).replace("</", "<\\/") + ';'))
+import sbconfig
+reps.append(('window.FV_SB={};', 'window.FV_SB=' + json.dumps(sbconfig.load()) + '; window.FV_MEDIA=' + json.dumps(media).replace("</", "<\\/") + '; window.FV_EXTRA=' + json.dumps(extra).replace("</", "<\\/") + ';'))
 for a, b in reps:
     assert s.count(a) == 1, a[:60]
     s = s.replace(a, b)

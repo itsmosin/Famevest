@@ -23,10 +23,32 @@
     setTimeout(function () { b.textContent = t; }, 2200);
   }); });
 
-  // newsletter forms (connect your email platform here)
+  // Supabase (insert-only). window.FV_SB = {url, key} is written into the page at build time.
+  // Returns "ok" (saved or already saved), "err", or "off" (not configured yet).
+  function fvSend(table, row) {
+    var c = window.FV_SB || {}; if (!c.url || !c.key) return Promise.resolve("off");
+    var h = { "Content-Type": "application/json", "apikey": c.key, "Prefer": "return=minimal" }; if (/^eyJ/.test(c.key)) h.Authorization = "Bearer " + c.key;
+    return fetch(c.url.replace(/\/+$/, "") + "/rest/v1/" + table, { method: "POST", headers: h, body: JSON.stringify(row) })
+      .then(function (r) { return r.ok || r.status === 409 ? "ok" : "err"; }, function () { return "err"; });
+  }
+  var FAIL = "Something went wrong and nothing was sent. Please try again in a moment.";
+  var lc = function (v) { return (v || "").trim().toLowerCase(); };
+  function utm() { var o = {}; try { new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_|^ref$/.test(k)) o[k] = v; }); } catch (x) {} return Object.keys(o).length ? o : null; }
+  function busy(f, on) { var b = f.querySelector("button:not([type=button])"); if (!b) return; if (on) { b.dataset.t = b.textContent; b.disabled = true; b.textContent = "Sending…"; } else { b.disabled = false; if (b.dataset.t) b.textContent = b.dataset.t; } }
+  function remember(em) { try { localStorage.setItem("fv-email", JSON.stringify(em)); } catch (x) {} }
+
+  // newsletter forms
   $$(".nlf").forEach(function (f) { f.addEventListener("submit", function (e) { e.preventDefault();
-    var ok = f.parentNode.querySelector(".ok"); if (!f.checkValidity()) return; ok.textContent = "Thanks. Check your inbox to confirm your Famevest Weekly subscription."; ok.hidden = false; f.reset();
-    try { (window.dataLayer = window.dataLayer || []).push({ event: "newsletter_signup", src: /^story/.test(f.dataset.src) ? f.dataset.src : "events_" + f.dataset.src, page: location.pathname }); } catch (x) {}
+    var ok = f.parentNode.querySelector(".ok"); if (!f.checkValidity()) return;
+    var show = function (m, bad) { ok.textContent = m; ok.hidden = false; ok.classList.toggle("err", !!bad); };
+    if (f.website && f.website.value) { show("Thanks."); f.reset(); return; }
+    var em = lc(f.querySelector("input[type=email]").value), src = /^story/.test(f.dataset.src) ? f.dataset.src : "events_" + f.dataset.src;
+    busy(f, true);
+    fvSend("subscribers", { email: em, source: ("newsletter_" + src).slice(0, 80), page: location.pathname.slice(0, 300), utm: utm() }).then(function (r) {
+      busy(f, false); if (r === "err") { show(FAIL, true); return; }
+      show("Thanks. Check your inbox to confirm your Famevest Weekly subscription."); f.reset(); remember(em);
+      try { localStorage.setItem("fv-nl", "true"); (window.dataLayer = window.dataLayer || []).push({ event: "newsletter_signup", src: src, page: location.pathname }); } catch (x) {}
+    });
   }); });
 
   // story analytics: Index referrals and CTA clicks (organic clicks come from Search Console)
@@ -46,12 +68,20 @@
   if (sf) {
     var m = /[?&]correction=([^&]+)/.exec(location.search); if (m) $("#correction").value = decodeURIComponent(m[1]);
     sf.addEventListener("submit", function (e) { e.preventDefault();
-      var ok = $(".ok", sf), ep = sf.dataset.endpoint, body = new FormData(sf);
-      var done = function (msg) { ok.textContent = msg; ok.hidden = false; };
-      if (!ep) { done("Thanks. Your submission is queued for review. We usually reply within 5 working days."); sf.reset(); return; }
-      fetch(ep, { method: "POST", body: body, headers: { Accept: "application/json" } }).then(function (r) {
-        done(r.ok ? "Thanks. We'll review the event and check the official source before listing it." : "Something went wrong. Please try again."); if (r.ok) sf.reset();
-      }, function () { done("Something went wrong. Please try again."); });
+      var ok = $(".ok", sf), d = {};
+      var show = function (m, bad) { ok.textContent = m; ok.hidden = false; ok.classList.toggle("err", !!bad); };
+      if (sf.website && sf.website.value) { show("Thanks."); sf.reset(); return; }
+      new FormData(sf).forEach(function (v, k) { if (k !== "website") d[k] = typeof v === "string" ? v.trim() : v; });
+      var em = lc(d.email), payload = {}; Object.keys(d).forEach(function (k) { if (k !== "email" && k !== "name" && k !== "newsletter" && k !== "consent") payload[k] = d[k] || null; });
+      payload.consent = d.consent === "on"; payload.newsletter = d.newsletter === "on";
+      busy(sf, true);
+      var jobs = [fvSend("submissions", { form: "event", email: em, name: d.name, topic: d.inquiry, payload: payload, page: location.pathname.slice(0, 300), utm: utm() })];
+      if (payload.newsletter) jobs.push(fvSend("subscribers", { email: em, source: "event_submit", page: location.pathname.slice(0, 300), utm: utm() }));
+      Promise.all(jobs).then(function (r) { busy(sf, false);
+        if (r.indexOf("err") >= 0) { show(FAIL, true); return; }
+        show(d.inquiry === "correction" ? "Thanks. We'll check the correction against the official source." : "Thanks. We'll review the event and check the official source before listing it. We usually reply within 5 working days.");
+        remember(em); sf.reset();
+      });
     });
   }
 

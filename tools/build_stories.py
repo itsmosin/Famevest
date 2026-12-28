@@ -202,7 +202,7 @@ def byline(a):
 
 def nl_form(src, ctx, title=None):
     return f"""<section class="snl" aria-label="{NEWSLETTER} signup"><div class="snl-t"><span class="kick">{NEWSLETTER}</span><h3>{E(title or ctx)}</h3>{'<p>Free, every Monday.</p>' if title else ''}</div>
-<form class="nlf" data-src="story_{src}"><label class="sr" for="nl-{src}">Email address</label><input id="nl-{src}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-dark">Subscribe free</button></form>
+<form class="nlf" data-src="story_{src}"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="sr" for="nl-{src}">Email address</label><input id="nl-{src}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-dark">Subscribe free</button></form>
 <p class="consent">{CONSENT.format(nl=NEWSLETTER)}</p><p class="ok" role="status" hidden></p></section>"""
 
 def ents_strip(a, size=30):
@@ -248,7 +248,7 @@ def page_story(S, a, by_id, shown_ids, C, B, report):
     if cta_text:
         if dest is None:
             explore = f"""<aside class="explore wk"><span class="kick">Explore</span><p>{E(cta_text)}</p>
-<form class="nlf" data-src="story_cta_{a['id']}"><label class="sr" for="cta-{a['id']}">Email address</label><input id="cta-{a['id']}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-white">Subscribe free</button></form>
+<form class="nlf" data-src="story_cta_{a['id']}"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="sr" for="cta-{a['id']}">Email address</label><input id="cta-{a['id']}" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-white">Subscribe free</button></form>
 <p class="consent">{CONSENT.format(nl=NEWSLETTER)}</p><p class="ok" role="status" hidden></p></aside>"""
         else:
             target = a.get("cta_href") or dest[1]
